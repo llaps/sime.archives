@@ -1,6 +1,6 @@
 # Header
 
-En-tête collant : trois entrées seulement (Shop, Location & RP, À propos) à gauche, logotype au centre, outils à droite (langue, recherche, compte, favoris, panier).
+En-tête collant : trois entrées seulement (Shop, Location & RP, À propos) à gauche, logotype au centre, outils à droite (langue, recherche, compte, favoris, panier). Le sélecteur FR / EN bascule le site en anglais (prototype : `prototype/i18n-en.js` ; la langue choisie est gardée d'une page à l'autre).
 
 `SimeArchives.header({ active })` où `active` vaut `shop`, `location` ou `about`. Fournir aussi `cartDrawer()` dans la page pour que l'icône panier ouvre le tiroir.
 
