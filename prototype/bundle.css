@@ -396,7 +396,7 @@
 .sa-noteline > span:nth-child(2) { font-family: var(--font-display, var(--font-sans)); font-stretch: 112%; font-style: italic; }
 .sa-noteline .sa-mono { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
 
-/* ── Le look de Lou-Ann, dans La touche Simé ── */
+/* ── Le look de Laury, dans La touche Simé ── */
 .sa-sheet__look { margin: var(--space-5) 0 0; padding-top: var(--space-4); border-top: 1px dashed var(--rule-strong); display: grid; gap: var(--space-3); justify-items: start; }
 .sa-sheet__look-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); width: 100%; }
 .sa-sheet__look-item, .sa-sheet__look-item:visited { display: grid; align-content: start; gap: 4px; font-size: 13px; line-height: 18px; color: var(--ink) !important; text-decoration: none !important; }

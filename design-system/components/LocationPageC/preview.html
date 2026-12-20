@@ -188,9 +188,9 @@ var DUR = [
 ];
 var FLOOR = 30, STYLE = 250, PHOTO = 250;
 var PACKS = [
-  { id: "look", name: "Le look", tag: "", desc: "Pour un vernissage, un mariage, un voyage.", inc: ["Un look complet, stylé par Lou-Ann", "Nettoyage inclus", "Retrait à l'atelier ou coursier dans Paris"], off: ["Stylisme", "Photo de la soirée"], style: false, photo: false, durs: ["3j", "1s", "2s"] },
-  { id: "style", name: "Look + stylisme", tag: "", desc: "Lou-Ann compose le look avec vous.", inc: ["Le look", "Séance de stylisme avec Lou-Ann", "Retouches d'ajustement"], off: ["Photo de la soirée"], style: true, photo: false, durs: ["3j", "1s", "2s"] },
-  { id: "soiree", name: "Soirée complète", tag: "Le plus complet", desc: "Le look, le stylisme et Laury photographie votre soirée.", inc: ["Le look", "Stylisme avec Lou-Ann", "Photo par Laury, 2 à 3 h", "8 photos retouchées"], off: [], style: true, photo: true, durs: ["3j", "1s", "2s"] },
+  { id: "look", name: "Le look", tag: "", desc: "Pour un vernissage, un mariage, un voyage.", inc: ["Un look complet, stylé par Laury", "Nettoyage inclus", "Retrait à l'atelier ou coursier dans Paris"], off: ["Stylisme", "Photo de la soirée"], style: false, photo: false, durs: ["3j", "1s", "2s"] },
+  { id: "style", name: "Look + stylisme", tag: "", desc: "Laury compose le look avec vous.", inc: ["Le look", "Séance de stylisme avec Laury", "Retouches d'ajustement"], off: ["Photo de la soirée"], style: true, photo: false, durs: ["3j", "1s", "2s"] },
+  { id: "soiree", name: "Soirée complète", tag: "Le plus complet", desc: "Le look, le stylisme et Laury photographie votre soirée.", inc: ["Le look", "Stylisme avec Laury", "Photo par Laury, 2 à 3 h", "8 photos retouchées"], off: [], style: true, photo: true, durs: ["3j", "1s", "2s"] },
   { id: "pro", name: "Shoot pro", tag: "Stylistes, marques", desc: "Pour un éditorial, une campagne, un clip.", inc: ["Looks ou pièces à l'unité, à la journée", "Devis possible pour plusieurs jours"], off: [], style: false, photo: false, durs: ["pro"] }
 ];
 var LOOKS = [
@@ -247,7 +247,7 @@ function selLabel() { return st.sel.length ? (st.mode === "look" ? st.sel.length
 function anyBusy() { return st.mode === "look" && st.sel.some(function (id) { return busy(LOOKS.filter(function (x) { return x.id === id; })[0]); }); }
 function toast(msg) { var t = document.querySelector(".sa-toast") || document.body.appendChild(Object.assign(document.createElement("div"), { className: "sa-toast", role: "status" })); t.textContent = msg; t.classList.add("is-on"); setTimeout(function () { t.classList.remove("is-on"); }, 2200); }
 var FAQ = S.accordion([
-  { title: "Peut-on louer une seule pièce ?", html: "Pour l’instant, Simé loue des looks complets, stylés par Lou-Ann. Les pièces à l’unité sont réservées aux pros (stylistes, artistes, marques) avec la formule Shoot pro, sur devis." },
+  { title: "Peut-on louer une seule pièce ?", html: "Pour l’instant, Simé loue des looks complets, stylés par Laury. Les pièces à l’unité sont réservées aux pros (stylistes, artistes, marques) avec la formule Shoot pro, sur devis." },
   { title: "Comment est calculé le prix ?", html: "En pourcentage de la valeur estimée des pièces : 15 % pour 3 jours, 25 % pour une semaine, 35 % pour deux semaines, 20 % par jour pour un shoot pro. Jamais moins de 30 € par location." },
   { title: "La caution", html: "Une empreinte bancaire du montant de la valeur, sans débit. Elle est libérée sous 48 h après le contrôle de la pièce." },
   { title: "Nettoyage et petits accrocs", html: "Le nettoyage est inclus. En cas de dommage, un devis de réparation est fait avant toute retenue." },
@@ -279,7 +279,7 @@ function renderDrawer() {
     '<div class="lv-d__body">' +
       '<div class="lv-d__sec"><span class="sa-label">1 · Durée</span><div class="lc-chips">' + DUR.filter(function (x) { return x.id !== "pro"; }).map(function (x) { return '<button class="lc-chip" data-dur="' + x.id + '" aria-pressed="' + (st.dur === x.id) + '"><b>' + x.label + '</b><span>' + S.euro(Math.max(FLOOR, Math.round(t.v * x.pct) / 100)) + '</span></button>'; }).join("") + '</div></div>' +
       '<div class="lv-d__sec"><label class="sa-label" for="date">2 · Début</label><input type="date" id="date" min="2026-11-13" value="' + st.date + '">' + (b ? '<p class="lc-recap__warn is-on" style="margin:0">Ce look est pris à ces dates, choisissez-en une autre.</p>' : '') + '</div>' +
-      '<div class="lv-d__sec"><span class="sa-label">3 · Avec ou sans nous<span class="sa-mono sa-muted" style="letter-spacing:0;text-transform:none;font-weight:400">facultatif</span></span><div class="lc-chips">' + PRESETS.map(function (p) { var on = st.opts.style === p[2] && st.opts.photo === p[3]; return '<button class="lc-chip" data-preset="' + p[0] + '" aria-pressed="' + on + '"><b>' + p[1] + '</b><span>' + (p[2] || p[3] ? "+" + S.euro((p[2] ? STYLE : 0) + (p[3] ? PHOTO : 0)) : "sans service") + '</span></button>'; }).join("") + '</div><p class="lc-note" style="margin:0">' + (st.opts.photo ? "Stylisme avec Lou-Ann, et Laury photographie votre soirée : 8 photos retouchées." : st.opts.style ? "Une séance avec Lou-Ann pour composer et ajuster le look." : "Vous portez le look à votre façon.") + '</p></div>' +
+      '<div class="lv-d__sec"><span class="sa-label">3 · Avec ou sans nous<span class="sa-mono sa-muted" style="letter-spacing:0;text-transform:none;font-weight:400">facultatif</span></span><div class="lc-chips">' + PRESETS.map(function (p) { var on = st.opts.style === p[2] && st.opts.photo === p[3]; return '<button class="lc-chip" data-preset="' + p[0] + '" aria-pressed="' + on + '"><b>' + p[1] + '</b><span>' + (p[2] || p[3] ? "+" + S.euro((p[2] ? STYLE : 0) + (p[3] ? PHOTO : 0)) : "sans service") + '</span></button>'; }).join("") + '</div><p class="lc-note" style="margin:0">' + (st.opts.photo ? "Stylisme avec Laury, et Laury photographie votre soirée : 8 photos retouchées." : st.opts.style ? "Une séance avec Laury pour composer et ajuster le look." : "Vous portez le look à votre façon.") + '</p></div>' +
       '<div class="lv-d__sec"><span class="sa-label">4 · Retrait ou livraison</span><div class="lc-opts">' +
         optRow("atelier", "Retrait à l'atelier, Paris", "Essayage possible sur rendez-vous.", "Offert", { radio: true, name: "deliv", checked: st.delivery === "atelier" }) +
         optRow("coursier", "Coursier dans Paris", "Livraison et reprise le jour choisi.", "à confirmer", { radio: true, name: "deliv", checked: st.delivery === "coursier" }) + '</div></div>' +
@@ -300,7 +300,7 @@ document.getElementById("r").innerHTML =
   '<div id="grid"></div>' +
   '<section class="lv-services sa-wrap"><h2>Avec ou sans nous</h2>' +
     '<div class="lv-serv"><span class="sa-mono">01</span><b>Le look seul</b><span>Vous le portez à votre façon. Nettoyage inclus.</span></div>' +
-    '<div class="lv-serv"><span class="sa-mono">02</span><b>Avec le stylisme de Lou-Ann</b><span>Une séance pour composer et ajuster le look. Dès ' + S.euro(STYLE) + '.</span></div>' +
+    '<div class="lv-serv"><span class="sa-mono">02</span><b>Avec le stylisme de Laury</b><span>Une séance pour composer et ajuster le look. Dès ' + S.euro(STYLE) + '.</span></div>' +
     '<div class="lv-serv"><span class="sa-mono">03</span><b>Soirée complète</b><span>Le look, le stylisme, et Laury photographie votre soirée. 8 photos retouchées.</span></div></section>' +
   PRO + '<section class="lc-faq sa-wrap" style="border-top:1px solid var(--photocopy)"><div><span class="sa-mono sa-muted">QUESTIONS</span><h2>Avant de réserver</h2></div><div>' + FAQ + '</div></section>' +
   S.footer() + S.cartDrawer() +
