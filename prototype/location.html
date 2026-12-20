@@ -229,9 +229,9 @@ var STYLE = 250, PHOTO = 250; /* prix de la maquette, à confirmer */
 /* Prix (17 novembre) : forfait par location + pourcentage de la valeur : 20 € + 10 % (3 jours), 25 € + 20 % (1 semaine), 30 € + 30 % (2 semaines). Même calcul pour un look ou des pièces, plus de minimum */
 function pctOf(id) { return durOf(id).pct; }
 var PACKS = [
-  { id: "look", name: "La location", tag: "", desc: "Pour un vernissage, un mariage, un voyage.", inc: ["Un look stylé par Lou-Ann, ou des pièces seules", "Nettoyage inclus", "Retrait à l'atelier ou coursier dans Paris"], off: ["Stylisme", "Photo de la soirée"], style: false, photo: false, durs: ["3j", "1s", "2s"] },
-  { id: "style", name: "Location + stylisme", tag: "", desc: "Lou-Ann compose le look avec vous.", inc: ["Le look ou les pièces", "Séance de stylisme avec Lou-Ann", "Retouches d'ajustement"], off: ["Photo de la soirée"], style: true, photo: false, durs: ["3j", "1s", "2s"] },
-  { id: "soiree", name: "Soirée complète", tag: "Le plus complet", desc: "La location, le stylisme et Laury photographie votre soirée.", inc: ["Le look ou les pièces", "Stylisme avec Lou-Ann", "Photo par Laury, 2 à 3 h", "8 photos retouchées"], off: [], style: true, photo: true, durs: ["3j", "1s", "2s"] },
+  { id: "look", name: "La location", tag: "", desc: "Pour un vernissage, un mariage, un voyage.", inc: ["Un look stylé par Laury, ou des pièces seules", "Nettoyage inclus", "Retrait à l'atelier ou coursier dans Paris"], off: ["Stylisme", "Photo de la soirée"], style: false, photo: false, durs: ["3j", "1s", "2s"] },
+  { id: "style", name: "Location + stylisme", tag: "", desc: "Laury compose le look avec vous.", inc: ["Le look ou les pièces", "Séance de stylisme avec Laury", "Retouches d'ajustement"], off: ["Photo de la soirée"], style: true, photo: false, durs: ["3j", "1s", "2s"] },
+  { id: "soiree", name: "Soirée complète", tag: "Le plus complet", desc: "La location, le stylisme et Laury photographie votre soirée.", inc: ["Le look ou les pièces", "Stylisme avec Laury", "Photo par Laury, 2 à 3 h", "8 photos retouchées"], off: [], style: true, photo: true, durs: ["3j", "1s", "2s"] },
   { id: "pro", name: "Shoot pro", tag: "Stylistes, marques", desc: "Pour un éditorial, une campagne, un clip.", inc: ["Looks et pièces seules, à la journée", "Devis possible pour plusieurs jours"], off: [], style: false, photo: false, durs: ["pro"] }
 ];
 var LOOKS = [
@@ -320,7 +320,7 @@ var reached = 0;
 var NEXTS = ["Continuer avec cette formule", "Continuer vers les dates", "Continuer vers les à-côtés", "Voir le récapitulatif"];   /* dernière étape dépliée : les suivantes restent fermées tant que la cliente n'a pas validé */
 var SECS = [
   ["Votre formule", "Lisez les formules, comparez, choisissez. Rien n'est réservé tant que vous n'avez pas validé."],
-  ["Ce que vous portez", "Un look complet, tel que Lou-Ann l'a stylé pour le shoot, ou des pièces seules (celles d'au moins 100 € de valeur)."],
+  ["Ce que vous portez", "Un look complet, tel que Laury l'a stylé pour le shoot, ou des pièces seules (celles d'au moins 100 € de valeur)."],
   ["Vos dates", "La durée, puis le jour où vous passez la prendre. Simé vérifie la disponibilité tout de suite."],
   ["Les à-côtés", "Ce que votre formule inclut est déjà coché. Ajoutez ce que vous voulez."],
   ["Votre location", "Relisez : chaque partie au-dessus reste modifiable."]
@@ -363,7 +363,7 @@ function body(i) {
       (st.date ? '<p class="lt-avail' + (b ? " is-busy" : "") + '">' + availMsg(b) + '</p>' : '<p class="lc-note">Exemple : le look « Mary Jane kaki » est pris du 20 au 22 novembre.</p>') +
       (reached === 2 ? nextBtn(2, "Continuer vers les à-côtés", st.date ? "" : "Choisissez une date de début.") : ''); }
   if (i === 3) return '<div class="lc-opts">' +
-      optRow("style", "Stylisme avec Lou-Ann", "Une séance pour composer et ajuster le look.", "dès " + S.euro(STYLE), { checked: st.opts.style, locked: pk.style }) +
+      optRow("style", "Stylisme avec Laury", "Une séance pour composer et ajuster le look.", "dès " + S.euro(STYLE), { checked: st.opts.style, locked: pk.style }) +
       optRow("photo", "Photo de la soirée par Laury", "2 à 3 h, 8 photos retouchées. Simé garde les droits et peut publier.", "dès " + S.euro(PHOTO), { checked: st.opts.photo, locked: pk.photo }) +
       optRow("extra", "Une journée de plus", "24 h de plus.", value() ? "+" + S.euro(Math.round(value() * 5) / 100) : "selon la sélection", { checked: st.opts.extra }) + '</div><h3 class="sa-label lc-subhead">Retrait ou coursier</h3>' + S.noteLine("Paris uniquement", "Pour l’instant, la location se fait à Paris : retrait à l’atelier ou coursier.") + '<div class="lc-opts">' +
       optRow("atelier", "Retrait à l'atelier, Paris", "Essayage possible sur rendez-vous.", "Offert", { radio: true, name: "deliv", checked: st.delivery === "atelier" }) +

@@ -88,7 +88,7 @@ apropos = '''<!doctype html>
 .ap-txt{display:grid;grid-template-columns:1fr 2fr;gap:var(--space-6);padding-top:96px;padding-bottom:96px}
 .ap-txt p{margin:0 0 var(--space-4);font-size:18px;line-height:1.6;max-width:62ch}
 .ap-txt h1{margin:0;font-family:var(--font-display,var(--font-sans));font-stretch:112%;font-weight:500;font-size:44px;line-height:1}
-.ap-team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-5);padding-bottom:96px}
+.ap-team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-5);padding-bottom:96px}
 .ap-team div{border-top:1px solid var(--ink);padding-top:var(--space-3)}.ap-team b{display:block;font-size:20px;font-weight:500}
 .ap-ig{display:inline-block;margin-top:6px;font-family:var(--font-mono);font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}.ap-ig:hover{text-decoration-thickness:2px}
 @media (max-width:900px){.ap-txt,.ap-team{grid-template-columns:1fr}.ap-txt{padding-top:56px;padding-bottom:56px}}
@@ -99,11 +99,11 @@ var S = window.SimeArchives, P = S.photos;
 document.getElementById("r").innerHTML = S.announcementBar() + S.header({ active: "about" }) +
   '<figure class="ap-hero" style="margin:0"><img src="' + P.look5 + '" alt="Lookbook Simé, Paris"></figure>' +
   '<section class="ap-txt sa-wrap"><div><span class="sa-mono sa-muted">À PROPOS</span><h1>L’histoire de Simé</h1></div><div>' +
-  '<p>Simé est l’initiative de trois femmes originaires de la Caraïbe, passionnées de mode chacune à sa façon. Laury la regarde à travers l’objectif, Lou-Ann la compose en silhouettes, Vanina la déniche là où personne ne pense à chercher.</p>' +
+  '<p>Simé est l’initiative de deux femmes originaires de la Caraïbe, passionnées de mode chacune à sa façon. Laury la regarde à travers l’objectif et la compose en silhouettes, Vanina la déniche là où personne ne pense à chercher.</p>' +
   '<p>Simé veut dire « semé » en créole. C’est le titre du premier livre photo de Laury, sorti en 2023 avec l’exposition qui a lancé Jardin Créole. Le livre était la graine, Jardin Créole ce qui a poussé. Simé Archives, c’est la récolte : ce qui se garde, se transmet et se porte à nouveau.</p>' +
   '<p>Simé chine des pièces d’archive et les mêle à des pièces contemporaines, choisies parce qu’elles dialoguent avec l’archive. De cette hybridation naissent les looks : technique et fourrure, sport et élégance, tradition et futur. Une récolte par mois, des pièces uniques, et un vestiaire à louer pour les soirées, les shoots et les scènes.</p>' +
   '</div></section>' +
-  '<section class="ap-team sa-wrap">' + [["DIRECTION ARTISTIQUE, PHOTO", "Laury", "kahlory_"], ["STYLISME", "Lou-Ann", "louannsaliou"], ["SOURCING", "Vanina", "giochinini"]].map(function (m) { return '<div><span class="sa-mono sa-muted">' + m[0] + '</span><b>' + m[1] + '</b><a class="ap-ig" href="https://www.instagram.com/' + m[2] + '/" target="_blank" rel="noopener" aria-label="Instagram de ' + m[1] + ', @' + m[2] + ' (nouvel onglet)">@' + m[2] + ' ↗</a></div>'; }).join("") + '</section>' +
+  '<section class="ap-team sa-wrap">' + [["DIRECTION ARTISTIQUE, STYLISME, PHOTO", "Laury", "kahlory_"], ["SOURCING", "Vanina", "giochinini"]].map(function (m) { return '<div><span class="sa-mono sa-muted">' + m[0] + '</span><b>' + m[1] + '</b><a class="ap-ig" href="https://www.instagram.com/' + m[2] + '/" target="_blank" rel="noopener" aria-label="Instagram de ' + m[1] + ', @' + m[2] + ' (nouvel onglet)">@' + m[2] + ' ↗</a></div>'; }).join("") + '</section>' +
   S.footer() + S.cartDrawer();
 S.init(document);
 </script><script src="proto.js"></script></body></html>'''
@@ -124,7 +124,7 @@ var S = window.SimeArchives;
 var SECS = [
   ["livraison", "Livraison et retours", "<p>Les pièces achetées partent dans toute la France, Outre-mer compris. La location se fait à Paris uniquement pour l’instant, en retrait à l’atelier ou par coursier. Chaque pièce part sous 48 h, dans du papier de soie, avec un tampon au monogramme et une carte qui renvoie à sa fiche d’archive.</p><p>Vous avez 14 jours pour changer d’avis. La pièce revient dans l’état où elle est partie, étiquette Simé comprise.</p>"],
   ["mesures", "Guide des mesures", "<p>Une pièce vintage ne suit pas les tailles d’aujourd’hui : chaque fiche donne les mesures à plat, en centimètres (aisselles, taille, longueur).</p><p>Pour comparer, posez à plat un vêtement à vous qui tombe bien, et mesurez-le de la même façon. La ligne mannequin vous dit aussi qui porte la pièce et dans quelle taille.</p>"],
-  ["location", "Conditions de location", "<p>Simé loue des looks complets, stylés par Lou-Ann. Les pièces du fonds Archives se louent aussi à l’unité. Une pièce en vente se loue tant qu’elle n’est pas vendue.</p><p>Le prix se calcule en pourcentage de la valeur des pièces : 15 % pour 3 jours, 25 % pour une semaine, 35 % pour deux semaines, 20 % par jour pour un shoot pro, jamais moins de 30 €.</p><p>La caution est une empreinte bancaire du montant de la valeur, sans débit, libérée sous 48 h après le retour. Le nettoyage est inclus. Un rappel part la veille du retour.</p>"],
+  ["location", "Conditions de location", "<p>Simé loue des looks complets, stylés par Laury. Les pièces du fonds Archives se louent aussi à l’unité. Une pièce en vente se loue tant qu’elle n’est pas vendue.</p><p>Le prix se calcule en pourcentage de la valeur des pièces : 15 % pour 3 jours, 25 % pour une semaine, 35 % pour deux semaines, 20 % par jour pour un shoot pro, jamais moins de 30 €.</p><p>La caution est une empreinte bancaire du montant de la valeur, sans débit, libérée sous 48 h après le retour. Le nettoyage est inclus. Un rappel part la veille du retour.</p>"],
   ["codes", "Codes promo", "<p>Les codes se saisissent dans le panier, rubrique Code promo, et s’appliquent avant le paiement. Ils arrivent avec la lettre des récoltes et la liste « Amis proches » sur Instagram.</p><p>Un code par commande, non cumulable.</p>"],
   ["contact", "Contact", "<p>Une question sur une pièce, une mesure ou une location : écrivez à Simé en message privé sur Instagram, @sime.archives. Réponse sous 48 h.</p><p>Pour un shoot, un clip ou une campagne, passez par la demande pro de la page Location & RP.</p>"]
 ];

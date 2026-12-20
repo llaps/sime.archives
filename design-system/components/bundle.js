@@ -65,7 +65,7 @@
 
   /* Les pièces d'archive (tier « Archive », fonds Archives) ne se vendent pas : elles se louent uniquement.
      products = toutes les pièces (location, fiches) ; shopProducts = ce qui s'achète (Shop, récoltes, menus, filtres, recommandations). */
-  /* Looks de location (stylés par Lou-Ann). Tout le monde loue des looks complets, et les pièces d'au moins 100 € à l'unité (17 novembre). */
+  /* Looks de location (stylés par Laury). Tout le monde loue des looks complets, et les pièces d'au moins 100 € à l'unité (17 novembre). */
   var looks = [
     { id: "L1", name: "Nylon et voile", photo: PH.look1, pieces: ["SA-001", "SA-002", "SA-013", "SA-003", "SA-004"] },
     { id: "L2", name: "Peau lainée et sequins", photo: PH.look4, pieces: ["SA-007", "SA-006"] },
@@ -321,7 +321,7 @@
   /* Citation éditoriale : réservée aux espaces édito (Journaling, fiches d'archive), jamais sur les pages de vente */
   function editoQuote(text, who) {
     text = text || "Une pièce d’archive n’est pas faite pour dormir au placard. Elle se sort, se mélange, se porte.";
-    who = who || "Lou-Ann, stylisme";
+    who = who || "Laury, stylisme";
     return "<figure class='sa-quote'><blockquote>« " + esc(text) + " »</blockquote><figcaption class='sa-label'>" + esc(who) + "</figcaption></figure>";
   }
 
@@ -331,7 +331,7 @@
       "<div class='sa-drop__media'><img src='" + PH.look3 + "' alt='Récolte 02 : gilet nylon gris, jupe voile et sac filet anis'></div>" +
       "<div class='sa-drop__panel'><div><span class='sa-mono sa-muted'>RÉCOLTE 02 · " + esc(opts.when || "JEUDI 19 H (PARIS)") + "</span>" +
       "<h1 class='sa-drop__title'>Technique <em>et</em> légère</h1>" +
-      "<p style='max-width:380px;margin:16px 0 0'>Des pièces uniques, réactivées en looks par Lou-Ann. Elles se dévoilent sur Instagram, puis ici jeudi à 19 h.</p></div>" +
+      "<p style='max-width:380px;margin:16px 0 0'>Des pièces uniques, réactivées en looks par Laury. Elles se dévoilent sur Instagram, puis ici jeudi à 19 h.</p></div>" +
       "<div class='sa-count' data-sa='count' role='timer' aria-label='Temps avant l&#39;ouverture de la récolte'>" + ["Jours", "Heures", "Min", "Sec"].map(function (u, i) { return "<div class='sa-count__cell'><span class='sa-count__num' data-u='" + i + "'>00</span><span class='sa-count__unit'>" + u + "</span></div>"; }).join("") + "</div>" +
       "<form class='sa-form' data-sa='early'><span class='sa-label'>Accès anticipé · une heure avant</span><div class='sa-field'><label class='sa-sr' for='early-mail'>E-mail</label><input id='early-mail' type='email' placeholder='Votre e-mail' required>" + "<button class='sa-label' type='submit'>Recevoir mon accès</button></div><p class='sa-form-ok'>Mèsi. Votre lien d'accès arrivera <span data-sa='recolte-jour'>jeudi</span> à 18 h.</p></form>" +
       "</div></section>";
@@ -356,12 +356,12 @@
       piece: "<p class='sa-first'>Le premier détail, c'est le son. Un nylon gris, presque papier, qui froisse comme une enveloppe. Col montant, zip court, emmanchures nettes : un vêtement de pluie qui a perdu ses manches et gagné la ville.</p>" +
         "<dl class='sa-specs'><dt>Type</dt><dd>Gilet sans manches, col montant zippé</dd><dt>Matière</dt><dd>" + esc(p.material) + ", cordon de serrage à la taille</dd><dt>Taille</dt><dd>" + esc(p.size) + " · largeur aisselles 46 cm à plat</dd><dt>État</dt><dd>Très bon. Légère trace sur le zip, photographiée.</dd><dt>Provenance</dt><dd>Trouvé par Vanina, " + esc(p.city) + "</dd></dl>",
       histoire: "<p>Au tournant des années 2000, les vêtements techniques quittent la montagne pour la ville : nylon, zips, cordons. Les maisons italiennes en font un vestiaire urbain, les friperies en héritent vingt ans plus tard.</p>",
-      regard: "<p>Technique en haut, voile en bas : Lou-Ann a conçu ce look avec deux jupes superposées, la voile blanche Paloma Wool SA-002 et le filet bleu SA-013, le sac filet SA-003 et les FiveFingers Vibram SA-004. L'hybridation, sans costume.</p><div class='sa-sheet__grid sa-sheet__grid--ig'>" + [["a", "la pièce"], ["b", "portée"], ["c", "le look"]].map(function (v) { return "<a href='https://www.instagram.com/sime.archives/' target='_blank' rel='noopener' aria-label='" + esc(p.name) + ", " + v[1] + " : voir le post sur Instagram (nouvel onglet)'><img src='" + img(p, v[0]) + "' alt=''></a>"; }).join("") + "</div><p class='sa-sheet__src sa-mono sa-muted'>Photos tirées des posts @sime.archives de la pièce. Cliquez pour ouvrir le post.</p>" + (function () {
-        /* Le look de Lou-Ann, sous la touche Simé : les autres pièces du look, cliquables, et la location du look */
+      regard: "<p>Technique en haut, voile en bas : Laury a conçu ce look avec deux jupes superposées, la voile blanche Paloma Wool SA-002 et le filet bleu SA-013, le sac filet SA-003 et les FiveFingers Vibram SA-004. L'hybridation, sans costume.</p><div class='sa-sheet__grid sa-sheet__grid--ig'>" + [["a", "la pièce"], ["b", "portée"], ["c", "le look"]].map(function (v) { return "<a href='https://www.instagram.com/sime.archives/' target='_blank' rel='noopener' aria-label='" + esc(p.name) + ", " + v[1] + " : voir le post sur Instagram (nouvel onglet)'><img src='" + img(p, v[0]) + "' alt=''></a>"; }).join("") + "</div><p class='sa-sheet__src sa-mono sa-muted'>Photos tirées des posts @sime.archives de la pièce. Cliquez pour ouvrir le post.</p>" + (function () {
+        /* Le look de Laury, sous la touche Simé : les autres pièces du look, cliquables, et la location du look */
         var lk = looks.filter(function (l) { return l.pieces.indexOf(p.id) > -1; })[0];
         if (!lk) return "";
         var others = lk.pieces.filter(function (id) { return id !== p.id; }).map(find);
-        return "<div class='sa-sheet__look'><span class='sa-label'>Le look de Lou-Ann · " + esc(lk.name) + "</span>" +
+        return "<div class='sa-sheet__look'><span class='sa-label'>Le look de Laury · " + esc(lk.name) + "</span>" +
           "<div class='sa-sheet__look-grid'>" + others.map(function (q) { return "<a class='sa-sheet__look-item' href='#' " + "data-piece" + "='" + q.id + "'><img src='" + img(q, "a") + "' alt=''><span class='sa-mono sa-muted'>" + q.id + "</span><span>" + esc(q.name) + "</span></a>"; }).join("") + "</div>" +
           "<button class='sa-btn sa-btn--link' data-action='rent' data-look='" + lk.id + "'>Louer le look complet →</button></div>";
       })(),
@@ -382,8 +382,8 @@
     var body = {
       piece: "<dl class='sa-specs'><dt>Type</dt><dd>" + esc(p.type) + "</dd><dt>Matière</dt><dd>" + esc(p.material) + "</dd><dt>Taille</dt><dd>" + esc(p.size) + "</dd><dt>Époque</dt><dd>" + esc(p.era) + "</dd><dt>Provenance</dt><dd>Trouvée par Vanina, " + esc(p.city) + "</dd></dl>",
       histoire: "<p>" + (p.brand === "Sans marque" || p.brand === "À identifier" ? "Marque " + (p.brand === "Sans marque" ? "inconnue" : "en cours d'identification") : esc(p.brand)) + ", " + esc(p.era.toLowerCase()) + ". Le récit de la pièce est en cours d'écriture.</p>",
-      regard: lk ? "<p>Lou-Ann l'a stylée dans le look « " + esc(lk.name) + " »" + (others.length ? ", avec " + others.map(function (q) { return esc(q.name.split(",")[0].toLowerCase()) + " " + q.id; }).join(", ") : "") + ".</p>" +
-        "<div class='sa-sheet__look'><span class='sa-label'>Le look de Lou-Ann · " + esc(lk.name) + "</span>" +
+      regard: lk ? "<p>Laury l'a stylée dans le look « " + esc(lk.name) + " »" + (others.length ? ", avec " + others.map(function (q) { return esc(q.name.split(",")[0].toLowerCase()) + " " + q.id; }).join(", ") : "") + ".</p>" +
+        "<div class='sa-sheet__look'><span class='sa-label'>Le look de Laury · " + esc(lk.name) + "</span>" +
         (others.length ? "<div class='sa-sheet__look-grid'>" + others.map(function (q) { return "<a class='sa-sheet__look-item' href='#' " + "data-piece" + "='" + q.id + "'><img src='" + img(q, "a") + "' alt=''><span class='sa-mono sa-muted'>" + q.id + "</span><span>" + esc(q.name) + "</span></a>"; }).join("") + "</div>" : "") +
         "<button class='sa-btn sa-btn--link' data-action='rent' data-look='" + lk.id + "'>Louer le look complet →</button></div>" : "<p>Pas encore stylée dans un look.</p>"
     };
@@ -404,7 +404,7 @@
       "<div class='sa-tabs' role='tablist'><button class='sa-label' role='tab' aria-selected='true' data-tab='piece'>La pièce</button><button class='sa-label' role='tab' aria-selected='false' data-tab='archive'>L'archive</button></div>" +
       "<div class='sa-tabpanel' data-panel='piece'><div class='sa-prose'><p class='sa-first'>Le premier détail, c'est le son. Un nylon gris, presque papier, qui froisse comme une enveloppe. Col montant, zip court, emmanchures nettes : un vêtement de pluie qui a perdu ses manches et gagné la ville.</p>" +
       "<dl class='sa-specs'><dt>Type</dt><dd>Gilet sans manches, col montant zippé</dd><dt>Matière</dt><dd>" + esc(p.material) + ", cordon de serrage à la taille</dd><dt>Taille</dt><dd>" + esc(p.size) + " · largeur aisselles 46 cm à plat</dd><dt>État</dt><dd>Très bon. Légère trace sur le zip, photographiée.</dd><dt>Provenance</dt><dd>Trouvé par Vanina, dépôt-vente, " + esc(p.city) + "</dd></dl>" +
-      "<h3>La touche Simé</h3><p>Technique en haut, voile en bas : Lou-Ann a conçu ce look avec deux jupes superposées, la voile blanche Paloma Wool SA-002 et le filet bleu SA-013, le sac filet SA-003 et les FiveFingers Vibram SA-004. L'hybridation, sans costume.</p></div></div>" +
+      "<h3>La touche Simé</h3><p>Technique en haut, voile en bas : Laury a conçu ce look avec deux jupes superposées, la voile blanche Paloma Wool SA-002 et le filet bleu SA-013, le sac filet SA-003 et les FiveFingers Vibram SA-004. L'hybridation, sans costume.</p></div></div>" +
       "<div class='sa-tabpanel' data-panel='archive' hidden><div class='sa-prose'><p class='sa-first'>Au tournant des années 2000, les vêtements techniques quittent la montagne pour la ville : nylon, zips, cordons. Les maisons italiennes en font un vestiaire urbain, les friperies en héritent vingt ans plus tard.</p><p>Pour aller plus loin : <a href='#'>le défilé</a>, <a href='#'>le lookbook</a>, <a href='#'>une interview</a>.</p><p class='sa-mono sa-muted'>Texte d'exemple, à réécrire et sourcer par l'auteure. Images : photos Simé uniquement.</p></div></div>" +
       "</article>";
   }
@@ -429,7 +429,7 @@
   }
 
   /* ── Location : looks à louer et fonds Archives ─────────────── */
-  /* Retrait automatique : dès qu'une pièce d'un look est vendue, le look sort de la location jusqu'à ce que Lou-Ann le recompose. */
+  /* Retrait automatique : dès qu'une pièce d'un look est vendue, le look sort de la location jusqu'à ce que Laury le recompose. */
   /* Prix de location (17 novembre) : un forfait par location (nettoyage, préparation) plus un pourcentage de la valeur :
      20 € + 10 % pour 3 jours, 25 € + 20 % pour une semaine, 30 € + 30 % pour deux semaines. Plus de minimum.
      Une location ne dépasse jamais la moitié de la valeur. Le prix affiché « dès X € » est celui de 3 jours. */

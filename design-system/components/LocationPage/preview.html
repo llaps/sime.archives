@@ -140,8 +140,8 @@ var DUR = [
 var FLOOR = 30, STYLE = 250, PHOTO = 250;
 var PACKS = [
   { id: "look", name: "Le look", tag: "", desc: "Pour un vernissage, un mariage, un voyage.", inc: ["Un look complet ou des pièces à l'unité", "Nettoyage inclus", "Retrait à l'atelier ou envoi"], off: ["Stylisme", "Photo de la soirée"], style: false, photo: false, durs: ["3j", "1s", "2s"] },
-  { id: "style", name: "Look + stylisme", tag: "", desc: "Lou-Ann compose le look avec vous.", inc: ["Le look", "Séance de stylisme avec Lou-Ann", "Retouches d'ajustement"], off: ["Photo de la soirée"], style: true, photo: false, durs: ["3j", "1s", "2s"] },
-  { id: "soiree", name: "Soirée complète", tag: "Le plus complet", desc: "Le look, le stylisme et Laury photographie votre soirée.", inc: ["Le look", "Stylisme avec Lou-Ann", "Photo par Laury, 2 à 3 h", "8 photos retouchées"], off: [], style: true, photo: true, durs: ["3j", "1s", "2s"] },
+  { id: "style", name: "Look + stylisme", tag: "", desc: "Laury compose le look avec vous.", inc: ["Le look", "Séance de stylisme avec Laury", "Retouches d'ajustement"], off: ["Photo de la soirée"], style: true, photo: false, durs: ["3j", "1s", "2s"] },
+  { id: "soiree", name: "Soirée complète", tag: "Le plus complet", desc: "Le look, le stylisme et Laury photographie votre soirée.", inc: ["Le look", "Stylisme avec Laury", "Photo par Laury, 2 à 3 h", "8 photos retouchées"], off: [], style: true, photo: true, durs: ["3j", "1s", "2s"] },
   { id: "pro", name: "Shoot pro", tag: "Stylistes, marques", desc: "Pour un éditorial, une campagne, un clip.", inc: ["Looks à la journée", "Crédit « RP : @sime.archives »", "Devis possible pour plusieurs jours"], off: [], style: false, photo: false, durs: ["pro"] }
 ];
 var LOOKS = [
@@ -198,7 +198,7 @@ function render() {
   document.getElementById("items").innerHTML = items.map(function (it) { return itemCard(it, st.mode === "look"); }).join("");
   document.getElementById("durs").innerHTML = DUR.map(function (d) { var ok = pk.durs.indexOf(d.id) > -1; return '<button class="lc-chip" data-dur="' + d.id + '" aria-pressed="' + (st.dur === d.id) + '"' + (ok ? "" : " disabled") + '><b>' + d.label + '</b><span>' + d.pct + ' % de la valeur' + (d.note ? " · " + d.note : "") + '</span></button>'; }).join("");
   document.getElementById("opts").innerHTML =
-    optRow("style", "Stylisme avec Lou-Ann", "Une séance pour composer et ajuster le look, à l'atelier ou en visio.", "dès " + S.euro(STYLE), { checked: st.opts.style, locked: pk.style }) +
+    optRow("style", "Stylisme avec Laury", "Une séance pour composer et ajuster le look, à l'atelier ou en visio.", "dès " + S.euro(STYLE), { checked: st.opts.style, locked: pk.style }) +
     optRow("photo", "Photo de la soirée par Laury", "2 à 3 h de couverture, 8 photos retouchées. Simé garde les droits et peut publier.", "dès " + S.euro(PHOTO), { checked: st.opts.photo, locked: pk.photo }) +
     optRow("extra", "Une journée de plus", "Ajoutez 24 h à votre location, sur le même calcul.", "+5 % de la valeur", { checked: st.opts.extra });
   document.getElementById("deliv").innerHTML =

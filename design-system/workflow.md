@@ -113,7 +113,7 @@ Navigation : trois entrées, **Shop**, **Location & RP**, **À propos**. Locatio
 - **Décidé (16 novembre)** : semaine 30 % et deux semaines 40 % pour une pièce seule. Une location coûte toujours moins que la valeur des pièces : le minimum (30 € pour un look, 45 € pour une pièce) ne dépasse jamais la moitié de la valeur.
 - **Décidé (17 novembre)** : un look coûte au moins 45 € (au lieu de 30 €). Une pièce seule ne coûte jamais plus que le look qui la contient, à durée égale : son prix est plafonné au prix du look.
 - **En place** : grille des looks du shoot, sélection, prix pour la durée choisie, tag de récolte ou « Pris à ces dates ». La bascule « Un look complet » / « Des pièces à l'unité » n'apparaît qu'avec la formule Shoot pro. Depuis une fiche produit, « Louer le look » ouvre le tunnel avec le look de la pièce sélectionné ; « Une demande pro ? Louer cette pièce seule » ouvre la formule Shoot pro avec la pièce.
-- **Décidé (16 novembre) · retrait automatique** : dès qu'une pièce d'un look est vendue, le look entier sort de la location (vitrine et tunnel) jusqu'à ce que Lou-Ann le recompose. Dans Shopify : stock de la pièce à zéro, looks masqués. Dans le prototype : `archives.html?vendu=SA-012` simule la vente.
+- **Décidé (16 novembre) · retrait automatique** : dès qu'une pièce d'un look est vendue, le look entier sort de la location (vitrine et tunnel) jusqu'à ce que Laury le recompose. Dans Shopify : stock de la pièce à zéro, looks masqués. Dans le prototype : `archives.html?vendu=SA-012` simule la vente.
 - **Décidé (17 novembre)** : quand une pièce d'un look est vendue, tout le look sort de la location (en place).
 
 ### L-03 · Dates et formule
@@ -146,7 +146,7 @@ Navigation : trois entrées, **Shop**, **Location & RP**, **À propos**. Locatio
 | --- | --- | --- | --- |
 | B-01 Sourcing | Vanina | Achat, classement immédiat en fonds Shop ou Archives | Tableau partagé |
 | B-02 Saisie | Vanina | Ligne de fiche : marque (liste), époque, matière, mesures, photo d'étiquette, mannequin du shoot (prénom, taille) | Base partagée, puis Shopify |
-| B-03 Shoot | Laury, Lou-Ann | Looks, gros plans par pièce, packshots fond blanc, défauts | Shoot mensuel de 5 h |
+| B-03 Shoot | Laury | Looks, gros plans par pièce, packshots fond blanc, défauts | Shoot mensuel de 5 h |
 | B-04 Rédaction | Autrice du mois | Fiche d'archive, touche Simé, sources vérifiées | Assistant IA puis relecture |
 | B-05 Contrôle | Laury | Marque renseignée, prix, photos dans l'ordre (gros plan, look), alt text | Liste de contrôle |
 | B-06 Programmation | Laury | Collection de la récolte programmée, accès anticipé, e-mails et posts | Shopify |
