@@ -220,7 +220,7 @@
 
   /* Menu mobile : les mêmes trois entrées que l'en-tête et le pied de page */
   function mobileMenu() {
-    var groups = [["Shop", ["Récolte 02 en cours", "Toutes les pièces", "Par marque", "Récoltes passées"]], ["Location & RP", ["Archives à louer", "Tarifs et options"]], ["À propos", ["Simé Archives", "Jardin Créole", "Contact"]]];
+    var groups = [["Shop", ["Récolte 02 en cours", "Toutes les pièces", "Par marque", "Récoltes passées"]], ["Location & RP", ["Archives à louer", "Tarifs et options"]], ["À propos", ["Simé Archives", "Contact"]]];
     return "<aside class='sa-drawer sa-drawer--left sa-menu' data-sa='menu' aria-label='Menu'>" +
       "<div class='sa-drawer__head'><span class='sa-label'>Menu</span><button data-action='close' aria-label='Fermer'>" + icon("close") + "</button></div>" +
       "<div class='sa-drawer__body'>" + groups.map(function (g, i) { return "<details class='sa-menu__grp'" + (i === 0 ? " open" : "") + "><summary class='sa-label'>" + g[0] + "<span class='sa-acc__plus' aria-hidden='true'></span></summary><ul>" + g[1].map(function (l) { return "<li><a href='#'>" + l + "</a></li>"; }).join("") + "</ul></details>"; }).join("") + "</div>" +
@@ -470,7 +470,7 @@
       "<div><p class='sa-footer__sign'>Ce qui a été semé revient autrement.</p><p class='sa-footer__gloss sa-mono sa-muted'>Simé : « semé », en créole.</p><form class='sa-form' data-sa='news'><span class='sa-label'>La lettre des récoltes</span><div class='sa-field'><label class='sa-sr' for='news-mail'>E-mail</label><input id='news-mail' type='email' placeholder='Votre e-mail' required><button class='sa-label' type='submit'>OK</button></div><p class='sa-form-ok'>Mèsi. À <span data-sa='recolte-jour'>jeudi</span>, 18 h.</p></form></div>" +
       "<div><h4 class='sa-label'>Shop</h4><ul><li><a href='#'>Récolte en cours</a></li><li><a href='#'>Toutes les pièces</a></li><li><a href='#'>Par marque</a></li><li><a href='#'>Récoltes passées</a></li></ul></div>" +
       "<div><h4 class='sa-label'>Location & RP</h4><ul><li><a href='#'>Archives à louer</a></li><li><a href='#'>Tarifs et options</a></li></ul></div>" +
-      "<div><h4 class='sa-label'>À propos</h4><ul><li><a href='#'>Simé Archives</a></li><li><a href='#'>Jardin Créole</a></li><li><a href='#' aria-label='Instagram de Simé, @sime.archives'>@sime.archives</a></li><li><a href='#'>Contact</a></li></ul></div>" +
+      "<div><h4 class='sa-label'>À propos</h4><ul><li><a href='#'>Simé Archives</a></li><li><a href='#' aria-label='Instagram de Simé, @sime.archives'>@sime.archives</a></li><li><a href='#'>Contact</a></li></ul></div>" +
       "<div><h4 class='sa-label'>FAQ</h4><ul><li><a href='#'>Quand a lieu la prochaine récolte ?</a></li><li><a href='#'>Comment choisir ma taille ?</a></li><li><a href='#'>Puis-je retourner une pièce ?</a></li><li><a href='#'>Que peut-on louer ?</a></li><li><a href='#'>Toutes les questions</a></li></ul></div>" +
       "</div><div class='sa-footer__base sa-mono sa-muted'><span>© 2026 Simé Archives · Paris</span><span>CGV · Mentions légales · Confidentialité</span><span>FR / EN</span></div></footer>";
   }
