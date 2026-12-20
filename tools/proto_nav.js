@@ -8,7 +8,7 @@
     ["shop.html", ["Shop", "Le Shop", "Toutes les pièces", "Tout le Shop", "Entrer →", "Récoltes passées", "Archives de créateurs", "Par marque"]],
     ["location.html", ["Location & RP", "Louer", "Tarifs et options", "Location look", "Location pièces", "Options", "Louer un look", "Les looks à louer", "Réserver →", "Formules et options", "Disponibilités et réservation", "Formules et tarifs", "Option stylisme et photo", "Pros · demande de devis", "Stylistes", "Artistes & musiciens", "Marques · demande de devis"]],
     ["journal.html", ["Journaling", "Tout le Journaling", "Fiches d'archive", "Fiches d’archive", "Lookbooks par shoot", "Archives caribéennes", "Lire la fiche d’archive", "Le défilé", "Le lookbook", "Une interview"]],
-    ["apropos.html", ["À propos", "Simé Archives", "L’histoire de Simé", "Jardin Créole"]],
+    ["apropos.html", ["À propos", "Simé Archives", "L’histoire de Simé"]],
     ["aide.html#livraison", ["Livraison et retours"]],
     ["aide.html#mesures", ["Guide des mesures"]],
     ["aide.html#location", ["Conditions de location"]],
