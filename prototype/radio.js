@@ -72,8 +72,8 @@
     ".sr .sr-panel{position:absolute;left:0;bottom:100%;margin-bottom:8px;background:var(--ink);width:min(420px,calc(100vw - 24px));box-sizing:border-box;padding:10px;display:flex;flex-direction:column;gap:8px}" +
     ".sr:not(.is-open) .sr-panel{left:-9999px;width:1px;height:1px;overflow:hidden;padding:0}" +
     ".sr-frame{display:block;width:100%;height:152px;border:0;border-radius:12px;background:#121212}" +
-    ".sr-foot{display:flex;justify-content:space-between;align-items:center;gap:12px}" +
-    ".sr .sr-next{display:none;font:400 11px/1 var(--font-mono);color:var(--on-ink);height:28px}.sr.is-shuffle .sr-next{display:inline-flex}" +
+    ".sr-foot{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.sr-foot .sr-src{align-self:auto}" +
+    ".sr .sr-next{display:none;font:400 11px/1 var(--font-mono);color:var(--on-ink);padding:0;text-decoration:underline;text-underline-offset:3px}.sr.is-shuffle .sr-next{display:inline-flex}" +
     ".sr-src{font:400 11px/1 var(--font-mono);color:var(--photocopy);text-decoration:underline;text-underline-offset:3px;align-self:flex-start}" +
     /* Au-dessus de la barre de réservation de la location, comme le bouton du plan ; masqué quand un tiroir est ouvert */
     "body:has(.lb-bar) .sr{bottom:calc(84px + env(safe-area-inset-bottom,0px))}" +
