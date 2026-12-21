@@ -232,7 +232,7 @@ var DUR = [
   { id: "2s", label: "2 semaines", pct: 30, fee: 30, note: "vacances" },
   { id: "pro", label: "Shoot pro · 1 jour", pct: 20, fee: 20, note: "shoot, clip, campagne" }
 ];
-var STYLE = 250, PHOTO = 250, PRO_FROM = "1 000 €"; /* forfaits pros (21 décembre) : vestiaire clip dès 1 000 €, lookbook dès 1 200 €, campagne dès 1 500 €, à valider après les premiers devis */ /* prix de la maquette, à confirmer */
+var STYLE = 250, PHOTO = 250; /* forfaits pros (21 décembre) : prix jamais affichés sur le site, la page pousse à prendre contact */ /* prix de la maquette, à confirmer */
 /* Prix (17 novembre) : forfait par location + pourcentage de la valeur : 20 € + 10 % (3 jours), 25 € + 20 % (1 semaine), 30 € + 30 % (2 semaines). Même calcul pour un look ou des pièces, plus de minimum */
 function pctOf(id) { return durOf(id).pct; }
 var PACKS = [
@@ -286,7 +286,7 @@ function packCard(p) {
     /* Pas de pourcentage ici (17 novembre) : un prix en euros, le calcul détaillé n'apparaît qu'au récapitulatif */
     '<span class="sa-mono sa-muted">' + (p.id === "pro" ? "FORFAIT" : "DÈS 3 JOURS") + '</span><h3>' + p.name + '</h3><span style="font-size:13px;line-height:19px">' + p.desc + '</span>' +
     '<ul>' + p.inc.map(function (t) { return '<li>' + t + '</li>'; }).join("") + '</ul>' +
-    '<span class="lc-pack__price">' + (p.id === "pro" ? '<span class="sa-mono sa-muted">À PARTIR DE</span><b>' + PRO_FROM + '</b>' : '<span class="sa-mono sa-muted">À PARTIR DE</span><b>' + S.euro(from) + '</b>') + '</span></button>';
+    '<span class="lc-pack__price">' + (p.id === "pro" ? '<span class="sa-mono sa-muted">TARIF</span><b>Sur devis</b>' : '<span class="sa-mono sa-muted">À PARTIR DE</span><b>' + S.euro(from) + '</b>') + '</span></button>';
 }
 
 function itemCard(it, isLook) {
@@ -314,14 +314,14 @@ function anyBusy() { return st.mode === "look" ? st.sel.some(function (id) { ret
 function toast(msg) { var t = document.querySelector(".sa-toast") || document.body.appendChild(Object.assign(document.createElement("div"), { className: "sa-toast", role: "status" })); t.textContent = msg; t.classList.add("is-on"); setTimeout(function () { t.classList.remove("is-on"); }, 2200); }
 var FAQ = S.accordion([
   { title: "Peut-on louer une seule pièce ?", html: "Oui, toute pièce d’au moins 100 € de valeur, au Shop comme aux Archives. En dessous, elle se loue dans son look, ou s’achète. Une pièce du Shop louée puis achetée : le prix de la location est déduit." },
-  { title: "Comment est calculé le prix ?", html: "Un forfait par location (nettoyage et préparation), plus un pourcentage de la valeur des pièces : 20 € + 10 % pour 3 jours, 25 € + 20 % pour une semaine, 30 € + 30 % pour deux semaines. Le forfait est compté une fois, quel que soit le nombre de pièces. Une location coûte au moins 30 €, et ne dépasse pas la moitié de la valeur des pièces. Shoot pro : forfaits à partir de 1 000 €, après un appel de 15 minutes." },
+  { title: "Comment est calculé le prix ?", html: "Un forfait par location (nettoyage et préparation), plus un pourcentage de la valeur des pièces : 20 € + 10 % pour 3 jours, 25 € + 20 % pour une semaine, 30 € + 30 % pour deux semaines. Le forfait est compté une fois, quel que soit le nombre de pièces. Une location coûte au moins 30 €, et ne dépasse pas la moitié de la valeur des pièces. Shoot pro : sur devis, après un appel de 15 minutes." },
   { title: "La caution", html: "Une empreinte bancaire du montant de la valeur, sans débit. Elle est libérée sous 48 h après le contrôle de la pièce." },
   { title: "Nettoyage et petits accrocs", html: "Le nettoyage est inclus. En cas de dommage, un devis de réparation est fait avant toute retenue." },
   { title: "Les photos de la soirée", html: "8 photos retouchées livrées. Simé garde les droits et peut les publier." }
 ]);
 var PRO = '<section class="sa-wrap lc-pro-wrap"><div class="lc-pro-sep"><span class="sa-label">Vous êtes pro ?</span><span class="sa-mono sa-muted">Hors réservation en ligne · un appel, puis un devis</span></div><div class="lc-pro" id="s-pro"><div><span class="sa-mono sa-muted">PROS · ARTISTES, PRODUCTIONS, MARQUES</span><h2>Un shoot, un clip, une campagne ?</h2><p style="margin:0;max-width:420px">Pour les artistes, productions et marques afro-caribéennes de Paris qui ont besoin d\'un vestiaire d\'archives stylé, livré clé en main.</p>' +
-  '<ul class="lc-pro__offers">' + [["Vestiaire clip", "3 à 5 looks, essayage, stylisme sur le tournage", "1 000 €"], ["Lookbook", "Sélection et stylisme d\'une série, sur une journée", "1 200 €"], ["Campagne", "Vestiaire et stylisme sur deux jours", "1 500 €"]].map(function (o) { return '<li><span><b>' + o[0] + '</b><small>' + o[1] + '</small></span><span class="sa-price">dès ' + o[2] + '</span></li>'; }).join("") + '</ul>' +
-  '<p style="margin:0;max-width:420px">Un appel de 15 minutes pour comprendre le projet, puis un devis sous 48 h.</p></div>' +
+  '<ul class="lc-pro__offers">' + [["Vestiaire clip", "3 à 5 looks, essayage, stylisme sur le tournage"], ["Lookbook", "Sélection et stylisme d\'une série, sur une journée"], ["Campagne", "Vestiaire et stylisme sur deux jours"]].map(function (o) { return '<li><span><b>' + o[0] + '</b><small>' + o[1] + '</small></span></li>'; }).join("") + '</ul>' +
+  '<p style="margin:0;max-width:420px">Parlez-nous de votre projet : Simé vous rappelle pour un échange de 15 minutes, puis vous envoie un devis sous 48 h.</p></div>' +
   '<form class="lc-form" data-sa="quote"><label>Nom<input required></label><label>E-mail<input type="email" required></label><label>Forfait<select><option>Vestiaire clip</option><option>Lookbook</option><option>Campagne</option><option>Autre projet</option></select></label><label>Dates du projet<input placeholder="ex. 3 et 4 décembre"></label><label class="full">Vos disponibilités pour l\'appel<input placeholder="ex. mardi après 14 h"></label><label class="full">Looks ou pièces souhaités<textarea placeholder="ex. Nylon et voile, SA-007"></textarea></label><div class="full">' + S.button("Demander un appel", { variant: "secondary" }) + '</div></form></div></section>';
 
 var st = { pack: "", mode: "look", sel: [], dur: "3j", date: "", opts: { style: false, photo: false, extra: false }, delivery: "atelier" };
