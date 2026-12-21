@@ -266,6 +266,21 @@
     "en message privé sur instagram, @sime.archives. réponse sous 48 h.": "By direct message on Instagram, @sime.archives. Reply within 48 hours.", "écrivez à simé en message privé sur instagram, @sime.archives. réponse sous 48 h.": "Message Simé directly on Instagram, @sime.archives. Reply within 48 hours.",
     "aide": "Help", "conditions de location": "Rental terms", "guide des mesures": "Measurement guide", "shop · simé archives": "Shop · Simé Archives", "récolte 02 · simé archives": "Harvest 02 · Simé Archives",
     "simé archives · récolte 02": "Simé Archives · Harvest 02", "vanina": "Vanina", "laury": "Laury", "laury": "Laury"
+    ,
+    // Radio Simé (déjà en anglais dans radio.js : entrées identiques pour ne pas les signaler)
+    "radio simé": "Radio Simé", "open radio simé": "Open Radio Simé", "fold the radio": "Fold the radio", "listen on spotify (new tab)": "Listen on Spotify (new tab)", "simé's soundtrack": "Simé's soundtrack",
+    // Mangrove Librairie (21 décembre) : le nom reste en français
+    "mangrove librairie": "Mangrove Librairie", "ouverture de mangrove librairie": "Opening of Mangrove Librairie", "vol. 01": "Vol. 01",
+    "des livres à emprunter ou à acheter": "Books to borrow or to buy", "prêt à paris": "Lending in Paris", "prêt": "Lending",
+    "photographie": "Photography", "jardins": "Gardens", "mode et archives": "Fashion and archives", "table": "Table", "poésie": "Poetry", "essais": "Essays", "toutes les essences": "All essences",
+    "photographie, jardins, mode et archives, table, poésie, essais": "Photography, gardens, fashion and archives, table, poetry, essays",
+    "forêt des rivages, entre terre et mer, où les racines se croisent et abritent les graines.": "A shoreline forest, between land and sea, where roots cross and shelter seeds.",
+    "chez simé : des livres à emprunter, ou à acheter.": "At Simé: books to borrow, or to buy.",
+    "trois semaines, retrait et retour à l'atelier.": "Three weeks, pick-up and return at the studio.",
+    "vous l'empruntez et il vous plaît ?": "You borrowed it and you like it?", "achetez-le : le prêt est déduit du prix.": "Buy it: the loan is deducted from the price.",
+    "( emprunter )": "( Borrow )", "acheter": "Buy", "[prix] )": "[PRICE] )", "éditeur": "Publisher",
+    "simé prête aussi des livres, comme on prête des graines :": "Simé also lends books, the way one lends seeds:",
+    "réunit les livres qui nourrissent les récoltes, à emprunter trois semaines à paris ou à acheter.": "brings together the books that feed the harvests, to borrow for three weeks in Paris or to buy."
   };
   var PLURAL_EN = { "jupes": "skirts", "vestes": "jackets", "hauts": "tops", "robes": "dresses", "accessoires": "accessories", "chaussures": "shoes" };
   var DAYS = { lundi: "Monday", mardi: "Tuesday", mercredi: "Wednesday", jeudi: "Thursday", vendredi: "Friday", samedi: "Saturday", dimanche: "Sunday" };
@@ -289,6 +304,7 @@
   var name = function (s) { var r = DN[norm(s)]; return r ? fixCase(s, r) : s; };
 
   var RULES = [
+    [/^\( ([^()]+)$/, function (m) { return "( " + t(m[1]); }],
     [/^(.+), gros plan sur la pièce$/, function (m) { return t(m[1]) + ", close-up of the piece"; }],
     [/^(.+), portée dans le look complet$/, function (m) { return t(m[1]) + ", worn in the full look"; }],
     [/^Ajouter (.+) aux favoris$/, function (m) { return "Add " + t(m[1]) + " to favourites"; }],

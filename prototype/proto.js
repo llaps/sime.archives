@@ -10,7 +10,7 @@
     ["location.html", ["Location & RP", "Louer", "Tarifs et options", "Location look", "Location pièces", "Options", "Réserver →", "Formules et options", "Disponibilités et réservation", "Formules et tarifs", "Option stylisme et photo", "Pros · demande de devis", "Stylistes", "Artistes & musiciens", "Marques · demande de devis"]],
     ["archives.html", ["Journaling", "Tout le Journaling", "Fiches d'archive", "Fiches d’archive", "Lookbooks par shoot", "Archives caribéennes", "Le défilé", "Le lookbook", "Une interview"]],
     ["apropos.html", ["À propos", "Simé Archives", "L’histoire de Simé"]],
-    ["grainotheque.html", ["Grainothèque", "La Grainothèque"]],
+    ["mangrove.html", ["Mangrove Librairie", "Mangrove"]],
     ["aide.html#q-recolte", ["Quand a lieu la prochaine récolte ?"]],
     ["aide.html#q-taille", ["Comment choisir ma taille ?"]],
     ["aide.html#q-retour", ["Puis-je retourner une pièce ?"]],

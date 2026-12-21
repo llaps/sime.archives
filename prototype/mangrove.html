@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Grainothèque · Simé Archives</title><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css"><script src="bundle.js"></script>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mangrove Librairie · Simé Archives</title><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css"><script src="bundle.js"></script>
 <style>html,body{margin:0;background:var(--paper)} .sa-page{height:100vh;overflow-y:auto;overflow-x:hidden;position:relative;scroll-timeline:--gt y}
-/* Grainothèque (21 décembre) : ouverture en mosaïque qui s'efface au défilement, puis les livres un à un.
+/* Mangrove Librairie (21 décembre ; nom choisi par Laury, ex-« Grainothèque ») : ouverture en mosaïque qui s'efface au défilement, puis les livres un à un.
    Images : herbier Simé, d'après les photographies de Karl Blossfeldt (Urformen der Kunst, 1928, domaine public). */
 .gt-open{height:200vh;position:relative}
 .gt-stick{position:sticky;top:0;height:100vh;overflow:hidden}
@@ -59,7 +59,7 @@
 <body class="sa"><div class="sa-page" id="r"></div>
 <script>
 var S = window.SimeArchives;
-/* Le fonds de la Grainothèque. Les prix de Simé restent à fixer : « [PRIX] » en attendant. */
+/* Le fonds de Mangrove Librairie. Les prix de Simé restent à fixer : « [PRIX] » en attendant. */
 var ESS = [["photo", "Photographie"], ["jardins", "Jardins"], ["mode", "Mode et archives"], ["table", "Table"], ["poesie", "Poésie"], ["essais", "Essais"]];
 var BOOKS = [
   ["001", "photo", "Simé", "Laury Lapuly", "2023", "Livre photo"],
@@ -101,8 +101,8 @@ for (var i = 0; i < 40; i++) {
 
 function count(e) { return BOOKS.filter(function (b) { return b[1] === e; }).length; }
 var side =
-  '<aside class="gt-side"><span class="sa-mono sa-muted">SIMÉ ARCHIVES · GRAINOTHÈQUE</span><h2>grainothèque</h2><span class="sa-mono sa-muted">/ɡʁɛ.nɔ.tɛk/ · n. f.</span>' +
-  '<p>Lieu où l’on prend une semence, où l’on en rapporte une. Chez Simé : des livres à emprunter, ou à acheter.</p>' +
+  '<aside class="gt-side"><span class="sa-mono sa-muted">SIMÉ ARCHIVES · MANGROVE LIBRAIRIE</span><h2 data-sa-lang>mangrove</h2><span class="sa-mono sa-muted">/mɑ̃.ɡʁɔv/ · n. f.</span>' +
+  '<p>Forêt des rivages, entre terre et mer, où les racines se croisent et abritent les graines. Chez Simé : des livres à emprunter, ou à acheter.</p>' +
   '<nav class="gt-ess" aria-label="Essences"><button type="button" data-ess="" aria-pressed="true">( Toutes les essences · ' + BOOKS.length + ' )</button>' +
   ESS.map(function (e) { return '<button type="button" data-ess="' + e[0] + '" aria-pressed="false">( ' + e[1] + ' · ' + count(e[0]) + ' )</button>'; }).join("") + '</nav>' +
   '<div class="gt-view" role="group" aria-label="Affichage"><button type="button" data-view="covers" aria-pressed="true">Couvertures</button><span class="sa-muted">/</span><button type="button" data-view="index" aria-pressed="false">Index</button></div>' +
@@ -118,14 +118,14 @@ var list = BOOKS.map(function (b, n) {
 }).join("");
 
 var index = '<div class="gt-index"><table><thead><tr><th>N°</th><th>Titre</th><th>Auteur</th><th>Éditeur</th><th>Essence</th></tr></thead><tbody>' +
-  BOOKS.map(function (b) { return '<tr data-ess="' + b[1] + '"><td class="sa-mono">GR-' + b[0] + '</td><td data-sa-lang>' + b[2] + '</td><td data-sa-lang>' + b[3] + '</td><td data-sa-lang>' + b[5] + (b[4] ? ', ' + b[4] : '') + '</td><td class="sa-mono">' + essName[b[1]] + '</td></tr>'; }).join("") +
+  BOOKS.map(function (b) { return '<tr data-ess="' + b[1] + '"><td class="sa-mono">ML-' + b[0] + '</td><td data-sa-lang>' + b[2] + '</td><td data-sa-lang>' + b[3] + '</td><td data-sa-lang>' + b[5] + (b[4] ? ', ' + b[4] : '') + '</td><td class="sa-mono">' + essName[b[1]] + '</td></tr>'; }).join("") +
   '</tbody></table></div>';
 
 document.getElementById("r").innerHTML = S.announcementBar() + S.header({}) +
   '<img class="gt-tex" src="herbier/cucurbita.png" alt="" style="right:-60px;top:80px;width:420px;opacity:.28">' +
   '<img class="gt-tex" src="herbier/ptelea.png" alt="" style="left:-80px;bottom:-60px;width:460px;opacity:.2">' +
-  '<section class="gt-open" aria-label="Ouverture de la Grainothèque"><div class="gt-stick">' +
-  '<div class="gt-title"><span class="sa-mono">SIMÉ ARCHIVES · GRAINOTHÈQUE · VOL. 01</span><h1>GRAINO&shy;THÈQUE</h1>' +
+  '<section class="gt-open" aria-label="Ouverture de Mangrove Librairie"><div class="gt-stick">' +
+  '<div class="gt-title"><span class="sa-mono">SIMÉ ARCHIVES · MANGROVE LIBRAIRIE · VOL. 01</span><h1 data-sa-lang>MANGROVE<br>LIBRAIRIE</h1>' +
   '<span class="sa-mono">DES LIVRES À EMPRUNTER OU À ACHETER · ' + ESS.map(function (e) { return e[1].toUpperCase(); }).join(", ") + ' · PRÊT À PARIS</span></div>' +
   '<div class="gt-grid" aria-hidden="true">' + cells + '</div></div></section>' +
   '<div class="gt-row">' + side + '<div class="gt-books">' + list + '</div>' + index + '</div>' +
