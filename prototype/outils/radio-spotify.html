@@ -31,6 +31,8 @@ p{margin:0;line-height:1.55}
   <button id="go" type="button">Autoriser</button>
 </section>
 
+<p id="wait" hidden>Échange avec Spotify en cours…</p>
+
 <section id="s2" hidden>
   <p id="ok"></p>
   <p>Copiez ce jeton et collez-le dans GitHub, dans le secret <b>SPOTIFY_REFRESH_TOKEN</b>. Ne le partagez avec personne.</p>
@@ -65,24 +67,31 @@ p{margin:0;line-height:1.55}
     sessionStorage.removeItem("sr-auth");
     history.replaceState(null, "", redirect);
     if (!saved || saved.state !== q.get("state")) { err("La demande a expiré. Recommencez depuis le début."); return; }
-    document.getElementById("s1").hidden = true;
-    fetch("https://accounts.spotify.com/api/token", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded", "Authorization": "Basic " + btoa(saved.cid + ":" + saved.sec) },
-      body: new URLSearchParams({ grant_type: "authorization_code", code: q.get("code"), redirect_uri: redirect })
-    }).then(function (r) { return r.json(); }).then(function (t) {
-      if (!t.refresh_token) throw new Error(t.error_description || t.error || "réponse inattendue");
-      document.getElementById("tok").value = t.refresh_token;
-      document.getElementById("s2").hidden = false;
-      /* Vérification : la playlist se lit bien avec ce compte */
-      return fetch("https://api.spotify.com/v1/playlists/" + PLAYLIST + "/items?limit=1", { headers: { "Authorization": "Bearer " + t.access_token } })
-        .then(function (r) { return r.json(); })
-        .then(function (p) {
-          document.getElementById("ok").textContent = typeof p.total === "number"
-            ? "C'est bon : Spotify donne accès à la playlist Radio Simé (" + p.total + " morceaux)."
-            : "Autorisation reçue, mais la playlist ne se lit pas avec ce compte. Vérifiez que la playlist Radio Simé appartient bien à ce compte Spotify.";
-        });
-    }).catch(function (e) { document.getElementById("s1").hidden = false; err("L'échange avec Spotify a échoué : " + e.message); });
+    var wait = document.getElementById("wait"); wait.hidden = false;
+    function fail(t) { wait.hidden = true; document.getElementById("s1").hidden = false; err(t); }
+    var timer = setTimeout(function () { fail("Spotify ne répond pas. Rechargez la page et recommencez."); }, 20000);
+    /* Identifiants envoyés dans le corps de la requête (et non en en-tête) : requête simple, sans vérification préalable du navigateur */
+    try {
+      fetch("https://accounts.spotify.com/api/token", {
+        method: "POST",
+        body: new URLSearchParams({ grant_type: "authorization_code", code: q.get("code"), redirect_uri: redirect, client_id: saved.cid, client_secret: saved.sec })
+      }).then(function (r) { return r.json(); }).then(function (t) {
+        clearTimeout(timer);
+        if (!t.refresh_token) throw new Error(t.error_description || t.error || "réponse inattendue");
+        wait.hidden = true;
+        document.getElementById("tok").value = t.refresh_token;
+        document.getElementById("s2").hidden = false;
+        document.getElementById("ok").textContent = "Jeton reçu. Vérification de la playlist…";
+        /* Vérification : la playlist se lit bien avec ce compte */
+        return fetch("https://api.spotify.com/v1/playlists/" + PLAYLIST + "/items?limit=1", { headers: { "Authorization": "Bearer " + t.access_token } })
+          .then(function (r) { return r.json(); })
+          .then(function (p) {
+            document.getElementById("ok").textContent = typeof p.total === "number"
+              ? "C'est bon : Spotify donne accès à la playlist Radio Simé (" + p.total + " morceaux)."
+              : "Jeton reçu, mais la playlist ne se lit pas avec ce compte (" + ((p.error && p.error.message) || "réponse inattendue") + "). Copiez quand même le jeton et prévenez Claude.";
+          }, function () { document.getElementById("ok").textContent = "Jeton reçu. La vérification de la playlist n'a pas abouti, mais vous pouvez copier le jeton."; });
+      }).catch(function (e) { clearTimeout(timer); fail("L'échange avec Spotify a échoué : " + e.message + ". Rechargez la page et recommencez."); });
+    } catch (e) { clearTimeout(timer); fail("Erreur : " + e.message); }
   }
 
   document.getElementById("copy").addEventListener("click", function () {
