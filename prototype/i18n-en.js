@@ -162,6 +162,16 @@
     "pros · stylistes, marques, artistes": "Professionals · stylists, brands, artists", "un shoot, un clip, une campagne ?": "A shoot, a music video, a campaign?",
     "formule shoot pro : looks et pièces d'archive à la journée, plusieurs pièces à la fois, sur devis. réponse sous 48 h.": "Pro shoot plan: looks and archive pieces by the day, several pieces at once, on quote. Reply within 48 hours.",
     "pros · demande de devis": "Professionals · request a quote",
+    "formule shoot pro : trois forfaits, vestiaire clip, lookbook ou campagne, à partir de 1 000 €. un appel de 15 minutes, puis un devis sous 48 h.": "Pro shoot plan: three packages, music video wardrobe, lookbook or campaign, from €1,000. A 15-minute call, then a quote within 48 hours.",
+    "la formule shoot pro : trois forfaits, vestiaire clip, lookbook ou campagne, à partir de 1 000 €. un appel de 15 minutes, puis un devis sous 48 h.": "The Pro shoot plan: three packages, music video wardrobe, lookbook or campaign, from €1,000. A 15-minute call, then a quote within 48 hours.",
+    "vestiaire clip, lookbook ou campagne, en forfait.": "Music video wardrobe, lookbook or campaign, as a package.", "sélection, essayage et stylisme par laury": "Selection, fitting and styling by Laury", "un appel de 15 min avant le devis": "A 15-minute call before the quote",
+    "forfait": "Package", "demander un appel": "Request a call", "hors réservation en ligne · un appel, puis un devis": "Not booked online · a call, then a quote",
+    "pros · artistes, productions, marques": "Professionals · artists, productions, brands",
+    "pour les artistes, productions et marques afro-caribéennes de paris qui ont besoin d'un vestiaire d'archives stylé, livré clé en main.": "For Afro-Caribbean artists, productions and brands in Paris who need a styled archive wardrobe, delivered ready to wear.",
+    "vestiaire clip": "Music video wardrobe", "3 à 5 looks, essayage, stylisme sur le tournage": "3 to 5 looks, fitting, styling on set", "lookbook": "Lookbook", "sélection et stylisme d'une série, sur une journée": "Selection and styling of a series, over one day", "vestiaire et stylisme sur deux jours": "Wardrobe and styling over two days",
+    "un appel de 15 minutes pour comprendre le projet, puis un devis sous 48 h.": "A 15-minute call to understand the project, then a quote within 48 hours.",
+    "autre projet": "Other project", "dates du projet": "Project dates", "vos disponibilités pour l'appel": "When you are free for the call", "ex. mardi après 14 h": "e.g. Tuesday after 2 pm",
+    "mèsi. simé vous propose un créneau d'appel sous 48 h.": "Mèsi. Simé will suggest a call slot within 48 hours.",
     // Location (tunnel)
     "louer un look simé": "Rent a Simé look", "le vestiaire de nos shoots, le temps d'une soirée. tout se passe sur cette page : chaque étape s'ouvre sous la précédente, et le prix se calcule en direct.": "The wardrobe of our shoots, for an evening. Everything happens on this page: each step opens below the previous one, and the price is calculated live.",
     "votre formule": "Your plan", "lisez les formules, comparez, choisissez. rien n'est réservé tant que vous n'avez pas validé.": "Read the plans, compare, choose. Nothing is booked until you confirm.",
@@ -204,7 +214,7 @@
     "questions": "Questions", "avant de réserver": "Before booking", "peut-on louer une seule pièce ?": "Can I rent a single piece?",
     "oui, toute pièce d'au moins 100 € de valeur, au shop comme aux archives. en dessous, elle se loue dans son look, ou s'achète. une pièce du shop louée puis achetée : le prix de la location est déduit.": "Yes, any piece worth at least €100, from the Shop or the Archives. Below that, it is rented within its look, or bought. A Shop piece rented then bought: the rental price is taken off.",
     "comment est calculé le prix ?": "How is the price calculated?",
-    "un forfait par location (nettoyage et préparation), plus un pourcentage de la valeur des pièces : 20 € + 10 % pour 3 jours, 25 € + 20 % pour une semaine, 30 € + 30 % pour deux semaines. le forfait est compté une fois, quel que soit le nombre de pièces. une location coûte au moins 30 €, et ne dépasse pas la moitié de la valeur des pièces. shoot pro : sur devis.": "A flat fee per rental (cleaning and preparation), plus a share of the pieces' value: €20 + 10% for 3 days, €25 + 20% for a week, €30 + 30% for two weeks. The fee is counted once, whatever the number of pieces. A rental costs at least €30 and never more than half the pieces' value. Pro shoot: on quote.",
+    "un forfait par location (nettoyage et préparation), plus un pourcentage de la valeur des pièces : 20 € + 10 % pour 3 jours, 25 € + 20 % pour une semaine, 30 € + 30 % pour deux semaines. le forfait est compté une fois, quel que soit le nombre de pièces. une location coûte au moins 30 €, et ne dépasse pas la moitié de la valeur des pièces. shoot pro : forfaits à partir de 1 000 €, après un appel de 15 minutes.": "A flat fee per rental (cleaning and preparation), plus a share of the pieces' value: €20 + 10% for 3 days, €25 + 20% for a week, €30 + 30% for two weeks. The fee is counted once, whatever the number of pieces. A rental costs at least €30 and never more than half the pieces' value. Pro shoot: packages from €1,000, after a 15-minute call.",
     "la caution": "The deposit", "une empreinte bancaire du montant de la valeur, sans débit. elle est libérée sous 48 h après le contrôle de la pièce.": "A card hold for the value, not charged. It is released within 48 hours after the piece is checked.",
     "nettoyage et petits accrocs": "Cleaning and small snags", "le nettoyage est inclus. en cas de dommage, un devis de réparation est fait avant toute retenue.": "Cleaning is included. If there is damage, a repair quote is made before anything is kept.",
     "les photos de la soirée": "The evening photos", "8 photos retouchées livrées. simé garde les droits et peut les publier.": "8 retouched photos delivered. Simé keeps the rights and may publish them.",
@@ -285,7 +295,7 @@
       .replace(/(janv\.|févr\.|avr\.|juil\.|sept\.|oct\.|nov\.|déc\.)|\b(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\b/gi, function (w) { return MONTHS[w.toLowerCase()] || w; })
       .replace(/\b19 h\b/g, "7 pm").replace(/\b18 h\b/g, "6 pm");
   }
-  function money(s) { return s.replace(/(−|-)?(\d+)(?:,(\d{2}))? €/g, function (m, neg, a, b) { return (neg ? "−" : "") + "€" + a + (b ? "." + b : ""); }).replace(/(\d+) h\b/g, function (m, n) { return n === "18" ? "6 pm" : n === "19" ? "7 pm" : n + " hours"; }).replace(/(\d+) %/g, "$1%"); }
+  function money(s) { return s.replace(/(−|-)?(\d{1,3}(?:[  ]\d{3})+|\d+)(?:,(\d{2}))? €/g, function (m, neg, a, b) { return (neg ? "−" : "") + "€" + a.replace(/[  ]/g, ",") + (b ? "." + b : ""); }).replace(/(\d+) h\b/g, function (m, n) { return n === "18" ? "6 pm" : n === "19" ? "7 pm" : n + " hours"; }).replace(/(\d+) %/g, "$1%"); }
   var name = function (s) { var r = DN[norm(s)]; return r ? fixCase(s, r) : s; };
 
   var RULES = [
@@ -371,7 +381,7 @@
   function t(s) {
     if (!s) return s;
     var lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0], x = s.trim();
-    if (!x || !/[a-zà-ÿ]/i.test(x)) return s.replace(/(−|-)?(\d+),(\d{2}) €/g, "$1€$2.$3").replace(/(\d+) €/g, "€$1");
+    if (!x || !/[a-zà-ÿ]/i.test(x)) return s.replace(/(−|-)?(\d+),(\d{2}) €/g, "$1€$2.$3").replace(/(\d{1,3}(?:[  ]\d{3})+|\d+) €/g, function (m, n) { return "€" + n.replace(/[  ]/g, ","); });
     var out;
     var caps = x === x.toUpperCase() && x !== x.toLowerCase();
     if (caps) { var low = core(x.toLowerCase()); out = low === x.toLowerCase() ? core(x) : low.toUpperCase(); }
