@@ -121,7 +121,7 @@ var index = '<div class="gt-index"><table><thead><tr><th>N°</th><th>Titre</th><
   BOOKS.map(function (b) { return '<tr data-ess="' + b[1] + '"><td class="sa-mono">ML-' + b[0] + '</td><td data-sa-lang>' + b[2] + '</td><td data-sa-lang>' + b[3] + '</td><td data-sa-lang>' + b[5] + (b[4] ? ', ' + b[4] : '') + '</td><td class="sa-mono">' + essName[b[1]] + '</td></tr>'; }).join("") +
   '</tbody></table></div>';
 
-document.getElementById("r").innerHTML = S.announcementBar() + S.header({}) +
+document.getElementById("r").innerHTML = S.announcementBar() + S.header({ active: "librairie" }) +
   '<img class="gt-tex" src="herbier/cucurbita.png" alt="" style="right:-60px;top:80px;width:420px;opacity:.28">' +
   '<img class="gt-tex" src="herbier/ptelea.png" alt="" style="left:-80px;bottom:-60px;width:460px;opacity:.2">' +
   '<section class="gt-open" aria-label="Ouverture de Mangrove Librairie"><div class="gt-stick">' +

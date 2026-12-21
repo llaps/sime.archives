@@ -205,7 +205,7 @@
 
   function header(opts) {
     opts = opts || {};
-    var nav = [["shop", "Shop"], ["location", "Location & RP"], ["about", "À propos"]];
+    var nav = [["shop", "Shop"], ["location", "Location & RP"], ["librairie", "Librairie"], ["about", "À propos"]];
     return "<header class='sa-header' data-sa='header'><div class='sa-header__bar sa-wrap'>" +
       "<nav class='sa-nav' aria-label='Principale'>" + nav.map(function (n) { return "<div class='sa-nav__item" + (opts.active === n[0] ? " is-active" : "") + "' data-menu='" + n[0] + "'><a class='sa-label' href='#'" + (opts.active === n[0] ? " aria-current='page'" : "") + ">" + n[1] + "</a></div>"; }).join("") + "</nav>" +
       "<button class='sa-burger' data-action='open-menu' aria-label='Menu'>" + icon("menu") + "</button>" +
@@ -218,12 +218,12 @@
       "</div>" + megaPanel("shop") + megaPanel("location") + "</header>" + mobileMenu() + "<div class='sa-scrim' data-sa='scrim'></div>";
   }
 
-  /* Menu mobile : les mêmes trois entrées que l'en-tête et le pied de page */
+  /* Menu mobile : les mêmes quatre entrées que l'en-tête et le pied de page */
   function mobileMenu() {
-    var groups = [["Shop", ["Récolte 02 en cours", "Toutes les pièces", "Par marque", "Récoltes passées"]], ["Location & RP", ["Archives à louer", "Tarifs et options"]], ["À propos", ["Simé Archives", "Contact"]]];
+    var groups = [["Shop", ["Récolte 02 en cours", "Toutes les pièces", "Par marque", "Récoltes passées"]], ["Location & RP", ["Archives à louer", "Tarifs et options"]], ["Librairie", null], ["À propos", ["Simé Archives", "Contact"]]];
     return "<aside class='sa-drawer sa-drawer--left sa-menu' data-sa='menu' aria-label='Menu'>" +
       "<div class='sa-drawer__head'><span class='sa-label'>Menu</span><button data-action='close' aria-label='Fermer'>" + icon("close") + "</button></div>" +
-      "<div class='sa-drawer__body'>" + groups.map(function (g, i) { return "<details class='sa-menu__grp'" + (i === 0 ? " open" : "") + "><summary class='sa-label'>" + g[0] + "<span class='sa-acc__plus' aria-hidden='true'></span></summary><ul>" + g[1].map(function (l) { return "<li><a href='#'>" + l + "</a></li>"; }).join("") + "</ul></details>"; }).join("") + "</div>" +
+      "<div class='sa-drawer__body'>" + groups.map(function (g, i) { if (!g[1]) return "<a class='sa-menu__grp sa-menu__link sa-label' href='#'>" + g[0] + "</a>"; return "<details class='sa-menu__grp'" + (i === 0 ? " open" : "") + "><summary class='sa-label'>" + g[0] + "<span class='sa-acc__plus' aria-hidden='true'></span></summary><ul>" + g[1].map(function (l) { return "<li><a href='#'>" + l + "</a></li>"; }).join("") + "</ul></details>"; }).join("") + "</div>" +
       "<div class='sa-drawer__foot sa-mono sa-muted'><span><b>FR</b> / EN</span></div></aside>";
   }
 

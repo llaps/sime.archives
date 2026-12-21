@@ -270,7 +270,7 @@
     // Radio Simé (déjà en anglais dans radio.js : entrées identiques pour ne pas les signaler)
     "radio simé": "Radio Simé", "open radio simé": "Open Radio Simé", "fold the radio": "Fold the radio", "listen on spotify (new tab)": "Listen on Spotify (new tab)", "simé's soundtrack": "Simé's soundtrack",
     // Mangrove Librairie (21 décembre) : le nom reste en français
-    "mangrove librairie": "Mangrove Librairie", "ouverture de mangrove librairie": "Opening of Mangrove Librairie", "vol. 01": "Vol. 01",
+    "mangrove librairie": "Mangrove Librairie", "librairie": "Bookshop", "semé, au sens de semence : la graine mise en terre pour une récolte à venir.": "Sown, as in seed: the seed put in the ground for a harvest to come.", "ouverture de mangrove librairie": "Opening of Mangrove Librairie", "vol. 01": "Vol. 01",
     "des livres à emprunter ou à acheter": "Books to borrow or to buy", "prêt à paris": "Lending in Paris", "prêt": "Lending",
     "photographie": "Photography", "jardins": "Gardens", "mode et archives": "Fashion and archives", "table": "Table", "poésie": "Poetry", "essais": "Essays", "toutes les essences": "All essences",
     "photographie, jardins, mode et archives, table, poésie, essais": "Photography, gardens, fashion and archives, table, poetry, essays",
