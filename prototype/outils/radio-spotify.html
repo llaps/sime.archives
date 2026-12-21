@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Radio Simé · autorisation Spotify</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+/* Outil interne, non relié au site : donne à Simé l'autorisation de lire la playlist « Radio Simé » sur le compte Spotify de Laury,
+   pour la lecture aléatoire (voir .github/workflows/radio.yml). Tout se passe dans le navigateur, entre cette page et Spotify :
+   l'identifiant et le code secret de l'app ne sont envoyés qu'à Spotify et ne sont pas gardés après l'autorisation. */
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans)}
+main{max-width:620px;margin:0 auto;padding:56px 20px 96px;display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-size:28px;font-weight:500}
+.mono{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--ink-muted)}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px}
+input,textarea{font:400 14px/1.4 var(--font-mono);padding:10px 0;border:0;border-bottom:1px dashed var(--ink);background:none;color:var(--ink);width:100%}
+textarea{border:1px dashed var(--ink);padding:10px;min-height:96px;resize:vertical;box-sizing:border-box}
+button{font:600 11px/1 var(--font-sans);letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--on-ink);border:0;height:44px;padding:0 18px;cursor:pointer;align-self:flex-start}
+section{display:flex;flex-direction:column;gap:16px}
+p{margin:0;line-height:1.55}
+.err{color:#a1261b}
+[hidden]{display:none!important}
+</style></head>
+<body><main>
+<span class="mono">SIMÉ ARCHIVES · RADIO SIMÉ · OUTIL INTERNE</span>
+<h1>Autoriser la lecture aléatoire</h1>
+
+<section id="s1">
+  <p>Collez l'identifiant (Client ID) et le code secret (Client secret) de votre app Spotify, puis cliquez sur Autoriser. Spotify vous demandera de confirmer avec votre compte.</p>
+  <p class="mono">Adresse de retour à déclarer dans l'app Spotify : <span id="redir"></span></p>
+  <label>Client ID<input id="cid" autocomplete="off" spellcheck="false"></label>
+  <label>Client secret<input id="csec" type="password" autocomplete="off" spellcheck="false"></label>
+  <button id="go" type="button">Autoriser</button>
+</section>
+
+<section id="s2" hidden>
+  <p id="ok"></p>
+  <p>Copiez ce jeton et collez-le dans GitHub, dans le secret <b>SPOTIFY_REFRESH_TOKEN</b>. Ne le partagez avec personne.</p>
+  <textarea id="tok" readonly></textarea>
+  <button id="copy" type="button">Copier le jeton</button>
+</section>
+
+<p id="msg" class="err" hidden></p>
+</main>
+<script>
+(function () {
+  var PLAYLIST = "1jCam13p6jtAfz4LarXaDy";
+  var redirect = location.origin + location.pathname;
+  document.getElementById("redir").textContent = redirect;
+  function err(t) { var m = document.getElementById("msg"); m.textContent = t; m.hidden = false; }
+  var q = new URLSearchParams(location.search);
+
+  document.getElementById("go").addEventListener("click", function () {
+    var cid = document.getElementById("cid").value.trim(), sec = document.getElementById("csec").value.trim();
+    if (!cid || !sec) return err("Il manque l'identifiant ou le code secret.");
+    var state = Math.random().toString(36).slice(2);
+    sessionStorage.setItem("sr-auth", JSON.stringify({ cid: cid, sec: sec, state: state }));
+    location.href = "https://accounts.spotify.com/authorize?" + new URLSearchParams({
+      response_type: "code", client_id: cid, redirect_uri: redirect, state: state,
+      scope: "playlist-read-private playlist-read-collaborative"
+    });
+  });
+
+  if (q.get("error")) { err("Spotify a refusé l'autorisation : " + q.get("error")); history.replaceState(null, "", redirect); }
+  if (q.get("code")) {
+    var saved = null; try { saved = JSON.parse(sessionStorage.getItem("sr-auth")); } catch (e) {}
+    sessionStorage.removeItem("sr-auth");
+    history.replaceState(null, "", redirect);
+    if (!saved || saved.state !== q.get("state")) { err("La demande a expiré. Recommencez depuis le début."); return; }
+    document.getElementById("s1").hidden = true;
+    fetch("https://accounts.spotify.com/api/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded", "Authorization": "Basic " + btoa(saved.cid + ":" + saved.sec) },
+      body: new URLSearchParams({ grant_type: "authorization_code", code: q.get("code"), redirect_uri: redirect })
+    }).then(function (r) { return r.json(); }).then(function (t) {
+      if (!t.refresh_token) throw new Error(t.error_description || t.error || "réponse inattendue");
+      document.getElementById("tok").value = t.refresh_token;
+      document.getElementById("s2").hidden = false;
+      /* Vérification : la playlist se lit bien avec ce compte */
+      return fetch("https://api.spotify.com/v1/playlists/" + PLAYLIST + "/items?limit=1", { headers: { "Authorization": "Bearer " + t.access_token } })
+        .then(function (r) { return r.json(); })
+        .then(function (p) {
+          document.getElementById("ok").textContent = typeof p.total === "number"
+            ? "C'est bon : Spotify donne accès à la playlist Radio Simé (" + p.total + " morceaux)."
+            : "Autorisation reçue, mais la playlist ne se lit pas avec ce compte. Vérifiez que la playlist Radio Simé appartient bien à ce compte Spotify.";
+        });
+    }).catch(function (e) { document.getElementById("s1").hidden = false; err("L'échange avec Spotify a échoué : " + e.message); });
+  }
+
+  document.getElementById("copy").addEventListener("click", function () {
+    var t = document.getElementById("tok"); t.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).catch(function () { document.execCommand("copy"); });
+    this.textContent = "Copié";
+  });
+})();
+</script>
+</body></html>

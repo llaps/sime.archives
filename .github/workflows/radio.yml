@@ -1,0 +1,79 @@
+# Radio Simé : met à jour chaque nuit la liste des morceaux de la playlist Spotify « Radio Simé »
+# (prototype/radio-tracks.json), utilisée par radio.js pour la lecture aléatoire.
+# Depuis février 2026, Spotify ne donne le contenu d'une playlist qu'à sa propriétaire :
+# le programme se connecte avec le compte de Laury (autorisation donnée une fois avec prototype/outils/radio-spotify.html).
+# Secrets du dépôt : SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN.
+# Se lance aussi à la main : onglet Actions > « Radio Simé : liste des morceaux » > Run workflow.
+name: "Radio Simé : liste des morceaux"
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: radio-tracks
+  cancel-in-progress: false
+
+jobs:
+  tracks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lire la playlist sur Spotify
+        id: read
+        env:
+          CID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          CSECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          RTOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+          PLAYLIST: 1jCam13p6jtAfz4LarXaDy
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, sys, urllib.parse, urllib.request
+          cid, sec, rt = os.environ.get("CID"), os.environ.get("CSECRET"), os.environ.get("RTOKEN")
+          if not (cid and sec and rt):
+              print("::notice::Secrets Spotify absents : la liste n'est pas mise à jour.")
+              sys.exit(0)
+          auth = base64.b64encode(f"{cid}:{sec}".encode()).decode()
+          req = urllib.request.Request("https://accounts.spotify.com/api/token",
+              data=urllib.parse.urlencode({"grant_type": "refresh_token", "refresh_token": rt}).encode(),
+              headers={"Authorization": "Basic " + auth, "Content-Type": "application/x-www-form-urlencoded"})
+          res = json.load(urllib.request.urlopen(req))
+          tok = res["access_token"]
+          if res.get("refresh_token") and res["refresh_token"] != rt:
+              print("::warning::Spotify a renvoyé un nouveau jeton : si la mise à jour échoue un jour, refaire l'autorisation.")
+          ids, url = [], f"https://api.spotify.com/v1/playlists/{os.environ['PLAYLIST']}/items?limit=50&additional_types=track"
+          while url:
+              page = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"Authorization": "Bearer " + tok})))
+              for it in page.get("items", []):
+                  t = it.get("item") or it.get("track") or {}
+                  if t.get("type") == "track" and t.get("id") and not t.get("is_local") and t["id"] not in ids:
+                      ids.append(t["id"])
+              url = page.get("next")
+          if not ids:
+              print("::warning::Aucun morceau lu : la liste du site n'est pas modifiée.")
+              sys.exit(0)
+          path = "prototype/radio-tracks.json"
+          try: old = json.load(open(path)).get("tracks", [])
+          except Exception: old = []
+          if old == ids:
+              print(f"Liste inchangée ({len(ids)} morceaux)."); sys.exit(0)
+          json.dump({"playlist": os.environ["PLAYLIST"], "tracks": ids}, open(path, "w"), indent=0)
+          open(os.environ["GITHUB_OUTPUT"], "a").write("changed=1\n")
+          print(f"{len(ids)} morceaux.")
+          PY
+      - name: Enregistrer et publier
+        if: steps.read.outputs.changed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Radio Simé"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prototype/radio-tracks.json
+          git commit -m "Radio Simé : liste des morceaux mise à jour"
+          git push
+          gh workflow run pages.yml --ref main

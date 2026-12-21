@@ -40,8 +40,8 @@
   var KEY = "sa-radio";
   var en = false; try { en = (localStorage.getItem("sa-lang") || "fr") === "en" || /[?&]lang=en\b/.test(location.search); } catch (e) {}
   var T = en
-    ? { radio: "Radio Simé", open: "Open Radio Simé", close: "Fold the radio", fold: "Fold", play: "Listen", listen: "Listen on Spotify", tab: "new tab" }
-    : { radio: "Radio Simé", open: "Ouvrir la Radio Simé", close: "Replier la radio", fold: "Replier", play: "Écouter", listen: "Écouter sur Spotify", tab: "nouvel onglet" };
+    ? { radio: "Radio Simé", open: "Open Radio Simé", close: "Fold the radio", fold: "Fold", play: "Listen", next: "Next track", listen: "Listen on Spotify", tab: "new tab" }
+    : { radio: "Radio Simé", open: "Ouvrir la Radio Simé", close: "Replier la radio", fold: "Replier", play: "Écouter", next: "Morceau suivant", listen: "Écouter sur Spotify", tab: "nouvel onglet" };
   var url = "https://open.spotify.com/playlist/" + RADIO.playlist;
   var embed = "https://open.spotify.com/embed/playlist/" + RADIO.playlist + "?utm_source=generator&theme=0";
 
@@ -72,6 +72,8 @@
     ".sr .sr-panel{position:absolute;left:0;bottom:100%;margin-bottom:8px;background:var(--ink);width:min(420px,calc(100vw - 24px));box-sizing:border-box;padding:10px;display:flex;flex-direction:column;gap:8px}" +
     ".sr:not(.is-open) .sr-panel{left:-9999px;width:1px;height:1px;overflow:hidden;padding:0}" +
     ".sr-frame{display:block;width:100%;height:152px;border:0;border-radius:12px;background:#121212}" +
+    ".sr-foot{display:flex;justify-content:space-between;align-items:center;gap:12px}" +
+    ".sr .sr-next{display:none;font:400 11px/1 var(--font-mono);color:var(--on-ink);height:28px}.sr.is-shuffle .sr-next{display:inline-flex}" +
     ".sr-src{font:400 11px/1 var(--font-mono);color:var(--photocopy);text-decoration:underline;text-underline-offset:3px;align-self:flex-start}" +
     /* Au-dessus de la barre de réservation de la location, comme le bouton du plan ; masqué quand un tiroir est ouvert */
     "body:has(.lb-bar) .sr{bottom:calc(84px + env(safe-area-inset-bottom,0px))}" +
@@ -88,7 +90,8 @@
   box.className = "sr"; box.setAttribute("data-sa-lang", ""); box.setAttribute("role", "region"); box.setAttribute("aria-label", T.radio);
   box.innerHTML =
     "<div class='sr-panel'><div class='sr-slot'></div>" +
-      "<a class='sr-src' href='" + url + "' target='_blank' rel='noopener' aria-label='" + T.listen + " (" + T.tab + ")'>" + T.listen + " ↗</a></div>" +
+      "<div class='sr-foot'><a class='sr-src' href='" + url + "' target='_blank' rel='noopener' aria-label='" + T.listen + " (" + T.tab + ")'>" + T.listen + " ↗</a>" +
+      "<button class='sr-next' type='button'>" + T.next + " →</button></div></div>" +
     "<button class='sr-tab' type='button' aria-label='" + T.open + "' aria-expanded='false'><span class='sr-lab'>" + EPI + T.radio + "</span>" +
       "<span class='sr-act'><span class='sr-on'>" + PLAY + "</span><span class='sr-off'>—</span></span></button>";
   document.body.appendChild(box);
@@ -107,15 +110,35 @@
     f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
     f.src = embed; box.querySelector(".sr-slot").appendChild(f); styleFrame();
   }
+  /* Lecture aléatoire (21 déc., demande de Laury) : le lecteur de Spotify n'a pas de mode aléatoire.
+     radio-tracks.json contient les morceaux de la playlist, mis à jour chaque nuit par .github/workflows/radio.yml.
+     Simé tire les morceaux dans un ordre au hasard, sans répétition avant d'avoir tout passé, et enchaîne à la fin de chacun.
+     Sans liste (fichier vide ou absent), le lecteur joue la playlist dans son ordre. */
+  var queue = [], qi = -1, paused = true, endedFor = null, list = null;
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function nextId() { qi++; if (qi >= queue.length) { var last = queue[queue.length - 1]; queue = shuffle(list); if (queue.length > 1 && queue[0] === last) queue.push(queue.shift()); qi = 0; } return queue[qi]; }
+  function next() { if (!ctrl || !list) return; endedFor = null; ctrl.loadUri("spotify:track:" + nextId()); ctrl.play(); }
   function load() {
     if (started) return; started = true;
     var host = document.createElement("div"); box.querySelector(".sr-slot").appendChild(host);
-    window.onSpotifyIframeApiReady = function (API) {
-      API.createController(host, { uri: "spotify:playlist:" + RADIO.playlist, width: "100%", height: 152 }, function (c) {
+    function make(API) {
+      var uri = list ? "spotify:track:" + nextId() : "spotify:playlist:" + RADIO.playlist;
+      API.createController(host, { uri: uri, width: "100%", height: 152 }, function (c) {
         ctrl = c; styleFrame();
         c.addListener("ready", function () { ready = true; styleFrame(); if (wantPlay) { wantPlay = false; c.play(); } });
+        c.addListener("playback_update", function (e) {
+          var d = (e && e.data) || {}; paused = !!d.isPaused;
+          if (list && d.duration > 0 && d.position >= d.duration - 800 && endedFor !== d.playingURI) { endedFor = d.playingURI; setTimeout(next, 400); }
+        });
       });
-    };
+    }
+    var api = null, gotList = false;
+    function go() { if (api && gotList) make(api); }
+    window.onSpotifyIframeApiReady = function (API) { api = API; go(); };
+    fetch("radio-tracks.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (j) {
+      var t = j && j.tracks; if (t && t.length > 1) { list = t; queue = shuffle(t); box.classList.add("is-shuffle"); }
+      gotList = true; go();
+    });
     var sc = document.createElement("script"); sc.src = "https://open.spotify.com/embed/iframe-api/v1"; sc.async = true;
     sc.onerror = function () { if (host.parentNode) host.parentNode.removeChild(host); plain(); };
     document.head.appendChild(sc);
@@ -143,12 +166,13 @@
     shell.src = location.href;
     document.body.appendChild(shell);
   }
-  function play() { if (ctrl && ready) ctrl.play(); else wantPlay = true; }
+  function play() { if (ctrl && ready) { if (paused) ctrl.play(); } else wantPlay = true; }
   function ui() {
     box.classList.toggle("is-open", st.open);
     tab.setAttribute("aria-expanded", st.open ? "true" : "false"); tab.setAttribute("aria-label", st.open ? T.close : T.open);
   }
   /* Un clic ouvre ou replie le lecteur. Replier ne coupe pas la musique : le lecteur sort de l'écran mais continue de jouer */
+  box.querySelector(".sr-next").addEventListener("click", function () { next(); });
   tab.addEventListener("pointerenter", load);
   tab.addEventListener("focus", load);
   tab.addEventListener("click", function () { st.open = !st.open; save(); if (st.open) { load(); play(); enterShell(); } ui(); });
