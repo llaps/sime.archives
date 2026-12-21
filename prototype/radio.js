@@ -80,7 +80,7 @@
   tab.addEventListener("click", function () { st.open = !st.open; save(); if (st.open) load(); ui(); });
   /* Un clic hors du lecteur, ou la touche Échap, le replie (la musique continue) */
   function fold() { if (!st.open) return; st.open = false; ui(); }
-  document.addEventListener("click", function (e) { if (!box.contains(e.target)) fold(); }, true);
+  document.addEventListener("pointerdown", function (e) { if (!box.contains(e.target)) fold(); }, true);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && st.open) { fold(); tab.focus(); } });
   if (st.open) load();
   ui();

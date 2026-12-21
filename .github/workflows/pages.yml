@@ -29,7 +29,7 @@ jobs:
       - name: Version des fichiers
         run: |
           v="${GITHUB_SHA::7}"
-          sed -i -E "s/(href|src)=\"(tokens\.css|bundle\.css|bundle\.js|proto\.js|i18n-en\.js)\"/\1=\"\2?v=$v\"/g" prototype/*.html
+          sed -i -E "s/(href|src)=\"(tokens\.css|bundle\.css|bundle\.js|proto\.js|i18n-en\.js|radio\.js)\"/\1=\"\2?v=$v\"/g" prototype/*.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

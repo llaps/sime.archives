@@ -51,7 +51,7 @@ Vérifier un changement : charger les pages avec Playwright (préinstallé) et c
 
 ## Publication
 
-Le dépôt est public. `.github/workflows/pages.yml` publie `prototype/` sur GitHub Pages à chaque push sur `main` : https://llaps.github.io/sime.archives/. À la publication, le workflow ajoute `?v=<commit>` aux liens vers `tokens.css`, `bundle.css`, `bundle.js` et `proto.js` pour contourner le cache des navigateurs ; ne pas versionner ces liens à la main. La session cloud ne peut pas ouvrir `github.io` : vérifier le statut du déploiement via l'API GitHub Actions.
+Le dépôt est public. `.github/workflows/pages.yml` publie `prototype/` sur GitHub Pages à chaque push sur `main` : https://llaps.github.io/sime.archives/. À la publication, le workflow ajoute `?v=<commit>` aux liens vers `tokens.css`, `bundle.css`, `bundle.js`, `proto.js`, `i18n-en.js` et `radio.js` pour contourner le cache des navigateurs ; ne pas versionner ces liens à la main. La session cloud ne peut pas ouvrir `github.io` : vérifier le statut du déploiement via l'API GitHub Actions.
 
 Version anglaise : `prototype/i18n-en.js`, chargé sur chaque page après `proto.js` (l'ajouter à toute nouvelle page). Un clic sur « EN » dans l'en-tête ou le menu mobile traduit la page affichée à partir d'un dictionnaire français → anglais et de règles pour les textes variables (prix, dates, tailles) ; le choix est gardé dans le navigateur (`localStorage` « sa-lang », ou `?lang=en`). Tout nouveau texte visible doit être ajouté au dictionnaire, sinon il reste en français : en mode EN, `window.__saMissing` liste les textes non traduits. « Récolte » se dit « Harvest ».
 
