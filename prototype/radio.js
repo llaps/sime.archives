@@ -63,21 +63,41 @@
   document.body.appendChild(box);
 
   var tab = box.querySelector(".sr-tab");
-  /* Le lecteur Spotify n'est chargé qu'à la première ouverture : aucune requête vers Spotify tant que la cliente n'a rien demandé */
-  function load() {
-    if (box.querySelector(".sr-frame")) return;
+  /* Lecture au clic sur le bouton (21 déc., demande de Laury) : le lecteur est piloté par l'API iFrame de Spotify
+     (https://developer.spotify.com/documentation/embeds/references/iframe-api), qui permet play().
+     Le lecteur se prépare dès que la souris approche du bouton, pour que la musique parte au clic.
+     Spotify prévient que play() peut être bloqué par certains navigateurs (Safari sans geste de la cliente) :
+     dans ce cas le lecteur s'ouvre et il suffit de cliquer sur sa propre touche lecture. */
+  var ctrl = null, ready = false, wantPlay = false, started = false;
+  function styleFrame() { var f = box.querySelector(".sr-slot iframe"); if (f) { f.className = "sr-frame"; f.title = RADIO.titre[en ? "en" : "fr"]; } }
+  function plain() {
+    if (box.querySelector(".sr-slot iframe")) return;
     var f = document.createElement("iframe");
-    f.className = "sr-frame"; f.title = RADIO.titre[en ? "en" : "fr"]; f.loading = "lazy";
     f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-    f.src = embed;
-    box.querySelector(".sr-slot").appendChild(f);
+    f.src = embed; box.querySelector(".sr-slot").appendChild(f); styleFrame();
   }
+  function load() {
+    if (started) return; started = true;
+    var host = document.createElement("div"); box.querySelector(".sr-slot").appendChild(host);
+    window.onSpotifyIframeApiReady = function (API) {
+      API.createController(host, { uri: "spotify:playlist:" + RADIO.playlist, width: "100%", height: 152 }, function (c) {
+        ctrl = c; styleFrame();
+        c.addListener("ready", function () { ready = true; styleFrame(); if (wantPlay) { wantPlay = false; c.play(); } });
+      });
+    };
+    var sc = document.createElement("script"); sc.src = "https://open.spotify.com/embed/iframe-api/v1"; sc.async = true;
+    sc.onerror = function () { if (host.parentNode) host.parentNode.removeChild(host); plain(); };
+    document.head.appendChild(sc);
+  }
+  function play() { if (ctrl && ready) ctrl.play(); else wantPlay = true; }
   function ui() {
     box.classList.toggle("is-open", st.open);
     tab.setAttribute("aria-expanded", st.open ? "true" : "false"); tab.setAttribute("aria-label", st.open ? T.close : T.open);
   }
   /* Un clic ouvre ou replie le lecteur. Replier ne coupe pas la musique : le lecteur sort de l'écran mais continue de jouer */
-  tab.addEventListener("click", function () { st.open = !st.open; save(); if (st.open) load(); ui(); });
+  tab.addEventListener("pointerenter", load);
+  tab.addEventListener("focus", load);
+  tab.addEventListener("click", function () { st.open = !st.open; save(); if (st.open) { load(); play(); } ui(); });
   /* Un clic hors du lecteur, ou la touche Échap, le replie (la musique continue) */
   function fold() { if (!st.open) return; st.open = false; ui(); }
   document.addEventListener("pointerdown", function (e) { if (!box.contains(e.target)) fold(); }, true);
