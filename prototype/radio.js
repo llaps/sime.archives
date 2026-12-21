@@ -28,33 +28,28 @@
   var PLAY = "<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M8 5.5v13l10.5-6.5z' fill='currentColor' stroke='none'/></svg>";
 
   var css = document.createElement("style");
-  /* 21 déc. : barre noire fixe de 40 px, en bas de toutes les pages, sur toute la largeur (demande de Laury).
-     Sélecteurs en « .sr .sr-… » : « .sr button{background:none} » effaçait le fond noir de l'ancien onglet. */
+  /* 21 déc. : bouton noir fixe en bas à gauche, au format du bouton « Plan du prototype » (demande de Laury).
+     Sélecteurs en « .sr .sr-… » : « .sr button{background:none} » effaçait le fond noir. */
   css.textContent =
-    ".sr{position:fixed;left:0;right:0;bottom:0;z-index:58;font-family:var(--font-sans);color:var(--on-ink)}" +
-    ".sr svg{width:14px;height:14px}" +
+    ".sr{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:58;font-family:var(--font-sans);color:var(--on-ink)}" +
+    ".sr svg{width:12px;height:12px}" +
     ".sr button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center}" +
     ".sr button:focus-visible,.sr a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}" +
-    ".sr-epi{height:18px;width:auto;filter:invert(1) brightness(1.1);display:block}" +
-    ".sr .sr-tab{width:100%;height:calc(40px + env(safe-area-inset-bottom,0px));box-sizing:border-box;padding:0 max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px));background:var(--ink);justify-content:space-between;gap:12px;border-top:1px solid var(--ink)}" +
-    ".sr-lab{display:flex;align-items:center;gap:10px;font:600 10px/1 var(--font-sans);letter-spacing:.14em;text-transform:uppercase}" +
-    ".sr-act{display:inline-flex;align-items:center;gap:6px;font:400 11px/1 var(--font-mono)}" +
+    ".sr-epi{height:16px;width:auto;filter:invert(1) brightness(1.1);display:block}" +
+    ".sr .sr-tab{height:34px;padding:0 12px 0 10px;gap:8px;background:var(--ink);font:600 10px/1 var(--font-sans);letter-spacing:.14em;text-transform:uppercase}" +
+    ".sr .sr-tab,.sr .sr-tab *{text-decoration:none}" +
+    ".sr-lab{display:flex;align-items:center;gap:8px}" +
+    ".sr-act{display:inline-flex;align-items:center}" +
     ".sr-act .sr-off{display:none}.sr.is-open .sr-act .sr-on{display:none}.sr.is-open .sr-act .sr-off{display:inline}" +
-    /* Lecteur ouvert : au-dessus de la barre, à gauche ; pleine largeur sur téléphone */
-    ".sr .sr-panel{position:absolute;left:max(12px,env(safe-area-inset-left,0px));bottom:100%;margin-bottom:8px;background:var(--ink);width:min(420px,calc(100vw - 24px));box-sizing:border-box;padding:10px;display:flex;flex-direction:column;gap:8px}" +
+    /* Lecteur ouvert : au-dessus du bouton */
+    ".sr .sr-panel{position:absolute;left:0;bottom:100%;margin-bottom:8px;background:var(--ink);width:min(420px,calc(100vw - 24px));box-sizing:border-box;padding:10px;display:flex;flex-direction:column;gap:8px}" +
     ".sr:not(.is-open) .sr-panel{left:-9999px;width:1px;height:1px;overflow:hidden;padding:0}" +
     ".sr-frame{display:block;width:100%;height:152px;border:0;border-radius:12px;background:#121212}" +
     ".sr-src{font:400 11px/1 var(--font-mono);color:var(--photocopy);text-decoration:underline;text-underline-offset:3px;align-self:flex-start}" +
-    /* Place pour la barre : le bas des pages, le bouton du plan, la barre de réservation de la location */
-    ".sr-space{height:40px}" +
-    ".pt-pill{bottom:calc(52px + env(safe-area-inset-bottom,0px))!important}" +
-    ".lb-bar{bottom:calc(40px + env(safe-area-inset-bottom,0px))!important}" +
-    "body:has(.lb-bar) .pt-pill{bottom:calc(124px + env(safe-area-inset-bottom,0px))!important}" +
-    "@media (max-width:900px){body:has(.lb-bar) .pt-pill{bottom:calc(172px + env(safe-area-inset-bottom,0px))!important}}" +
-    "body:has(.sr.is-open) .pt-pill{bottom:calc(272px + env(safe-area-inset-bottom,0px))!important}" +
-    ".sr .sr-tab,.sr .sr-tab *{text-decoration:none}" +
-    "body:has(.lt-d:not([hidden])) .sr,body:has(.sa-drawer.is-open) .sr{visibility:hidden}" +
-    "@media (max-width:640px){.sr .sr-panel{left:0;width:100%;margin-bottom:0}}";
+    /* Au-dessus de la barre de réservation de la location, comme le bouton du plan ; masqué quand un tiroir est ouvert */
+    "body:has(.lb-bar) .sr{bottom:calc(84px + env(safe-area-inset-bottom,0px))}" +
+    "@media (max-width:900px){body:has(.lb-bar) .sr{bottom:calc(132px + env(safe-area-inset-bottom,0px))}}" +
+    "body:has(.lt-d:not([hidden])) .sr,body:has(.sa-drawer.is-open) .sr{visibility:hidden}";
   document.head.appendChild(css);
 
   var box = document.createElement("div");
@@ -63,10 +58,8 @@
     "<div class='sr-panel'><div class='sr-slot'></div>" +
       "<a class='sr-src' href='" + url + "' target='_blank' rel='noopener' aria-label='" + T.listen + " (" + T.tab + ")'>" + T.listen + " ↗</a></div>" +
     "<button class='sr-tab' type='button' aria-label='" + T.open + "' aria-expanded='false'><span class='sr-lab'>" + EPI + T.radio + "</span>" +
-      "<span class='sr-act'><span class='sr-on'>( " + T.play + " </span>" + "<span class='sr-on'>" + PLAY + "</span><span class='sr-on'> )</span><span class='sr-off'>( " + T.fold + " — )</span></span></button>";
+      "<span class='sr-act'><span class='sr-on'>" + PLAY + "</span><span class='sr-off'>—</span></span></button>";
   document.body.appendChild(box);
-  var page = document.querySelector(".sa-page");
-  if (page) { var sp = document.createElement("div"); sp.className = "sr-space"; sp.setAttribute("aria-hidden", "true"); page.appendChild(sp); }
 
   var tab = box.querySelector(".sr-tab");
   /* Le lecteur Spotify n'est chargé qu'à la première ouverture : aucune requête vers Spotify tant que la cliente n'a rien demandé */
