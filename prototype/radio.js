@@ -4,13 +4,39 @@
    La barre noire de Simé ouvre et replie ce lecteur. La musique ne démarre jamais seule.
    Sans compte Spotify connecté, Spotify peut ne jouer que des extraits de moins de 30 secondes
    (https://developer.spotify.com/documentation/embeds/tutorials/troubleshooting).
-   Chaque page du site est une page à part : la lecture s'arrête au changement de page. Le lecteur se replie au clic à l'extérieur ou avec Échap.
+   La lecture continue d'une page à l'autre (voir « coquille » plus bas). Le lecteur se replie au clic à l'extérieur ou avec Échap.
    Pour changer de bande-son : remplacer RADIO.playlist par l'identifiant d'une autre playlist Spotify (open.spotify.com/playlist/<identifiant>). */
 (function () {
   var RADIO = {
     playlist: "1jCam13p6jtAfz4LarXaDy",
     titre: { fr: "Radio Simé · la bande-son de Simé", en: "Radio Simé · Simé's soundtrack" }
   };
+  /* Lecture continue d'une page à l'autre (21 déc., demande de Laury, « comme sur SoundCloud »).
+     Au premier clic sur la radio, la page courante devient une « coquille » : le site s'affiche dans un cadre plein écran
+     et la navigation se fait dans ce cadre, pendant que le lecteur reste dans la coquille et continue de jouer.
+     L'adresse et le titre de l'onglet suivent la page affichée. Sans clic sur la radio, rien ne change.
+     Cette partie-ci tourne dans la page affichée dans le cadre : elle ne crée pas de second bouton
+     et transmet à la coquille l'adresse, le titre et l'état des tiroirs. */
+  var shellHost = null;
+  try { if (window.parent !== window && window.parent.__saRadioShell) shellHost = window.parent.__saRadioShell; } catch (e) {}
+  if (shellHost) {
+    var queued = false;
+    var sync = function () {
+      queued = false;
+      shellHost.sync(location.href, document.title, {
+        hide: !!document.querySelector(".lt-d:not([hidden]), .sa-drawer.is-open"),
+        lb: !!document.querySelector(".lb-bar")
+      });
+    };
+    var later = function () { if (!queued) { queued = true; requestAnimationFrame(sync); } };
+    new MutationObserver(later).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "hidden"] });
+    window.addEventListener("hashchange", later);
+    document.addEventListener("pointerdown", function () { shellHost.fold(); }, true);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") shellHost.fold(); });
+    sync();
+    return;
+  }
+
   var KEY = "sa-radio";
   var en = false; try { en = (localStorage.getItem("sa-lang") || "fr") === "en" || /[?&]lang=en\b/.test(location.search); } catch (e) {}
   var T = en
@@ -50,7 +76,12 @@
     /* Au-dessus de la barre de réservation de la location, comme le bouton du plan ; masqué quand un tiroir est ouvert */
     "body:has(.lb-bar) .sr{bottom:calc(84px + env(safe-area-inset-bottom,0px))}" +
     "@media (max-width:900px){body:has(.lb-bar) .sr{bottom:calc(132px + env(safe-area-inset-bottom,0px))}}" +
-    "body:has(.lt-d:not([hidden])) .sr,body:has(.sa-drawer.is-open) .sr{visibility:hidden}";
+    "body:has(.lt-d:not([hidden])) .sr,body:has(.sa-drawer.is-open) .sr{visibility:hidden}" +
+    /* Coquille de lecture continue */
+    ".sr-shell{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:1;background:var(--paper);visibility:hidden}" +
+    "html.sr-on .sr-shell{visibility:visible}html.sr-on body>*:not(.sr):not(.sr-shell){display:none!important}" +
+    "html.sr-hide .sr{visibility:hidden}html.sr-lb .sr{bottom:calc(84px + env(safe-area-inset-bottom,0px))}" +
+    "@media (max-width:900px){html.sr-lb .sr{bottom:calc(132px + env(safe-area-inset-bottom,0px))}}";
   document.head.appendChild(css);
 
   var box = document.createElement("div");
@@ -89,6 +120,29 @@
     sc.onerror = function () { if (host.parentNode) host.parentNode.removeChild(host); plain(); };
     document.head.appendChild(sc);
   }
+  var shell = null;
+  window.__saRadioShell = {
+    sync: function (href, title, f) {
+      try { if (href !== location.href) history.replaceState(null, "", href); } catch (e) {}
+      document.title = title;
+      document.documentElement.classList.toggle("sr-hide", !!f.hide);
+      document.documentElement.classList.toggle("sr-lb", !!f.lb);
+    },
+    fold: function () { fold(); }
+  };
+  function enterShell() {
+    if (shell) return;
+    var page = document.querySelector(".sa-page"), y = page ? page.scrollTop : 0;
+    shell = document.createElement("iframe");
+    shell.className = "sr-shell"; shell.title = document.title;
+    shell.addEventListener("load", function first() {
+      shell.removeEventListener("load", first);
+      try { var p = shell.contentDocument.querySelector(".sa-page"); if (p) p.scrollTop = y; } catch (e) {}
+      document.documentElement.classList.add("sr-on");
+    });
+    shell.src = location.href;
+    document.body.appendChild(shell);
+  }
   function play() { if (ctrl && ready) ctrl.play(); else wantPlay = true; }
   function ui() {
     box.classList.toggle("is-open", st.open);
@@ -97,7 +151,7 @@
   /* Un clic ouvre ou replie le lecteur. Replier ne coupe pas la musique : le lecteur sort de l'écran mais continue de jouer */
   tab.addEventListener("pointerenter", load);
   tab.addEventListener("focus", load);
-  tab.addEventListener("click", function () { st.open = !st.open; save(); if (st.open) { load(); play(); } ui(); });
+  tab.addEventListener("click", function () { st.open = !st.open; save(); if (st.open) { load(); play(); enterShell(); } ui(); });
   /* Un clic hors du lecteur, ou la touche Échap, le replie (la musique continue) */
   function fold() { if (!st.open) return; st.open = false; ui(); }
   document.addEventListener("pointerdown", function (e) { if (!box.contains(e.target)) fold(); }, true);
