@@ -4,7 +4,7 @@
    La barre noire de Simé ouvre et replie ce lecteur. La musique ne démarre jamais seule.
    Sans compte Spotify connecté, Spotify peut ne jouer que des extraits de moins de 30 secondes
    (https://developer.spotify.com/documentation/embeds/tutorials/troubleshooting).
-   Chaque page du site est une page à part : la lecture s'arrête au changement de page, la barre reste ouverte (localStorage « sa-radio »).
+   Chaque page du site est une page à part : la lecture s'arrête au changement de page. Le lecteur se replie au clic à l'extérieur ou avec Échap.
    Pour changer de bande-son : remplacer RADIO.playlist par l'identifiant d'une autre playlist Spotify (open.spotify.com/playlist/<identifiant>). */
 (function () {
   var RADIO = {
@@ -20,8 +20,9 @@
   var embed = "https://open.spotify.com/embed/playlist/" + RADIO.playlist + "?utm_source=generator&theme=0";
 
   var st = { open: false };
-  try { var s = JSON.parse(localStorage.getItem(KEY) || "{}"); st.open = !!s.open; } catch (e) {}
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  /* 21 déc. : le lecteur s'ouvre toujours replié à l'arrivée sur une page (Laury : il ne doit pas rester ouvert) */
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  function save() {}
 
   /* L'épi d'orge de l'herbier Simé (Karl Blossfeldt, domaine public), passé en blanc sur la barre noire */
   var EPI = "<img class='sr-epi' src='herbier/hordeum.png' alt=''>";
@@ -77,6 +78,10 @@
   }
   /* Un clic ouvre ou replie le lecteur. Replier ne coupe pas la musique : le lecteur sort de l'écran mais continue de jouer */
   tab.addEventListener("click", function () { st.open = !st.open; save(); if (st.open) load(); ui(); });
+  /* Un clic hors du lecteur, ou la touche Échap, le replie (la musique continue) */
+  function fold() { if (!st.open) return; st.open = false; ui(); }
+  document.addEventListener("click", function (e) { if (!box.contains(e.target)) fold(); }, true);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && st.open) { fold(); tab.focus(); } });
   if (st.open) load();
   ui();
   window.__saRadio = { config: RADIO, state: st };
