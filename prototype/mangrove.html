@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mangrove Librairie · Simé Archives</title><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css"><script src="bundle.js"></script>
+<style>html,body{margin:0;background:var(--paper)} .sa-page{height:100vh;overflow-y:auto;overflow-x:hidden;position:relative;scroll-timeline:--gt y}
+/* Mangrove Librairie (21 décembre ; nom choisi par Laury, ex-« Grainothèque ») : ouverture en mosaïque qui s'efface au défilement, puis les livres un à un.
+   Images : herbier Simé, d'après les photographies de Karl Blossfeldt (Urformen der Kunst, 1928, domaine public). */
+.gt-open{height:200vh;position:relative}
+.gt-stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.gt-title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;padding:24px}
+.gt-title h1{margin:0;font-family:var(--font-display);font-stretch:118%;font-weight:500;font-size:clamp(44px,9vw,132px);line-height:.92;letter-spacing:-.03em}
+.gt-title .sa-mono{font:var(--text-archive);max-width:36ch;line-height:20px}
+.gt-grid{display:none;position:absolute;inset:0;grid-template-columns:repeat(8,minmax(0,1fr));align-content:start}
+.gt-grid>div{aspect-ratio:1}
+.gt-tile{width:100%;height:100%;box-sizing:border-box;display:block}
+.gt-tile--herb{object-fit:contain;padding:12%;background:var(--paper-deep)}
+.gt-tile--duo{object-fit:cover}
+.gt-tile--book{padding:10%;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.gt-tile--book span{font:400 10px/1 var(--font-mono)}.gt-tile--book b{font:500 clamp(10px,1.4vw,19px)/1.05 var(--font-display);font-stretch:112%}
+.gt-tile--book i{font:400 9px/1 var(--font-mono);font-style:normal;text-transform:uppercase}
+@keyframes gt-out{from{opacity:1;transform:none}to{opacity:0;transform:scale(.86)}}
+@supports (animation-timeline: --gt){.gt-grid{display:grid}.gt-tile{animation:gt-out linear both;animation-timeline:--gt}}
+.gt-tex{position:fixed;pointer-events:none;z-index:0}
+@keyframes gt-drift{from{transform:translateY(0) rotate(6deg)}to{transform:translateY(-240px) rotate(-4deg)}}
+@supports (animation-timeline: --gt){.gt-tex{animation:gt-drift linear both;animation-timeline:--gt}}
+.gt-row{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:48px 24px 160px;display:flex;gap:56px;align-items:flex-start}
+.gt-side{position:sticky;top:96px;width:340px;flex:none;display:flex;flex-direction:column;gap:20px}
+.gt-side h2{margin:0;font-family:var(--font-display);font-stretch:112%;font-weight:600;font-size:52px;line-height:.95;letter-spacing:-.03em}
+.gt-side p{margin:0;font-size:16px;line-height:25px;font-style:italic}
+.gt-ess{display:flex;flex-direction:column;align-items:flex-start;gap:8px;border-top:1px solid var(--photocopy);padding-top:16px}
+.gt-ess button,.gt-view button{font:var(--text-archive);color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:none;text-underline-offset:4px}
+.gt-ess button[aria-pressed="true"],.gt-view button[aria-pressed="true"]{text-decoration:underline}
+.gt-ess button:hover,.gt-view button:hover{text-decoration:underline}
+.gt-pret{background:var(--lavande);padding:10px 14px;display:flex;flex-direction:column;gap:2px}.gt-pret span:last-child{font-size:14px}
+.gt-view{display:flex;gap:10px;font:var(--text-archive)}
+.gt-books{flex:1;min-width:0;display:flex;flex-direction:column;gap:120px;padding-top:30vh;padding-bottom:30vh}
+.gt-book{width:min(520px,100%);display:flex;flex-direction:column;gap:12px}
+.gt-book:nth-child(4n+1){align-self:flex-start}.gt-book:nth-child(4n+2){align-self:flex-end}.gt-book:nth-child(4n+3){align-self:center}.gt-book:nth-child(4n){align-self:flex-start;margin-left:12%}
+.gt-cover{aspect-ratio:3/4;box-sizing:border-box;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.gt-cover>span{font:var(--text-archive);display:flex;justify-content:space-between;gap:12px}
+.gt-cover b{font-family:var(--font-display);font-stretch:112%;font-weight:500;font-size:40px;line-height:1;letter-spacing:-.02em}
+.gt-cover b.is-long{font-size:32px}
+.gt-meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px dashed var(--rule-strong);padding-top:10px}
+.gt-meta>span:first-child{font-size:15px}.gt-meta .sa-mono{font:400 12px var(--font-mono);color:var(--ink-muted);white-space:nowrap}
+.gt-act{font:400 12px var(--font-mono);display:flex;gap:14px;flex-wrap:wrap}.gt-act a{color:var(--ink)}
+.gt-index{display:none;flex:1;min-width:0;padding-top:24px}
+.gt-index table{width:100%;border-collapse:collapse;font-size:14px}
+.gt-index th{font:var(--text-label);letter-spacing:.12em;text-transform:uppercase;text-align:left;padding:0 12px 10px 0;border-bottom:1px solid var(--ink)}
+.gt-index td{padding:10px 12px 10px 0;border-top:1px dashed var(--rule-strong);vertical-align:baseline}
+.gt-index td.sa-mono{font:var(--text-archive)}
+.gt-row.is-index .gt-books{display:none}.gt-row.is-index .gt-index{display:block}
+.gt-book[hidden],.gt-index tr[hidden]{display:none}
+@supports (animation-timeline: view()){
+@keyframes gt-life{0%{opacity:0;transform:translateY(48px);filter:blur(6px)}30%,62%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translateY(-40px);filter:blur(8px)}}
+.gt-book{animation:gt-life linear both;animation-timeline:view();animation-range:entry 0% exit 100%}}
+@media (prefers-reduced-motion: reduce){.gt-book,.gt-tex,.gt-tile{animation:none!important}.gt-grid{display:none!important}}
+@media (max-width:860px){.gt-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.gt-tex{width:200px!important;opacity:.14!important}
+.gt-row{flex-direction:column;gap:32px;padding-top:32px}.gt-side{position:static;width:auto}.gt-book{align-self:stretch!important;margin-left:0!important}.gt-books{padding-top:8vh;gap:72px}
+.gt-index th:nth-child(4),.gt-index td:nth-child(4){display:none}}
+</style></head>
+<body class="sa"><div class="sa-page" id="r"></div>
+<script>
+var S = window.SimeArchives;
+/* Le fonds de Mangrove Librairie. Les prix de Simé restent à fixer : « [PRIX] » en attendant. */
+var ESS = [["photo", "Photographie"], ["jardins", "Jardins"], ["mode", "Mode et archives"], ["table", "Table"], ["poesie", "Poésie"], ["essais", "Essais"]];
+var BOOKS = [
+  ["001", "photo", "Simé", "Laury Lapuly", "2023", "Livre photo"],
+  ["002", "photo", "Ballet", "Thibaut Grevet", "2026", "Livre photo"],
+  ["003", "jardins", "Ikebana", "Shozo Sato", "2024", "IDEA"],
+  ["004", "jardins", "The Plant #26", "Collectif", "2026", "The Plant"],
+  ["005", "jardins", "A radical Garden", "Zine riso", "", "Zine"],
+  ["006", "jardins", "Earthly Delights", "Chanelle Adams, Danielle Wu", "2023", "Zine"],
+  ["007", "table", "Journal du thé #4", "J. Tagada Hoffbeck, T. S. Wendelstein", "2023", "Revue"],
+  ["008", "mode", "Persona, Bella Freud", "Volume 1", "2026", "Revue"],
+  ["009", "mode", "A Magazine Curated By #28", "Willy Chavarria", "2025", "Revue"],
+  ["010", "mode", "Dapper Dan #34", "Collectif", "2026", "Revue"],
+  ["011", "mode", "Initial #2", "Collectif", "2026", "Revue"],
+  ["012", "table", "Sugar Crush", "Alix Lacloche", "2026", "RVB Books"],
+  ["013", "table", "Apartamento Cookbook #10", "Sainte Maria", "2025", "Apartamento"],
+  ["014", "poesie", "Cœurs d’artichaut", "Damien Testu, Olivia Ghalioungui", "", "Fanzine"],
+  ["015", "essais", "Black British Music", "Paul Gilroy", "2026", "Audimat éditions"],
+  ["016", "essais", "Petit éloge de la gentillesse", "[AUTEUR]", "", "Folio"],
+  ["017", "essais", "Byline, The Fantasy Issue", "Collectif", "", "Byline"]
+];
+var HERB = ["equisetum", "cucurbita", "ptelea", "eryngium", "centaurea", "achillea", "adiantum", "anemone", "asparagus", "astrantia", "beckmannia", "carduus", "cerastium", "chrysanthemum", "cornus", "cotula", "datura", "hamamelis", "hordeum", "hydrangea", "liriodendron", "nicotiana"];
+var DUO = ["equisetum", "cucurbita", "ptelea", "eryngium", "centaurea"];
+var COVERS = [["var(--paper-deep)", "var(--ink)"], ["var(--ink)", "var(--on-ink)"], ["#d9cfbd", "var(--ink)"]];
+var essName = {}; ESS.forEach(function (e) { essName[e[0]] = e[1]; });
+
+/* Mosaïque d'ouverture : 40 cases, l'écran est plein au départ, les cases s'effacent une à une, dans le désordre */
+var seed = 21; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+var herb = shuffle(HERB), books = shuffle(BOOKS), duo = shuffle(DUO), order = shuffle(Array.from({ length: 40 }, function (_, i) { return i; }));
+var kinds = [], hi = 0, bi = 0, di = 0, cells = "";
+for (var i = 0; i < 40; i++) {
+  var opts = shuffle(["h", "h", "b", "b", "d"]), k = opts[0];
+  for (var o = 0; o < opts.length; o++) { k = opts[o]; if ((i % 8 && kinds[i - 1] === k) || (i >= 8 && kinds[i - 8] === k)) continue; break; }
+  kinds.push(k);
+  var st = 40 + Math.round(order[i] * 700 / 40), rng = "animation-range:" + st + "px " + (st + 110) + "px";
+  if (k === "h") cells += '<div><img class="gt-tile gt-tile--herb" src="herbier/' + herb[hi++ % herb.length] + '.png" alt="" style="' + rng + '"></div>';
+  else if (k === "d") cells += '<div><img class="gt-tile gt-tile--duo" src="herbier/tile-' + duo[di++ % duo.length] + '.jpg" alt="" style="' + rng + '"></div>';
+  else { var b = books[bi % books.length], c = COVERS[bi++ % 3]; cells += '<div><div class="gt-tile gt-tile--book" data-sa-lang style="background:' + c[0] + ';color:' + c[1] + ';' + rng + '"><span>.' + b[0] + '</span><b>' + b[2] + '</b><i>' + b[3].split(",")[0] + '</i></div></div>'; }
+}
+
+function count(e) { return BOOKS.filter(function (b) { return b[1] === e; }).length; }
+var side =
+  '<aside class="gt-side"><span class="sa-mono sa-muted">SIMÉ ARCHIVES · MANGROVE LIBRAIRIE</span><h2 data-sa-lang>mangrove</h2><span class="sa-mono sa-muted">/mɑ̃.ɡʁɔv/ · n. f.</span>' +
+  '<p>Forêt des rivages, entre terre et mer, où les racines se croisent et abritent les graines. Chez Simé : des livres à emprunter, ou à acheter.</p>' +
+  '<nav class="gt-ess" aria-label="Essences"><button type="button" data-ess="" aria-pressed="true">( Toutes les essences · ' + BOOKS.length + ' )</button>' +
+  ESS.map(function (e) { return '<button type="button" data-ess="' + e[0] + '" aria-pressed="false">( ' + e[1] + ' · ' + count(e[0]) + ' )</button>'; }).join("") + '</nav>' +
+  '<div class="gt-view" role="group" aria-label="Affichage"><button type="button" data-view="covers" aria-pressed="true">Couvertures</button><span class="sa-muted">/</span><button type="button" data-view="index" aria-pressed="false">Index</button></div>' +
+  '<div class="gt-pret"><span class="sa-mono">PRÊT · PARIS</span><span>Trois semaines, retrait et retour à l’atelier.</span></div>' +
+  '<span class="sa-mono sa-muted">Vous l’empruntez et il vous plaît ? Achetez-le : le prêt est déduit du prix.</span></aside>';
+
+var list = BOOKS.map(function (b, n) {
+  var c = COVERS[n % 3];
+  return '<article class="gt-book" data-ess="' + b[1] + '"><div class="gt-cover" style="background:' + c[0] + ';color:' + c[1] + '"><span><span>.' + b[0] + '</span><span>' + essName[b[1]].toUpperCase() + '</span></span>' +
+    '<b data-sa-lang' + (b[2].length > 15 ? ' class="is-long"' : '') + '>' + b[2] + '</b><span data-sa-lang>' + b[3].toUpperCase() + '</span></div>' +
+    '<div class="gt-meta"><span><span data-sa-lang>' + b[2] + '</span>' + (b[4] ? ' <span class="sa-mono">( ' + b[4] + ' )</span>' : '') + '</span><span class="sa-mono" data-sa-lang>' + b[5] + '</span></div>' +
+    '<span class="gt-act"><a href="#">( Emprunter )</a><span>( Acheter · [PRIX] )</span></span></article>';
+}).join("");
+
+var index = '<div class="gt-index"><table><thead><tr><th>N°</th><th>Titre</th><th>Auteur</th><th>Éditeur</th><th>Essence</th></tr></thead><tbody>' +
+  BOOKS.map(function (b) { return '<tr data-ess="' + b[1] + '"><td class="sa-mono">ML-' + b[0] + '</td><td data-sa-lang>' + b[2] + '</td><td data-sa-lang>' + b[3] + '</td><td data-sa-lang>' + b[5] + (b[4] ? ', ' + b[4] : '') + '</td><td class="sa-mono">' + essName[b[1]] + '</td></tr>'; }).join("") +
+  '</tbody></table></div>';
+
+document.getElementById("r").innerHTML = S.announcementBar() + S.header({ active: "librairie" }) +
+  '<img class="gt-tex" src="herbier/cucurbita.png" alt="" style="right:-60px;top:80px;width:420px;opacity:.28">' +
+  '<img class="gt-tex" src="herbier/ptelea.png" alt="" style="left:-80px;bottom:-60px;width:460px;opacity:.2">' +
+  '<section class="gt-open" aria-label="Ouverture de Mangrove Librairie"><div class="gt-stick">' +
+  '<div class="gt-title"><span class="sa-mono">SIMÉ ARCHIVES · MANGROVE LIBRAIRIE · VOL. 01</span><h1 data-sa-lang>MANGROVE<br>LIBRAIRIE</h1>' +
+  '<span class="sa-mono">DES LIVRES À EMPRUNTER OU À ACHETER · ' + ESS.map(function (e) { return e[1].toUpperCase(); }).join(", ") + ' · PRÊT À PARIS</span></div>' +
+  '<div class="gt-grid" aria-hidden="true">' + cells + '</div></div></section>' +
+  '<div class="gt-row">' + side + '<div class="gt-books">' + list + '</div>' + index + '</div>' +
+  S.footer() + S.cartDrawer();
+S.init(document);
+
+/* Essences et affichage */
+var row = document.querySelector(".gt-row");
+row.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-ess]"), v = e.target.closest("[data-view]");
+  if (b && b.tagName === "BUTTON") {
+    row.querySelectorAll(".gt-ess button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    row.querySelectorAll(".gt-book, .gt-index tr[data-ess]").forEach(function (x) { x.hidden = !!b.dataset.ess && x.dataset.ess !== b.dataset.ess; });
+  }
+  if (v) {
+    row.querySelectorAll(".gt-view button").forEach(function (x) { x.setAttribute("aria-pressed", x === v ? "true" : "false"); });
+    row.classList.toggle("is-index", v.dataset.view === "index");
+  }
+});
+</script><script src="proto.js"></script><script src="i18n-en.js"></script><script src="radio.js"></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "865cb790f24c496b9b0f430b4f2b1974"}'></script><!-- End Cloudflare Web Analytics --></body></html>

@@ -10,6 +10,7 @@
     ["location.html", ["Location & RP", "Louer", "Tarifs et options", "Location look", "Location pièces", "Options", "Réserver →", "Formules et options", "Disponibilités et réservation", "Formules et tarifs", "Option stylisme et photo", "Pros · demande de devis", "Stylistes", "Artistes & musiciens", "Marques · demande de devis"]],
     ["archives.html", ["Journaling", "Tout le Journaling", "Fiches d'archive", "Fiches d’archive", "Lookbooks par shoot", "Archives caribéennes", "Le défilé", "Le lookbook", "Une interview"]],
     ["apropos.html", ["À propos", "Simé Archives", "L’histoire de Simé"]],
+    ["mangrove.html", ["Mangrove Librairie", "Mangrove", "Librairie"]],
     ["aide.html#q-recolte", ["Quand a lieu la prochaine récolte ?"]],
     ["aide.html#q-taille", ["Comment choisir ma taille ?"]],
     ["aide.html#q-retour", ["Puis-je retourner une pièce ?"]],
@@ -27,6 +28,12 @@
   function target(el) {
     var t = clean(el.textContent);
     for (var i = 0; i < MAP.length; i++) if (MAP[i][1].indexOf(t) > -1) return MAP[i][0];
+    /* Version anglaise : le libellé affiché est traduit, il est comparé aux libellés traduits */
+    if (window.__saT && document.documentElement.lang === "en") {
+      var miss = window.__saMissing, keep = miss && new Set(miss);
+      for (var j = 0; j < MAP.length; j++) for (var k = 0; k < MAP[j][1].length; k++) if (clean(window.__saT(MAP[j][1][k])) === t) { if (keep) { miss.clear(); keep.forEach(function (x) { miss.add(x); }); } return MAP[j][0]; }
+      if (keep) { miss.clear(); keep.forEach(function (x) { miss.add(x); }); }
+    }
     if (MEGA_SHOP.test(t)) return "shop.html";
     return null;
   }
