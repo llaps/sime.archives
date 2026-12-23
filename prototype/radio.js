@@ -25,13 +25,16 @@
       queued = false;
       shellHost.sync(location.href, document.title, {
         hide: !!document.querySelector(".lt-d:not([hidden]), .sa-drawer.is-open"),
-        lb: !!document.querySelector(".lb-bar")
+        lb: !!document.querySelector(".lb-bar"),
+        head: !!document.querySelector("[data-action='radio']")
       });
     };
     var later = function () { if (!queued) { queued = true; requestAnimationFrame(sync); } };
     new MutationObserver(later).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "hidden"] });
     window.addEventListener("hashchange", later);
-    document.addEventListener("pointerdown", function () { shellHost.fold(); }, true);
+    document.addEventListener("pointerdown", function (e) { if (!e.target.closest("[data-action='radio']")) shellHost.fold(); }, true);
+    /* Fiche produit sur mobile : l'icône de l'en-tête pilote le lecteur de la coquille */
+    document.addEventListener("click", function (e) { if (e.target.closest("[data-action='radio']")) shellHost.toggle(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") shellHost.fold(); });
     sync();
     return;
@@ -79,6 +82,8 @@
     "body:has(.lb-bar) .sr{bottom:calc(84px + env(safe-area-inset-bottom,0px))}" +
     "@media (max-width:900px){body:has(.lb-bar) .sr{bottom:calc(132px + env(safe-area-inset-bottom,0px))}}" +
     "body:has(.lt-d:not([hidden])) .sr,body:has(.sa-drawer.is-open) .sr{visibility:hidden}" +
+    /* Fiche produit mobile : pas de bouton flottant, le lecteur s'ouvre sous l'en-tête */
+    "html.sr-head .sr .sr-tab{display:none}html.sr-head .sr{top:100px;bottom:auto}html.sr-head .sr.is-open .sr-panel{position:static;margin:0}" +
     /* Coquille de lecture continue */
     ".sr-shell{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:1;background:var(--paper);visibility:hidden}" +
     "html.sr-on .sr-shell{visibility:visible}html.sr-on body>*:not(.sr):not(.sr-shell){display:none!important}" +
@@ -174,7 +179,9 @@
       document.title = title;
       document.documentElement.classList.toggle("sr-hide", !!f.hide);
       document.documentElement.classList.toggle("sr-lb", !!f.lb);
+      document.documentElement.classList.toggle("sr-head", !!f.head);
     },
+    toggle: function () { tab.click(); },
     fold: function () { fold(); }
   };
   function enterShell() {
@@ -202,7 +209,12 @@
   tab.addEventListener("click", function () { st.open = !st.open; save(); if (st.open) { load(); play(); enterShell(); } ui(); });
   /* Un clic hors du lecteur, ou la touche Échap, le replie (la musique continue) */
   function fold() { if (!st.open) return; st.open = false; ui(); }
-  document.addEventListener("pointerdown", function (e) { if (!box.contains(e.target)) fold(); }, true);
+  document.addEventListener("pointerdown", function (e) { if (!box.contains(e.target) && !e.target.closest("[data-action='radio']")) fold(); }, true);
+  /* 23 déc. : sur la fiche produit mobile, une icône dans l'en-tête remplace le bouton flottant, qui couvrait le texte.
+     Le lecteur s'ouvre alors sous l'en-tête. */
+  var headBtn = document.querySelector("[data-action='radio']");
+  if (headBtn) document.documentElement.classList.add("sr-head");
+  document.addEventListener("click", function (e) { if (e.target.closest("[data-action='radio']")) tab.click(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && st.open) { fold(); tab.focus(); } });
   if (st.open) load();
   ui();
