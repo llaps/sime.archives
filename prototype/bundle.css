@@ -262,8 +262,8 @@
 .sa-prose h3 { font-family: var(--font-display, var(--font-sans)); font-stretch: 112%; font-weight: 500; font-size: 26px; line-height: 1.15; margin: var(--space-6) 0 var(--space-3); }
 .sa-specs { display: grid; grid-template-columns: 140px 1fr; border-top: 1px solid var(--photocopy); margin: 0; }
 .sa-specs dt, .sa-specs dd { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--photocopy); }
-.sa-specs dt { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-muted); }
-.sa-specs dd { font-size: 14px; }
+.sa-specs dt { font: var(--text-spec-label); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-muted); }
+.sa-specs dd { font: var(--text-spec-value); }
 .sa-sheet__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: var(--space-5) 0; }
 .sa-sheet__grid img { aspect-ratio: 3/4; width: 100%; object-fit: cover; }
 .sa-sheet__grid--ig { margin-bottom: var(--space-2); }
@@ -434,3 +434,13 @@
 .sa-arch__price { font-size: 13px; }
 
 .sa-card__cond { font-size: 11px; line-height: 14px; }
+
+/* ── Styles de texte de la fiche produit (valeurs dans tokens.css) ── */
+.piece-title, .piece-title-lg { margin: 0; font-stretch: 112%; }
+.piece-price { white-space: nowrap; }
+.piece-size, .piece-note { margin: 0; }
+.piece-note { color: var(--ink-muted); }
+.piece-link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* Bandeau d'annonce sur mobile : le message tient en entier, sur deux lignes si besoin */
+@media (max-width: 900px) { .sa-announce__msg { margin: 0; padding: 0 var(--space-4); text-align: center; text-wrap: balance; font-size: 10px; line-height: 14px; letter-spacing: .12em; } }

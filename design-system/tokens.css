@@ -50,6 +50,14 @@
   --text-archive: 400 12px/16px var(--font-mono); /* Numéros d'archive, époques, matières, comme une fiche d'inventaire. */
   --text-price: 500 13px/20px var(--font-mono); /* Prix et totaux. */
   --text-countdown: 400 48px/1 var(--font-mono); /* Compte à rebours du drop. */
+  --text-piece-title: 500 26px/1.1 var(--font-display); /* Nom de la pièce sur la fiche produit, mobile. Archivo élargi (font-stretch 112 %). */
+  --text-piece-title-lg: 500 36px/1.05 var(--font-display); /* Nom de la pièce sur la fiche produit, ordinateur. Archivo élargi (font-stretch 112 %). */
+  --text-piece-price: 500 16px/24px var(--font-mono); /* Prix de la pièce, sur la même ligne de base que son nom. */
+  --text-piece-size: 500 15px/20px var(--font-sans); /* Taille de la pièce, seule sur sa ligne, en `ink`. */
+  --text-piece-note: 400 12px/16px var(--font-sans); /* Précision sous la taille : la mannequin. Toujours en `ink-muted`. Plus petit corps en Archivo pour une phrase. */
+  --text-piece-link: 400 14px/20px var(--font-sans); /* Action secondaire sous le bouton principal. Souligné, zone tactile de 44px. */
+  --text-spec-label: 400 11px/24px var(--font-mono); /* Intitulé d'une ligne de fiche technique, en capitales et en `ink-muted`. */
+  --text-spec-value: 400 14px/24px var(--font-sans); /* Valeur d'une ligne de fiche technique, et texte des sections repliées. */
 }
 .display {
   font-family: var(--font-display);
@@ -133,6 +141,62 @@
   font-family: var(--font-mono);
   font-size: 48px;
   line-height: 1;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.piece-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.piece-title-lg {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.piece-price {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.piece-size {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.piece-note {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.piece-link {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.spec-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+.spec-value {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 24px;
   font-weight: 400;
   letter-spacing: 0;
 }

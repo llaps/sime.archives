@@ -1,4 +1,4 @@
-<!-- @dsCard group="Site" height=900 width=1280 page subtitle="Fiche produit, proposition 2 : grande photo et miniatures cliquables (iso lacoste.fr)" -->
+<!-- @dsCard group="Site" height=900 width=1280 page subtitle="Fiche produit, proposition 2 : grande photo et miniatures cliquables (iso lacoste.fr) ; version mobile allégée sous 900px" -->
 <!doctype html>
 <html lang="fr">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fiche produit B</title>
@@ -28,18 +28,90 @@
   .sa-pdpb__thumbs { grid-template-columns: repeat(6, 56px); overflow-x: auto; padding: 0 var(--space-4) 8px; }
   .sa-pdpb .sa-pdp__panel { padding: 0 var(--space-4) var(--space-6); }
 }
+/* ── Version mobile (23 décembre) : une seule décision par écran ── */
+.sa-pm__gallery { position: relative; }
+.sa-pm__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.sa-pm__track::-webkit-scrollbar { display: none; }
+/* Hauteur calée pour que le bouton tienne sur le premier écran quand le téléphone le permet */
+.sa-pm__track img { flex: 0 0 100%; width: 100%; height: clamp(105vw, calc(100svh - 270px), 125vw); object-fit: cover; scroll-snap-align: start; }
+.sa-pm__chip { position: absolute; bottom: var(--space-3); background: var(--paper); padding: 3px 8px; font: var(--text-archive); }
+.sa-pm__chip--l { left: var(--space-3); } .sa-pm__chip--r { right: var(--space-3); }
+.sa-pm__main { padding: var(--space-4) var(--space-4) 0; display: grid; gap: var(--space-3); }
+.sa-pm__top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
+.sa-pm__size { display: grid; gap: 2px; }
+.sa-pm__links { display: grid; justify-items: center; }
+.sa-pm__acc { margin: var(--space-2) var(--space-4) 0; border-top: 1px dashed var(--rule-strong); }
+.sa-pm__acc .sa-acc__inner { font: var(--text-spec-value); }
+.sa-pm__acc .sa-acc__inner > p { margin: var(--space-3) 0 0; } .sa-pm__acc .sa-acc__inner > p:first-child { margin-top: 0; }
+.sa-pm__acc .sa-specs + p, .sa-pm__acc .sa-prose { margin-top: var(--space-4); }
+.sa-pm__look { display: flex; gap: var(--space-2); margin-top: var(--space-3); overflow-x: auto; }
+.sa-pm__look a { flex: 0 0 84px; font: var(--text-archive); color: var(--ink-muted); }
+.sa-pm__look img { width: 84px; height: 112px; object-fit: cover; margin-bottom: 4px; }
+.sa-pm__radio { position: absolute; left: 44px; top: 50%; margin-top: -22px; width: 40px; height: 44px; display: grid; place-items: center; }
+.sa-pm__radio img { height: 24px; width: auto; }
+.sa-piece-m .sa-header__bar { position: relative; }
+.sa-piece-m .pt-pill { display: none; }
 </style></head>
 <body class="sa">
 <div class="sa-page" id="r"></div>
 <script>
 var S = window.SimeArchives;
 
-var p = S.find("SA-001");
+var p = S.find((location.hash || "").replace("#", "")) || S.find("SA-001");
+var GILET = p.id === "SA-001";
 /* Vues : les photos de la pièce, puis celles de son look. Aucune photo d'un autre look. */
 var V = S.pieceViews(p);
-document.getElementById("r").innerHTML =
-  S.announcementBar() + S.header({active:"shop"}) +
-  '<div class="sa-wrap"><nav class="sa-crumbs" aria-label="Fil d’Ariane"><a href="#">Shop</a><span>Hauts</span><span>'+p.id+'</span></nav></div>' +
+/* Sous 900px, la fiche a sa propre mise en page. Si la largeur change de côté, la page se recharge. */
+var MQ = matchMedia("(max-width: 900px)"), MOBILE = MQ.matches;
+MQ.addEventListener("change", function () { location.reload(); });
+function mobilePage() {
+  var arch = p.tier === "Archive", lk = S.lookFor(p.id), known = !/^(Sans marque|À identifier)$/.test(p.brand), solo = S.rentsAlone(p);
+  var rentOne = "Louer cette pièce, dès " + S.euro(S.piecePrice(p)), rentLook = lk ? "Louer le look, dès " + S.euro(S.lookPrice(lk)) : "";
+  function link(txt, action, attr) { return '<button class="piece-link" data-action="' + action + '" ' + attr + '>' + txt + '</button>'; }
+  function row(k, v) { return '<dt>' + k + '</dt><dd>' + (v || '<span class="sa-muted">à mesurer</span>') + '</dd>'; }
+  /* Un seul bouton : acheter une pièce du Shop, louer une pièce d'archive. Le reste en liens. */
+  var lookBtn = lk ? 'data-look="' + lk.id + '"' : "", oneBtn = 'data-id="' + p.id + '"', main, links = "";
+  if (arch) {
+    main = solo ? S.button(rentOne, { block: true, action: "rent-one" }).replace("<button ", "<button " + oneBtn + " ") : lk ? S.button(rentLook, { block: true, action: "rent" }).replace("<button ", "<button " + lookBtn + " ") : "";
+    if (solo && lk) links = link(rentLook, "rent", lookBtn);
+  } else {
+    main = S.button("Ajouter au panier", { block: true, action: "add", id: p.id });
+    if (!p.sold) links = (solo ? link(rentOne, "rent-one", oneBtn) : "") + (lk ? link(rentLook, "rent", lookBtn) : "");
+  }
+  /* Le texte d'auteure, quand il existe, se lit dans la section repliée : repris de la fiche d'archive, sans ses tableaux ni ses images */
+  var story = "";
+  if (GILET) {
+    var tmp = document.createElement("div"); tmp.innerHTML = S.archiveChapters(p);
+    tmp.querySelectorAll(".sa-specs, .sa-sheet__grid, .sa-sheet__look, .sa-sheet__src, h3 .sa-mono").forEach(function (n) { n.remove(); });
+    story = '<div class="sa-prose"><h3>' + tmp.querySelector(".sa-sheet__title").innerHTML + '</h3><p class="sa-sheet__by">' + tmp.querySelector(".sa-sheet__by").innerHTML + '</p>' +
+      Array.prototype.map.call(tmp.querySelectorAll(".sa-chap__sec"), function (s) { return s.innerHTML; }).join("") + '</div>';
+  }
+  var others = lk ? lk.pieces.filter(function (id) { return id !== p.id; }).map(S.find) : [];
+  return S.announcementBar() + S.header({ active: arch ? "location" : "shop" }) +
+    '<div class="sa-pm__gallery"><div class="sa-pm__track" tabindex="0" role="group" aria-label="Toutes les photos">' + V.map(function (v, i) { return '<img src="' + v[0] + '" alt="' + p.name + ', ' + v[1].toLowerCase() + '"' + (i ? ' loading="lazy"' : '') + '>'; }).join("") + '</div>' +
+      '<span class="sa-pm__chip sa-pm__chip--l">' + (arch ? "Pièce d’archive" : "Pièce unique") + '</span><span class="sa-pm__chip sa-pm__chip--r" data-count>1 / ' + V.length + '</span></div>' +
+    '<div class="sa-pm__main">' + (known ? '<span class="sa-label">' + p.brand + '</span>' : '') +
+      '<div class="sa-pm__top"><h1 class="piece-title">' + p.name + '</h1>' + (arch ? '' : '<span class="piece-price">' + S.euro(p.price) + '</span>') + '</div>' +
+      '<div class="sa-pm__size"><p class="piece-size">' + (p.size === "TU" ? "Taille unique" : "Taille " + p.size) + '</p>' + S.modelNote(p) + '</div>' + main + (links ? '<div class="sa-pm__links">' + links + '</div>' : '') + '</div>' +
+    '<div class="sa-pm__acc">' + S.accordion([
+      { title: "Mesures et état", html: '<dl class="sa-specs">' + S.measures(p).map(function (m) { return row(m[0], m[1]); }).join("") + row("État", GILET ? "Très bon. Légère trace sur le zip, photographiée." : p.condition || "Très bon") + '</dl>' },
+      { title: "Fiche d’archive", html: '<dl class="sa-specs">' + row("Numéro", p.id) + row("Époque", p.era) + row("Matière", p.material) + row("Marque", known ? p.brand : p.brand === "À identifier" ? "En cours d’identification" : "Inconnue") + row("Provenance", "Trouvée par Vanina, " + p.city) + '</dl>' + story +
+        (lk ? '<p>Laury l’a stylée dans le look « ' + lk.name + ' ».</p><div class="sa-pm__look">' + others.map(function (q) { return '<a href="#" data-piece="' + q.id + '" aria-label="' + q.name + '"><img src="' + S.img(q, "a") + '" alt="" loading="lazy">' + q.id + '</a>'; }).join("") + '</div>' : '') },
+      arch ? { title: "Location", html: '<p>Cette pièce d’archive ne se vend pas, elle se loue à Paris.</p><p>Retrait à l’atelier ou coursier.</p>' }
+        : { title: "Livraison, location et TVA", html: '<p>Envoi dans toute la France, Outre-mer compris. 14 jours pour changer d’avis.</p>' + (links ? '<p>Location à Paris. Louée, puis adoptée ? Le prix de la location est déduit de son prix.</p>' : '') + '<p>TVA sur marge.</p>' }
+    ]) + '</div>' +
+    '<section class="sa-section sa-wrap">' + S.related(p) + '</section>' + S.footer() + S.cartDrawer();
+}
+if (MOBILE) {
+  document.documentElement.classList.add("sa-piece-m");
+  document.getElementById("r").innerHTML = mobilePage();
+  /* L'icône Radio Simé dans l'en-tête remplace le bouton flottant (voir radio.js) */
+  document.querySelector(".sa-header__bar").insertAdjacentHTML("beforeend", '<button class="sa-pm__radio" type="button" data-action="radio" aria-label="Ouvrir la Radio Simé">♪</button>');
+  (function () { var t = document.querySelector(".sa-pm__track"), n = document.querySelector("[data-count]"); t.addEventListener("scroll", function () { n.textContent = Math.round(t.scrollLeft / t.clientWidth) + 1 + " / " + V.length; }, { passive: true }); })();
+} else document.getElementById("r").innerHTML =
+  S.announcementBar() + S.header({active: p.tier === "Archive" ? "location" : "shop"}) +
+  /* Fil d'Ariane : une pièce du fonds Archives vit dans la location, une pièce en vente dans le Shop */
+  '<div class="sa-wrap"><nav class="sa-crumbs" aria-label="Fil d’Ariane">' + (p.tier === "Archive" ? '<a href="#">Location & RP</a><span><a href="#">Archives à louer</a></span>' : '<a href="#">Shop</a><span>' + p.type + '</span>') + '<span>'+p.id+'</span></nav></div>' +
   '<div class="sa-pdpb"><div class="sa-pdpb__gallery" data-gallery>' +
     '<figure class="sa-pdpb__main" data-main><img src="'+V[0][0]+'" alt="'+p.name+', '+V[0][1].toLowerCase()+'">' +
       '<button class="sa-pdpb__nav sa-pdpb__nav--prev" data-go="-1" aria-label="Photo précédente">'+S.icon("arrow")+'</button>' +
@@ -48,9 +120,9 @@ document.getElementById("r").innerHTML =
     '<ul class="sa-pdpb__thumbs" aria-label="Toutes les photos">' + V.map(function(v,i){return '<li><button data-thumb="'+i+'" aria-label="Photo '+(i+1)+' : '+v[1]+'" aria-current="'+(i===0)+'"><img src="'+v[0]+'" alt=""></button></li>'}).join("") + '</ul>' +
   '</div><div class="sa-pdp__panel">' +
     S.inventoryLabel(p, {compact:true}) +
-    '<span class="sa-label">'+p.brand+'</span><h1 class="sa-pdp__title">'+p.name+'</h1>' +
-    (p.tier === "Archive" ? '<div class="sa-pdp__price"><span class="sa-label">Fonds Archives</span><span class="sa-mono sa-muted">Location uniquement</span></div>' : '<div class="sa-pdp__price"><span class="sa-price" style="font-size:16px">'+S.euro(p.price)+'</span><span class="sa-mono sa-muted">TVA sur marge</span></div>') +
-    '<p style="margin:0">Un nylon gris qui froisse comme une enveloppe. Col montant zippé, cordon à la taille, emmanchures nettes. <a href="#" data-action="read-sheet" style="text-decoration:underline;text-underline-offset:3px">Lire la fiche d’archive</a></p>' +
+    '<span class="sa-label">'+p.brand+'</span><h1 class="piece-title-lg">'+p.name+'</h1>' +
+    (p.tier === "Archive" ? '<div class="sa-pdp__price"><span class="sa-label">Fonds Archives</span><span class="sa-mono sa-muted">Location uniquement</span></div>' : '<div class="sa-pdp__price"><span class="piece-price">'+S.euro(p.price)+'</span><span class="sa-mono sa-muted">TVA sur marge</span></div>') +
+    '<p style="margin:0">' + (GILET ? 'Un nylon gris qui froisse comme une enveloppe. Col montant zippé, cordon à la taille, emmanchures nettes.' : p.name + '. ' + p.material + ', ' + p.era.toLowerCase() + '.') + ' <a href="#" data-action="read-sheet" style="text-decoration:underline;text-underline-offset:3px">Lire la fiche d’archive</a></p>' +
     '<div class="sa-pdp__size"><span class="sa-card__size">'+p.size+'</span><span class="sa-mono sa-muted">Aisselles 46 cm · Longueur 58 cm</span></div>' +
     S.modelLine(p) +
     (p.tier === "Archive" ? '<span class="sa-pdp__unique">Pièce d’archive · elle ne se vend pas, elle se loue</span>' : '<span class="sa-pdp__unique">Pièce unique · une taille, une seule fois</span>') +
@@ -63,7 +135,7 @@ document.getElementById("r").innerHTML =
       return S.button("Ajouter au panier",{block:true,action:"add",id:p.id}) + solo + rentLook + (solo || lk ? '<p class="sa-mono sa-muted" style="margin:8px 0 0;font-size:11px;line-height:16px">Louée, puis adoptée ? Le prix de la location est déduit de son prix.</p>' : "");
     })() + '</div>' +
     '<div>' + S.accordion([
-      {title:"La pièce",open:true,html:"Gilet sans manches, col montant. Nylon, zip court, cordon de serrage à la taille."},
+      {title:"La pièce",open:true,html:(GILET ? "Gilet sans manches, col montant. Nylon, zip court, cordon de serrage à la taille." : p.name + ". " + p.material + ", " + p.era.toLowerCase() + ".")},
       {title:"Mesures à plat",html:'<span class="sa-mono">Aisselles 46 cm · Taille 44 cm · Longueur 58 cm</span>'},
       {title:"État",html:"Très bon état. Légère trace sur le zip, visible en photo 02. Une patine d’usage, rien qui ne se voie porté."},
       {title:"Livraison et retours",html:"Envoi soigné dans toute la France, Outre-mer compris, papier de soie et tampon au monogramme. 14 jours pour changer d’avis."}
@@ -75,7 +147,7 @@ document.getElementById("r").innerHTML =
 S.init(document);
 /* « Lire la fiche d'archive » : descend jusqu'aux chapitres, plus bas sur la même page */
 document.addEventListener("click", function (e) { if (!e.target.closest("[data-action='read-sheet']")) return; e.preventDefault(); e.stopPropagation(); var c = document.querySelector("[data-sa='chapters']"); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); }, true);
-(function () {
+if (!MOBILE) (function () {
   var g = document.querySelector("[data-gallery]"), main = g.querySelector("[data-main]"), im = main.querySelector("img"), cur = 0;
   var thumbs = g.querySelectorAll("[data-thumb]");
   function show(i) {

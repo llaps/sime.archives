@@ -71,6 +71,7 @@ Navigation : trois entrées, **Shop**, **Location & RP**, **À propos**. Locatio
 - **Bonnes pratiques** : mesures à plat comparées à un vêtement de la cliente (guide de mesure illustré), défauts photographiés et nommés, livraison et retours visibles avant l'ajout, bouton d'ajout fixé en bas d'écran sur mobile, zoom.
 - **Recommandations (à la SSENSE)** : deux rangées seulement sous la fiche, qui défilent à l'horizontale. 1. « D'autres [type] disponibles » : les pièces du même type (un haut propose d'autres hauts). 2. « Plus de [marque] » : les autres pièces de la même marque. Pièces disponibles uniquement ; une rangée vide n'est pas affichée, et « Sans marque » ou « À identifier » ne compte pas comme une marque.
 - **Fiche d'archive** : ArchiveSheetB, validée le 12 novembre, sous la fiche produit : les 4 chapitres visibles à la suite avec un sommaire collant. La version à onglets (ArchiveSheet) est archivée.
+- **Décidé (23 décembre)** : version mobile allégée de la fiche (voir README, « Fiche produit sur mobile »). La fiche d'archive y est repliée au lieu d'être déroulée sous la fiche.
 - **À valider** : ajouter le bouton fixe sur mobile, alerte « pièces similaires » quand une pièce est vendue.
 - **Indicateur** : taux d'ajout au panier par fiche vue.
 

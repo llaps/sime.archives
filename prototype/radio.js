@@ -25,13 +25,16 @@
       queued = false;
       shellHost.sync(location.href, document.title, {
         hide: !!document.querySelector(".lt-d:not([hidden]), .sa-drawer.is-open"),
-        lb: !!document.querySelector(".lb-bar")
+        lb: !!document.querySelector(".lb-bar"),
+        head: !!document.querySelector("[data-action='radio']")
       });
     };
     var later = function () { if (!queued) { queued = true; requestAnimationFrame(sync); } };
     new MutationObserver(later).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "hidden"] });
     window.addEventListener("hashchange", later);
-    document.addEventListener("pointerdown", function () { shellHost.fold(); }, true);
+    document.addEventListener("pointerdown", function (e) { if (!e.target.closest("[data-action='radio']")) shellHost.fold(); }, true);
+    /* Fiche produit sur mobile : l'icône de l'en-tête pilote le lecteur de la coquille */
+    document.addEventListener("click", function (e) { if (e.target.closest("[data-action='radio']")) shellHost.toggle(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") shellHost.fold(); });
     sync();
     return;
@@ -79,6 +82,8 @@
     "body:has(.lb-bar) .sr{bottom:calc(84px + env(safe-area-inset-bottom,0px))}" +
     "@media (max-width:900px){body:has(.lb-bar) .sr{bottom:calc(132px + env(safe-area-inset-bottom,0px))}}" +
     "body:has(.lt-d:not([hidden])) .sr,body:has(.sa-drawer.is-open) .sr{visibility:hidden}" +
+    /* Fiche produit mobile : pas de bouton flottant, le lecteur s'ouvre sous l'en-tête */
+    "html.sr-head .sr .sr-tab{display:none}html.sr-head .sr{top:100px;bottom:auto}html.sr-head .sr.is-open .sr-panel{position:static;margin:0}" +
     /* Coquille de lecture continue */
     ".sr-shell{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:1;background:var(--paper);visibility:hidden}" +
     "html.sr-on .sr-shell{visibility:visible}html.sr-on body>*:not(.sr):not(.sr-shell){display:none!important}" +
@@ -117,7 +122,34 @@
   var queue = [], qi = -1, paused = true, endedFor = null, list = null;
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function nextId() { qi++; if (qi >= queue.length) { var last = queue[queue.length - 1]; queue = shuffle(list); if (queue.length > 1 && queue[0] === last) queue.push(queue.shift()); qi = 0; } return queue[qi]; }
-  function next() { if (!ctrl || !list) return; endedFor = null; ctrl.loadUri("spotify:track:" + nextId()); ctrl.play(); }
+  /* Enchaînement (23 déc., retour de Laury : un seul titre puis arrêt). Trois garde-fous :
+     la fin se repère aussi quand Spotify s'arrête et revient à zéro (ses mises à jour peuvent sauter les dernières secondes),
+     une minuterie prend le relais si aucune mise à jour n'arrive,
+     et play() est relancé quelques fois après loadUri(), qui recharge le lecteur et ignore un play() trop rapide.
+     Sur iPhone et iPad, Safari refuse de lancer un son sans un geste de la cliente : la page ne peut pas passer au morceau
+     suivant elle-même. Le lecteur y joue donc la playlist entière, et c'est Spotify qui enchaîne (dans l'ordre de la playlist). */
+  var iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var lastU = null, lastPos = 0, lastDur = 0, endTimer = 0, want = null, tries = [];
+  function clearTries() { tries.forEach(clearTimeout); tries = []; }
+  function next() {
+    if (!ctrl || !list) return;
+    clearTimeout(endTimer); clearTries(); endedFor = null; lastU = null; lastPos = 0; lastDur = 0;
+    want = "spotify:track:" + nextId(); ctrl.loadUri(want); ctrl.play();
+    [400, 1200, 2500, 4500].forEach(function (t) { tries.push(setTimeout(function () { if (want && ctrl) ctrl.play(); }, t)); });
+  }
+  function ended(u) { if (endedFor === u) return; endedFor = u; clearTimeout(endTimer); setTimeout(next, 300); }
+  function onUpdate(d) {
+    var u = d.playingURI, pos = d.position || 0, dur = d.duration || 0;
+    paused = !!d.isPaused;
+    if (want && !paused && (!u || u === want)) { want = null; clearTries(); }
+    if (!list) return;
+    if (u !== lastU) { lastU = u; lastPos = 0; lastDur = 0; }
+    if (dur > 0 && pos >= dur - 1500) { ended(u); return; }
+    if (paused && lastDur > 0 && lastPos >= lastDur - 4000 && pos < 1500) { ended(u); return; }
+    lastPos = pos; lastDur = dur;
+    clearTimeout(endTimer);
+    if (!paused && dur > 0) endTimer = setTimeout(function () { if (lastU === u && !paused) ended(u); }, dur - pos + 2500);
+  }
   function load() {
     if (started) return; started = true;
     var host = document.createElement("div"); box.querySelector(".sr-slot").appendChild(host);
@@ -126,17 +158,14 @@
       API.createController(host, { uri: uri, width: "100%", height: 152 }, function (c) {
         ctrl = c; styleFrame();
         c.addListener("ready", function () { ready = true; styleFrame(); if (wantPlay) { wantPlay = false; c.play(); } });
-        c.addListener("playback_update", function (e) {
-          var d = (e && e.data) || {}; paused = !!d.isPaused;
-          if (list && d.duration > 0 && d.position >= d.duration - 800 && endedFor !== d.playingURI) { endedFor = d.playingURI; setTimeout(next, 400); }
-        });
+        c.addListener("playback_update", function (e) { onUpdate((e && e.data) || {}); });
       });
     }
     var api = null, gotList = false;
     function go() { if (api && gotList) make(api); }
     window.onSpotifyIframeApiReady = function (API) { api = API; go(); };
     fetch("radio-tracks.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (j) {
-      var t = j && j.tracks; if (t && t.length > 1) { list = t; queue = shuffle(t); box.classList.add("is-shuffle"); }
+      var t = j && j.tracks; if (t && t.length > 1 && !iOS) { list = t; queue = shuffle(t); box.classList.add("is-shuffle"); }
       gotList = true; go();
     });
     var sc = document.createElement("script"); sc.src = "https://open.spotify.com/embed/iframe-api/v1"; sc.async = true;
@@ -150,7 +179,9 @@
       document.title = title;
       document.documentElement.classList.toggle("sr-hide", !!f.hide);
       document.documentElement.classList.toggle("sr-lb", !!f.lb);
+      document.documentElement.classList.toggle("sr-head", !!f.head);
     },
+    toggle: function () { tab.click(); },
     fold: function () { fold(); }
   };
   function enterShell() {
@@ -178,7 +209,12 @@
   tab.addEventListener("click", function () { st.open = !st.open; save(); if (st.open) { load(); play(); enterShell(); } ui(); });
   /* Un clic hors du lecteur, ou la touche Échap, le replie (la musique continue) */
   function fold() { if (!st.open) return; st.open = false; ui(); }
-  document.addEventListener("pointerdown", function (e) { if (!box.contains(e.target)) fold(); }, true);
+  document.addEventListener("pointerdown", function (e) { if (!box.contains(e.target) && !e.target.closest("[data-action='radio']")) fold(); }, true);
+  /* 23 déc. : sur la fiche produit mobile, une icône dans l'en-tête remplace le bouton flottant, qui couvrait le texte.
+     Le lecteur s'ouvre alors sous l'en-tête. */
+  var headBtn = document.querySelector("[data-action='radio']");
+  if (headBtn) document.documentElement.classList.add("sr-head");
+  document.addEventListener("click", function (e) { if (e.target.closest("[data-action='radio']")) tab.click(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && st.open) { fold(); tab.focus(); } });
   if (st.open) load();
   ui();

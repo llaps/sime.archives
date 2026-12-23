@@ -292,6 +292,16 @@
     "simé prête aussi des livres, comme on prête des graines :": "Simé also lends books, the way one lends seeds:",
     "réunit les livres qui nourrissent les récoltes, à emprunter trois semaines à paris ou à acheter.": "brings together the books that feed the harvests, to borrow for three weeks in Paris or to buy."
   };
+  /* Fiche produit mobile (23 décembre) */
+  Object.assign(D, {
+    "mesures et état": "Measurements and condition", "livraison, location et tva": "Delivery, rental and VAT", "location": "Rental",
+    "à mesurer": "to be measured", "hanches": "Hips", "largeur taille": "Waist width", "aisselles": "Armpit to armpit", "manches": "Sleeves", "semelle": "Sole", "largeur": "Width", "hauteur": "Height", "longueur": "Length",
+    "numéro": "Number", "inconnue": "Unknown", "en cours d'identification": "Being identified", "taille unique": "One size", "pièce d'archive": "Archive piece",
+    "envoi dans toute la france, outre-mer compris. 14 jours pour changer d'avis.": "Delivery throughout France, overseas territories included. 14 days to change your mind.",
+    "fiche d'archive": "Archive sheet", "ouvrir la radio simé": "Open Radio Simé",
+    "location à paris.": "Rental in Paris.", "louée, puis adoptée ?": "Rented, then adopted?", "le prix de la location est déduit de son prix.": "The rental price is deducted from its price.",
+    "cette pièce d'archive ne se vend pas, elle se loue à paris.": "This archive piece is not for sale, it is rented in Paris.", "retrait à l'atelier ou coursier.": "Pick-up at the studio or courier."
+  });
   var PLURAL_EN = { "jupes": "skirts", "vestes": "jackets", "hauts": "tops", "robes": "dresses", "accessoires": "accessories", "chaussures": "shoes" };
   var DAYS = { lundi: "Monday", mardi: "Tuesday", mercredi: "Wednesday", jeudi: "Thursday", vendredi: "Friday", samedi: "Saturday", dimanche: "Sunday" };
   var MONTHS = { janvier: "January", "février": "February", mars: "March", avril: "April", mai: "May", juin: "June", juillet: "July", "août": "August", septembre: "September", octobre: "October", novembre: "November", "décembre": "December",
@@ -326,6 +336,13 @@
     [/^Photo (\d+) : (.+)$/, function (m) { return "Photo " + m[1] + ": " + t(m[2]); }],
     [/^le look · (.+)$/i, function (m) { return "The look · " + t(m[1]); }],
     [/^Le look de Laury · (.+)$/, function (m) { return "Laury's look · " + t(m[1]); }],
+    /* Fiche produit mobile (23 décembre) */
+    [/^(.+), détail$/, function (m) { return t(m[1]) + ", detail"; }],
+    [/^(.+?), (\d,\d+) m$/, function (m) { return m[1] + ", " + m[2].replace(",", ".") + " m"; }],
+    [/^(.+?), (\d,\d+) m, porte (habituellement )?du (.+)$/, function (m) { return m[1] + ", " + m[2].replace(",", ".") + " m, " + (m[3] ? "usually wears" : "wears") + " size " + m[4]; }],
+    [/^Louer le look, dès (.+)$/, function (m) { return "Rent the look, from " + m[1]; }],
+    [/^Louer cette pièce, dès (.+)$/, function (m) { return "Rent this piece, from " + m[1]; }],
+    [/^Laury l'a stylée dans le look « ([^»]+) »\.$/, function (m) { return "Laury styled it in the “" + t(m[1]) + "” look."; }],
     [/^Louer le look · dès (.+)$/, function (m) { return "Rent the look · from " + m[1]; }],
     [/^Louer cette pièce · dès (.+)$/, function (m) { return "Rent this piece · from " + m[1]; }],
     [/^louer cette pièce$/i, function () { return "Rent this piece"; }],
