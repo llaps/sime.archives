@@ -10,7 +10,7 @@
 
   /* ── Bascule FR / EN : un clic sur « FR / EN » change de langue et recharge la page ── */
   function markSwitch() {
-    document.querySelectorAll(".sa-tools__lang, .sa-drawer__foot span").forEach(function (el) {
+    document.querySelectorAll(".sa-tools__lang, .sa-menu__lang").forEach(function (el) {
       if (!/FR\s*\/\s*EN/.test(el.textContent)) return;
       el.innerHTML = lang === "en" ? "<button type='button' data-lang='fr' lang='fr'>FR</button> / <b>EN</b>" : "<b>FR</b> / <button type='button' data-lang='en' lang='en'>EN</button>";
       el.setAttribute("data-sa-lang", "");
@@ -33,7 +33,7 @@
     // Navigation, en-tête, pied de page
     "shop": "Shop", "archives à louer": "Archives to rent", "location & rp": "Rental & PR", "à propos": "About", "tarifs et options": "Rates and options",
     "récoltes passées": "Past harvests", "toutes les pièces": "All pieces", "par marque": "By brand", "par époque": "By era", "menu": "Menu", "panier": "Bag",
-    "le shop": "The Shop", "accueil": "Home", "contact": "Contact", "fermer": "Close", "principale": "Main", "rechercher": "Search", "compte": "Account", "favoris": "Favourites",
+    "le shop": "The Shop", "accueil": "Home", "contact": "Contact", "fermer": "Close", "fermer le menu": "Close menu", "principale": "Main", "rechercher": "Search", "compte": "Account", "favoris": "Favourites",
     "simé archives, accueil": "Simé Archives, home", "heure à paris, en guadeloupe et en martinique": "Time in Paris, Guadeloupe and Martinique",
     "récolte en cours": "Current harvest", "toutes les questions": "All questions", "questions fréquentes": "FAQ", "faq": "FAQ",
     "quand a lieu la prochaine récolte ?": "When is the next harvest?", "comment choisir ma taille ?": "How do I choose my size?",
@@ -280,6 +280,8 @@
     ,
     // Radio Simé (déjà en anglais dans radio.js : entrées identiques pour ne pas les signaler)
     "radio simé": "Radio Simé", "open radio simé": "Open Radio Simé", "fold the radio": "Fold the radio", "listen on spotify (new tab)": "Listen on Spotify (new tab)", "simé's soundtrack": "Simé's soundtrack",
+    // Sommaire d'archive, mobile (23 décembre)
+    "photos de la pièce, à faire défiler": "Photos of the piece, swipe to see more", "sommaire": "Contents", "à louer": "to rent", "voir la pièce": "See the piece", "composé par laury": "Put together by Laury", "chaussures à orteils séparés": "Toe shoes",
     // Mangrove Librairie (21 décembre) : le nom reste en français
     "mangrove librairie": "Mangrove Librairie", "librairie": "Bookshop", "semé, au sens de semence : la graine mise en terre pour une récolte à venir.": "Sown, as in seed: the seed put in the ground for a harvest to come.", "ouverture de mangrove librairie": "Opening of Mangrove Librairie", "vol. 01": "Vol. 01",
     "des livres à emprunter ou à acheter": "Books to borrow or to buy", "prêt à paris": "Lending in Paris", "prêt": "Lending",
@@ -393,6 +395,8 @@
     [/^La prochaine récolte tombe (.+?)\.$/, function (m) { return "The next harvest falls on " + dates(m[1]).replace(" à ", " at ") + "."; }],
     [/^Le look « (.+) » est déjà loué à ces dates\.$/, function (m) { return "The “" + t(m[1]) + "” look is already rented on these dates."; }],
     [/^(?:(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\b|\d+ h\b)[\s\S]*$/i, function (m) { if (/[a-zà-ÿ]{3,}/i.test(m[0].replace(/\b(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|paris|à)\b/gi, ""))) return null; return dates(m[0]).replace(/\(paris\)/i, "(Paris time)").replace(/ à /, " at "); }],
+    [/^(\d+) pièces?, (\d+) looks?$/, function (m) { return m[1] + " pieces, " + m[2] + " looks"; }],
+    [/^(.+), photo (\d+)$/, function (m) { return t(m[1]) + ", photo " + m[2]; }],
     [/^Look (\d+)$/i, function (m) { return "Look " + m[1]; }],
     [/^(?:Le |La )?(.+) · Simé Archives$/, function (m) { return t(m[1]) + " · Simé Archives"; }]
   ];
