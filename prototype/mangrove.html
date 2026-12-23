@@ -38,6 +38,9 @@
 .gt-cover>span{font:var(--text-archive);display:flex;justify-content:space-between;gap:12px}
 .gt-cover b{font-family:var(--font-display);font-stretch:112%;font-weight:500;font-size:40px;line-height:1;letter-spacing:-.02em}
 .gt-cover b.is-long{font-size:32px}
+.gt-cover--img{background:#dbdbdb;padding:0;position:relative}.gt-cover--img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.gt-cover--img>span{position:relative;padding:16px 18px;color:var(--ink)}
+.gt-tile--cover{object-fit:cover;background:#dbdbdb}
 .gt-meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px dashed var(--rule-strong);padding-top:10px}
 .gt-meta>span:first-child{font-size:15px}.gt-meta .sa-mono{font:400 12px var(--font-mono);color:var(--ink-muted);white-space:nowrap}
 .gt-act{font:400 12px var(--font-mono);display:flex;gap:14px;flex-wrap:wrap}.gt-act a{color:var(--ink)}
@@ -97,6 +100,7 @@ for (var i = 0; i < 40; i++) {
   var st = 40 + Math.round(order[i] * 700 / 40), rng = "animation-range:" + st + "px " + (st + 110) + "px";
   if (k === "h") cells += '<div><img class="gt-tile gt-tile--herb" src="herbier/' + herb[hi++ % herb.length] + '.png" alt="" style="' + rng + '"></div>';
   else if (k === "d") cells += '<div><img class="gt-tile gt-tile--duo" src="herbier/tile-' + duo[di++ % duo.length] + '.jpg" alt="" style="' + rng + '"></div>';
+  else if (bi % 2 === 0) { var bc = books[bi++ % books.length]; cells += '<div><img class="gt-tile gt-tile--cover" src="livres/' + bc[0] + '.jpg" alt="" style="' + rng + '"></div>'; }
   else { var b = books[bi % books.length], c = COVERS[bi++ % 3]; cells += '<div><div class="gt-tile gt-tile--book" data-sa-lang style="background:' + c[0] + ';color:' + c[1] + ';' + rng + '"><span>.' + b[0] + '</span><b>' + b[2] + '</b><i>' + b[3].split(",")[0] + '</i></div></div>'; }
 }
 
@@ -111,9 +115,7 @@ var side =
   '<span class="sa-mono sa-muted">Vous l’empruntez et il vous plaît ? Achetez-le : le prêt est déduit du prix.</span></aside>';
 
 var list = BOOKS.map(function (b, n) {
-  var c = COVERS[n % 3];
-  return '<article class="gt-book" data-ess="' + b[1] + '"><div class="gt-cover" style="background:' + c[0] + ';color:' + c[1] + '"><span><span>.' + b[0] + '</span><span>' + essName[b[1]].toUpperCase() + '</span></span>' +
-    '<b data-sa-lang' + (b[2].length > 15 ? ' class="is-long"' : '') + '>' + b[2] + '</b><span data-sa-lang>' + b[3].toUpperCase() + '</span></div>' +
+  return '<article class="gt-book" data-ess="' + b[1] + '"><div class="gt-cover gt-cover--img"><img src="livres/' + b[0] + '.jpg" alt="' + b[2] + '" loading="lazy" data-sa-lang><span><span>.' + b[0] + '</span><span>' + essName[b[1]].toUpperCase() + '</span></span></div>' +
     '<div class="gt-meta"><span><span data-sa-lang>' + b[2] + '</span>' + (b[4] ? ' <span class="sa-mono">( ' + b[4] + ' )</span>' : '') + '</span><span class="sa-mono" data-sa-lang>' + b[5] + '</span></div>' +
     '<span class="gt-act"><a href="#">( Emprunter )</a><span>( Acheter · [PRIX] )</span></span></article>';
 }).join("");
