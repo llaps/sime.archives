@@ -389,10 +389,10 @@
 .sa-menu .sa-drawer__body { padding: 0 var(--space-4); }
 @media (max-width: 340px) { .sa-menu .sa-logo__sub { display: none; } }
 .sa-menu__grp { border-bottom: 1px solid var(--photocopy); }
-.sa-menu__grp summary { list-style: none; display: flex; justify-content: space-between; align-items: center; padding: var(--space-3) 0; cursor: pointer; }
+.sa-menu__grp summary { list-style: none; display: flex; justify-content: space-between; align-items: center; padding: var(--space-4) 0; cursor: pointer; }
 .sa-menu__grp summary::-webkit-details-marker { display: none; }
-.sa-menu__link { display: flex; padding: var(--space-3) 0; color: inherit; text-decoration: none; } /* entrée sans sous-rubrique (Mangrove Librairie) */
-.sa-menu__grp ul { list-style: none; margin: 0; padding: 0 0 var(--space-3); display: grid; gap: var(--space-2); }
+.sa-menu__link { display: flex; padding: var(--space-4) 0; color: inherit; text-decoration: none; } /* entrée sans sous-rubrique (Mangrove Librairie) */
+.sa-menu__grp ul { list-style: none; margin: 0; padding: 0 0 var(--space-4); display: grid; gap: var(--space-1); }
 .sa-menu__grp a { font-size: 17px; }
 .sa-menu__grp .sa-acc__plus { width: 12px; height: 12px; position: relative; }
 .sa-menu__grp[open] .sa-acc__plus::after { transform: rotate(0); }
