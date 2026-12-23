@@ -117,7 +117,34 @@
   var queue = [], qi = -1, paused = true, endedFor = null, list = null;
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function nextId() { qi++; if (qi >= queue.length) { var last = queue[queue.length - 1]; queue = shuffle(list); if (queue.length > 1 && queue[0] === last) queue.push(queue.shift()); qi = 0; } return queue[qi]; }
-  function next() { if (!ctrl || !list) return; endedFor = null; ctrl.loadUri("spotify:track:" + nextId()); ctrl.play(); }
+  /* Enchaînement (23 déc., retour de Laury : un seul titre puis arrêt). Trois garde-fous :
+     la fin se repère aussi quand Spotify s'arrête et revient à zéro (ses mises à jour peuvent sauter les dernières secondes),
+     une minuterie prend le relais si aucune mise à jour n'arrive,
+     et play() est relancé quelques fois après loadUri(), qui recharge le lecteur et ignore un play() trop rapide.
+     Sur iPhone et iPad, Safari refuse de lancer un son sans un geste de la cliente : la page ne peut pas passer au morceau
+     suivant elle-même. Le lecteur y joue donc la playlist entière, et c'est Spotify qui enchaîne (dans l'ordre de la playlist). */
+  var iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var lastU = null, lastPos = 0, lastDur = 0, endTimer = 0, want = null, tries = [];
+  function clearTries() { tries.forEach(clearTimeout); tries = []; }
+  function next() {
+    if (!ctrl || !list) return;
+    clearTimeout(endTimer); clearTries(); endedFor = null; lastU = null; lastPos = 0; lastDur = 0;
+    want = "spotify:track:" + nextId(); ctrl.loadUri(want); ctrl.play();
+    [400, 1200, 2500, 4500].forEach(function (t) { tries.push(setTimeout(function () { if (want && ctrl) ctrl.play(); }, t)); });
+  }
+  function ended(u) { if (endedFor === u) return; endedFor = u; clearTimeout(endTimer); setTimeout(next, 300); }
+  function onUpdate(d) {
+    var u = d.playingURI, pos = d.position || 0, dur = d.duration || 0;
+    paused = !!d.isPaused;
+    if (want && !paused && (!u || u === want)) { want = null; clearTries(); }
+    if (!list) return;
+    if (u !== lastU) { lastU = u; lastPos = 0; lastDur = 0; }
+    if (dur > 0 && pos >= dur - 1500) { ended(u); return; }
+    if (paused && lastDur > 0 && lastPos >= lastDur - 4000 && pos < 1500) { ended(u); return; }
+    lastPos = pos; lastDur = dur;
+    clearTimeout(endTimer);
+    if (!paused && dur > 0) endTimer = setTimeout(function () { if (lastU === u && !paused) ended(u); }, dur - pos + 2500);
+  }
   function load() {
     if (started) return; started = true;
     var host = document.createElement("div"); box.querySelector(".sr-slot").appendChild(host);
@@ -126,17 +153,14 @@
       API.createController(host, { uri: uri, width: "100%", height: 152 }, function (c) {
         ctrl = c; styleFrame();
         c.addListener("ready", function () { ready = true; styleFrame(); if (wantPlay) { wantPlay = false; c.play(); } });
-        c.addListener("playback_update", function (e) {
-          var d = (e && e.data) || {}; paused = !!d.isPaused;
-          if (list && d.duration > 0 && d.position >= d.duration - 800 && endedFor !== d.playingURI) { endedFor = d.playingURI; setTimeout(next, 400); }
-        });
+        c.addListener("playback_update", function (e) { onUpdate((e && e.data) || {}); });
       });
     }
     var api = null, gotList = false;
     function go() { if (api && gotList) make(api); }
     window.onSpotifyIframeApiReady = function (API) { api = API; go(); };
     fetch("radio-tracks.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (j) {
-      var t = j && j.tracks; if (t && t.length > 1) { list = t; queue = shuffle(t); box.classList.add("is-shuffle"); }
+      var t = j && j.tracks; if (t && t.length > 1 && !iOS) { list = t; queue = shuffle(t); box.classList.add("is-shuffle"); }
       gotList = true; go();
     });
     var sc = document.createElement("script"); sc.src = "https://open.spotify.com/embed/iframe-api/v1"; sc.async = true;
