@@ -197,7 +197,7 @@
     if (key === "shop") {
       var brands = megaList(counts("brand").filter(function (b) { return b[0] !== "Sans marque"; }));
       return "<div class='sa-mega sa-wrap' data-mega='shop'" + (brands ? "" : " data-nobrand") + ">" +
-        "<div><h4 class='sa-label'>Le Shop</h4><ul><li><a href='#'>Récolte 02 en cours<span class='sa-mega__count'>" + shopProducts.filter(function (p) { return p.drop === "Récolte 02" && !p.sold; }).length + "</span></a></li><li><a href='#'>Toutes les pièces<span class='sa-mega__count'>" + shopProducts.filter(function (p) { return !p.sold; }).length + "</span></a></li><li><a href='#'>Récoltes passées<span class='sa-mega__count'>41</span></a></li></ul></div>" +
+        "<div><h4 class='sa-label'>Le Shop</h4><ul><li><a href='#'>Récolte 02 en cours<span class='sa-mega__count'>" + shopProducts.filter(function (p) { return p.drop === "Récolte 02" && !p.sold; }).length + "</span></a></li><li><a href='#'>Toutes les pièces<span class='sa-mega__count'>" + shopProducts.filter(function (p) { return !p.sold; }).length + "</span></a></li></ul></div>" +
         (brands ? "<div><h4 class='sa-label'>Par marque</h4><ul>" + brands + "</ul></div>" : "") + /* colonne masquée tant qu'aucune marque n'est renseignée */
         "<div><h4 class='sa-label'>Par époque</h4><ul>" + megaList(counts("eraLabel").sort(function (a, b) { var r = function (e) { return e === "Contemporaine" ? 9999 : e === "Y2K" ? 2000 : parseInt((e.match(/\d+/) || ["0"])[0], 10) + (/^Années \d\d$/.test(e) ? 1900 : 0); }; return r(a[0]) - r(b[0]); })) + "</ul></div>" +
         "<a class='sa-mega__edito' href='#'><img src='" + PH.look3 + "' alt='Récolte 02 : gilet nylon, jupe voile, sac filet'><span><span class='sa-mono sa-muted'>RÉCOLTE 02 · JEUDI 19 H</span><br><span class='sa-serif' style='font-size:22px;line-height:1.15'>Technique et légère</span></span></a>" +
@@ -229,7 +229,7 @@
 
   /* Menu mobile : les mêmes quatre entrées que l'en-tête et le pied de page. Son en-tête reprend celui du site : la croix à la place du bouton de menu, le logo ne bouge pas (23 décembre) */
   function mobileMenu() {
-    var groups = [["Shop", ["Récolte 02 en cours", "Toutes les pièces", "Par marque", "Récoltes passées"]], ["Location & RP", ["Archives à louer", "Tarifs et options"]], ["Mangrove Librairie", null], ["À propos", ["Simé Archives", "Contact"]]];
+    var groups = [["Shop", ["Récolte 02 en cours", "Toutes les pièces"]], ["Location & RP", ["Archives à louer", "Tarifs et options"]], ["Mangrove Librairie", null], ["À propos", ["Simé Archives", "Contact"]]];
     return "<aside class='sa-drawer sa-drawer--left sa-menu' data-sa='menu' aria-label='Menu'>" +
       "<div class='sa-drawer__head sa-menu__head'><button data-action='close' aria-label='Fermer le menu'>" + icon("close") + "</button>" + logo() + "<span class='sa-menu__lang'><b>FR</b> / EN</span></div>" +
       "<div class='sa-drawer__body'>" + groups.map(function (g, i) { if (!g[1]) return "<a class='sa-menu__grp sa-menu__link sa-label' href='#'>" + g[0] + "</a>"; return "<details class='sa-menu__grp'" + (i === 0 ? " open" : "") + "><summary class='sa-label'>" + g[0] + "<span class='sa-acc__plus' aria-hidden='true'></span></summary><ul>" + g[1].map(function (l) { return "<li><a href='#'>" + l + "</a></li>"; }).join("") + "</ul></details>"; }).join("") + "</div></aside>";
@@ -478,7 +478,7 @@
   function footer() {
     return "<footer class='sa-footer sa-wrap'><div class='sa-footer__grid'>" +
       "<div><p class='sa-footer__sign'>Ce qui a été semé revient autrement.</p><p class='sa-footer__gloss sa-mono sa-muted'>Simé : « semé », en créole.</p><form class='sa-form' data-sa='news'><span class='sa-label'>La lettre des récoltes</span><div class='sa-field'><label class='sa-sr' for='news-mail'>E-mail</label><input id='news-mail' type='email' placeholder='Votre e-mail' required><button class='sa-label' type='submit'>OK</button></div><p class='sa-form-note sa-mono sa-muted'>1 à 2 e-mails par mois. Désinscription en un clic.</p><p class='sa-form-ok'>Mèsi. À <span data-sa='recolte-jour'>jeudi</span>, 18 h.</p></form></div>" +
-      "<div><h4 class='sa-label'>Shop</h4><ul><li><a href='#'>Récolte en cours</a></li><li><a href='#'>Toutes les pièces</a></li><li><a href='#'>Par marque</a></li><li><a href='#'>Récoltes passées</a></li></ul></div>" +
+      "<div><h4 class='sa-label'>Shop</h4><ul><li><a href='#'>Récolte en cours</a></li><li><a href='#'>Toutes les pièces</a></li></ul></div>" +
       "<div><h4 class='sa-label'>Location & RP</h4><ul><li><a href='#'>Archives à louer</a></li><li><a href='#'>Tarifs et options</a></li></ul></div>" +
       "<div><h4 class='sa-label'>À propos</h4><ul><li><a href='#'>Simé Archives</a></li><li><a href='#'>Mangrove Librairie</a></li><li><a href='#' aria-label='Instagram de Simé, @sime.archives'>@sime.archives</a></li><li><a href='#'>Contact</a></li></ul></div>" +
       "<div><h4 class='sa-label'>FAQ</h4><ul><li><a href='#'>Quand a lieu la prochaine récolte ?</a></li><li><a href='#'>Comment choisir ma taille ?</a></li><li><a href='#'>Puis-je retourner une pièce ?</a></li><li><a href='#'>Que peut-on louer ?</a></li><li><a href='#'>Toutes les questions</a></li></ul></div>" +
