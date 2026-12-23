@@ -236,7 +236,7 @@ var STYLE = 250, PHOTO = 250; /* forfaits pros (21 décembre) : prix jamais affi
 /* Prix (17 novembre) : forfait par location + pourcentage de la valeur : 20 € + 10 % (3 jours), 25 € + 20 % (1 semaine), 30 € + 30 % (2 semaines). Même calcul pour un look ou des pièces, plus de minimum */
 function pctOf(id) { return durOf(id).pct; }
 var PACKS = [
-  { id: "look", name: "La location", tag: "", desc: "Pour un vernissage, un mariage, un voyage.", inc: ["Un look stylé par Laury, ou des pièces seules", "Nettoyage inclus", "Retrait à l'atelier ou coursier dans Paris"], off: ["Stylisme", "Photo de la soirée"], style: false, photo: false, durs: ["3j", "1s", "2s"] },
+  { id: "look", name: "La location", tag: "", desc: "Pour un vernissage, un mariage, un voyage.", inc: ["Un look composé par Laury, ou des pièces seules", "Nettoyage inclus", "Retrait à l'atelier ou coursier dans Paris"], off: ["Stylisme", "Photo de la soirée"], style: false, photo: false, durs: ["3j", "1s", "2s"] },
   { id: "style", name: "Location + stylisme", tag: "", desc: "Laury compose le look avec vous.", inc: ["Le look ou les pièces", "Séance de stylisme avec Laury", "Retouches d'ajustement"], off: ["Photo de la soirée"], style: true, photo: false, durs: ["3j", "1s", "2s"] },
   { id: "soiree", name: "Soirée complète", tag: "Le plus complet", desc: "La location, le stylisme et Laury photographie votre soirée.", inc: ["Le look ou les pièces", "Stylisme avec Laury", "Photo par Laury, 2 à 3 h", "8 photos retouchées"], off: [], style: true, photo: true, durs: ["3j", "1s", "2s"] },
   { id: "pro", name: "Shoot pro", tag: "Stylistes, marques", desc: "Vestiaire clip, lookbook ou campagne, en forfait.", inc: ["Sélection, essayage et stylisme par Laury", "Un appel de 15 min avant le devis"], off: [], style: false, photo: false, durs: ["pro"] }
@@ -319,7 +319,7 @@ var FAQ = S.accordion([
   { title: "Nettoyage et petits accrocs", html: "Le nettoyage est inclus. En cas de dommage, un devis de réparation est fait avant toute retenue." },
   { title: "Les photos de la soirée", html: "8 photos retouchées livrées. Simé garde les droits et peut les publier." }
 ]);
-var PRO = '<section class="sa-wrap lc-pro-wrap"><div class="lc-pro-sep"><span class="sa-label">Vous êtes pro ?</span><span class="sa-mono sa-muted">Hors réservation en ligne · un appel, puis un devis</span></div><div class="lc-pro" id="s-pro"><div><span class="sa-mono sa-muted">PROS · ARTISTES, PRODUCTIONS, MARQUES</span><h2>Un shoot, un clip, une campagne ?</h2><p style="margin:0;max-width:420px">Pour les artistes, productions et marques qui ont besoin d\'un vestiaire d\'archives stylé, livré clé en main.</p>' +
+var PRO = '<section class="sa-wrap lc-pro-wrap"><div class="lc-pro-sep"><span class="sa-label">Vous êtes pro ?</span><span class="sa-mono sa-muted">Hors réservation en ligne · un appel, puis un devis</span></div><div class="lc-pro" id="s-pro"><div><span class="sa-mono sa-muted">PROS · ARTISTES, PRODUCTIONS, MARQUES</span><h2>Un shoot, un clip, une campagne ?</h2><p style="margin:0;max-width:420px">Pour les artistes, productions et marques qui ont besoin d\'un vestiaire d\'archives, livré clé en main.</p>' +
   '<ul class="lc-pro__offers">' + [["Vestiaire clip", "3 à 5 looks, essayage, stylisme sur le tournage"], ["Lookbook", "Sélection et stylisme d\'une série, sur une journée"], ["Campagne", "Vestiaire et stylisme sur deux jours"]].map(function (o) { return '<li><span><b>' + o[0] + '</b><small>' + o[1] + '</small></span></li>'; }).join("") + '</ul>' +
   '<p style="margin:0;max-width:420px">Parlez-nous de votre projet : Simé vous rappelle pour un échange de 15 minutes, puis vous envoie un devis sous 48 h.</p></div>' +
   '<form class="lc-form" data-sa="quote"><label>Nom<input required></label><label>E-mail<input type="email" required></label><label>Forfait<select><option>Vestiaire clip</option><option>Lookbook</option><option>Campagne</option><option>Autre projet</option></select></label><label>Dates du projet<input placeholder="ex. 3 et 4 décembre"></label><label class="full">Vos disponibilités pour l\'appel<input placeholder="ex. mardi après 14 h"></label><label class="full">Looks ou pièces souhaités<textarea placeholder="ex. Nylon et voile, SA-007"></textarea></label><div class="full">' + S.button("Demander un appel", { variant: "secondary" }) + '</div></form></div></section>';
@@ -329,7 +329,7 @@ var reached = 0;
 var NEXTS = ["Continuer avec cette formule", "Continuer vers les dates", "Continuer vers les à-côtés", "Voir le récapitulatif"];   /* dernière étape dépliée : les suivantes restent fermées tant que la cliente n'a pas validé */
 var SECS = [
   ["Votre formule", "Lisez les formules, comparez, choisissez. Rien n'est réservé tant que vous n'avez pas validé."],
-  ["Ce que vous portez", "Un look complet, tel que Laury l'a stylé pour le shoot, ou des pièces seules (celles d'au moins 100 € de valeur)."],
+  ["Ce que vous portez", "Un look complet, tel que Laury l'a composé pour le shoot, ou des pièces seules (celles d'au moins 100 € de valeur)."],
   ["Vos dates", "La durée, puis le jour où vous passez la prendre. Simé vérifie la disponibilité tout de suite."],
   ["Les à-côtés", "Ce que votre formule inclut est déjà coché. Ajoutez ce que vous voulez."],
   ["Votre location", "Relisez : chaque partie au-dessus reste modifiable."]
