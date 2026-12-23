@@ -227,13 +227,12 @@
       "</div>" + megaPanel("shop") + megaPanel("location") + "</header>" + mobileMenu() + "<div class='sa-scrim' data-sa='scrim'></div>";
   }
 
-  /* Menu mobile : les mêmes quatre entrées que l'en-tête et le pied de page */
+  /* Menu mobile : les mêmes quatre entrées que l'en-tête et le pied de page. Son en-tête reprend celui du site : la croix à la place du bouton de menu, le logo ne bouge pas (23 décembre) */
   function mobileMenu() {
     var groups = [["Shop", ["Récolte 02 en cours", "Toutes les pièces", "Par marque", "Récoltes passées"]], ["Location & RP", ["Archives à louer", "Tarifs et options"]], ["Mangrove Librairie", null], ["À propos", ["Simé Archives", "Contact"]]];
     return "<aside class='sa-drawer sa-drawer--left sa-menu' data-sa='menu' aria-label='Menu'>" +
-      "<div class='sa-drawer__head'><span class='sa-label'>Menu</span><button data-action='close' aria-label='Fermer'>" + icon("close") + "</button></div>" +
-      "<div class='sa-drawer__body'>" + groups.map(function (g, i) { if (!g[1]) return "<a class='sa-menu__grp sa-menu__link sa-label' href='#'>" + g[0] + "</a>"; return "<details class='sa-menu__grp'" + (i === 0 ? " open" : "") + "><summary class='sa-label'>" + g[0] + "<span class='sa-acc__plus' aria-hidden='true'></span></summary><ul>" + g[1].map(function (l) { return "<li><a href='#'>" + l + "</a></li>"; }).join("") + "</ul></details>"; }).join("") + "</div>" +
-      "<div class='sa-drawer__foot sa-mono sa-muted'><span><b>FR</b> / EN</span></div></aside>";
+      "<div class='sa-drawer__head sa-menu__head'><button data-action='close' aria-label='Fermer le menu'>" + icon("close") + "</button>" + logo() + "<span class='sa-menu__lang'><b>FR</b> / EN</span></div>" +
+      "<div class='sa-drawer__body'>" + groups.map(function (g, i) { if (!g[1]) return "<a class='sa-menu__grp sa-menu__link sa-label' href='#'>" + g[0] + "</a>"; return "<details class='sa-menu__grp'" + (i === 0 ? " open" : "") + "><summary class='sa-label'>" + g[0] + "<span class='sa-acc__plus' aria-hidden='true'></span></summary><ul>" + g[1].map(function (l) { return "<li><a href='#'>" + l + "</a></li>"; }).join("") + "</ul></details>"; }).join("") + "</div></aside>";
   }
 
   function productCard(p) {

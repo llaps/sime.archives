@@ -10,7 +10,7 @@
 
   /* ── Bascule FR / EN : un clic sur « FR / EN » change de langue et recharge la page ── */
   function markSwitch() {
-    document.querySelectorAll(".sa-tools__lang, .sa-drawer__foot span").forEach(function (el) {
+    document.querySelectorAll(".sa-tools__lang, .sa-menu__lang").forEach(function (el) {
       if (!/FR\s*\/\s*EN/.test(el.textContent)) return;
       el.innerHTML = lang === "en" ? "<button type='button' data-lang='fr' lang='fr'>FR</button> / <b>EN</b>" : "<b>FR</b> / <button type='button' data-lang='en' lang='en'>EN</button>";
       el.setAttribute("data-sa-lang", "");
@@ -33,7 +33,7 @@
     // Navigation, en-tête, pied de page
     "shop": "Shop", "archives à louer": "Archives to rent", "location & rp": "Rental & PR", "à propos": "About", "tarifs et options": "Rates and options",
     "récoltes passées": "Past harvests", "toutes les pièces": "All pieces", "par marque": "By brand", "par époque": "By era", "menu": "Menu", "panier": "Bag",
-    "le shop": "The Shop", "accueil": "Home", "contact": "Contact", "fermer": "Close", "principale": "Main", "rechercher": "Search", "compte": "Account", "favoris": "Favourites",
+    "le shop": "The Shop", "accueil": "Home", "contact": "Contact", "fermer": "Close", "fermer le menu": "Close menu", "principale": "Main", "rechercher": "Search", "compte": "Account", "favoris": "Favourites",
     "simé archives, accueil": "Simé Archives, home", "heure à paris, en guadeloupe et en martinique": "Time in Paris, Guadeloupe and Martinique",
     "récolte en cours": "Current harvest", "toutes les questions": "All questions", "questions fréquentes": "FAQ", "faq": "FAQ",
     "quand a lieu la prochaine récolte ?": "When is the next harvest?", "comment choisir ma taille ?": "How do I choose my size?",
