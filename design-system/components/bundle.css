@@ -223,6 +223,11 @@
 .sa-form-ok { display: none; font-family: var(--font-mono); font-size: 12px; }
 .sa-form.is-done .sa-field { display: none; }
 .sa-form.is-done .sa-form-ok { display: block; }
+.sa-check { display: flex; gap: var(--space-2); align-items: flex-start; margin-top: var(--space-2); font-size: 12px; line-height: 18px; color: var(--ink-muted); cursor: pointer; }
+.sa-check input { flex: none; width: 16px; height: 16px; margin: 1px 0 0; accent-color: var(--ink); }
+.sa-form-note { margin: var(--space-2) 0 0; font-size: 11px; }
+.sa-form.is-done .sa-check, .sa-form.is-done .sa-form-note { display: none; }
+#acces { scroll-margin-top: 112px; }
 @media (max-width: 900px) {
   .sa-drop { grid-template-columns: 1fr; }
   .sa-drop__media { aspect-ratio: 4/5; }
