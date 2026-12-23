@@ -111,6 +111,12 @@
   /* Pros, FAQ */
   .lc-pro { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); padding: var(--space-6); background: var(--paper-deep); }
   .lc-pro h2 { margin: var(--space-2) 0 var(--space-3); font-family: var(--font-display, var(--font-sans)); font-stretch: 112%; font-weight: 500; font-size: 32px; line-height: 1.05; }
+  .lc-pro__offers { list-style: none; margin: var(--space-4) 0; padding: 0; max-width: 420px; }
+  .lc-pro__offers li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px dashed var(--rule-strong); }
+  .lc-pro__offers li:first-child { border-top: 1px dashed var(--rule-strong); }
+  .lc-pro__offers b { display: block; font-weight: 600; }
+  .lc-pro__offers small { display: block; font-size: 13px; line-height: 19px; color: var(--ink-muted); }
+  .lc-pro__offers .sa-price { white-space: nowrap; }
   .lc-form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3) var(--space-4); }
   .lc-form label { display: grid; gap: 4px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
   .lc-form input, .lc-form select, .lc-form textarea { font: 15px/22px var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--ink); background: transparent; border: 0; border-bottom: 1px dashed var(--rule-strong); padding: 8px 0; border-radius: 0; }
@@ -226,14 +232,14 @@ var DUR = [
   { id: "2s", label: "2 semaines", pct: 30, fee: 30, note: "vacances" },
   { id: "pro", label: "Shoot pro · 1 jour", pct: 20, fee: 20, note: "shoot, clip, campagne" }
 ];
-var STYLE = 250, PHOTO = 250; /* prix de la maquette, à confirmer */
+var STYLE = 250, PHOTO = 250; /* forfaits pros (21 décembre) : prix jamais affichés sur le site, la page pousse à prendre contact */ /* prix de la maquette, à confirmer */
 /* Prix (17 novembre) : forfait par location + pourcentage de la valeur : 20 € + 10 % (3 jours), 25 € + 20 % (1 semaine), 30 € + 30 % (2 semaines). Même calcul pour un look ou des pièces, plus de minimum */
 function pctOf(id) { return durOf(id).pct; }
 var PACKS = [
-  { id: "look", name: "La location", tag: "", desc: "Pour un vernissage, un mariage, un voyage.", inc: ["Un look stylé par Laury, ou des pièces seules", "Nettoyage inclus", "Retrait à l'atelier ou coursier dans Paris"], off: ["Stylisme", "Photo de la soirée"], style: false, photo: false, durs: ["3j", "1s", "2s"] },
+  { id: "look", name: "La location", tag: "", desc: "Pour un vernissage, un mariage, un voyage.", inc: ["Un look composé par Laury, ou des pièces seules", "Nettoyage inclus", "Retrait à l'atelier ou coursier dans Paris"], off: ["Stylisme", "Photo de la soirée"], style: false, photo: false, durs: ["3j", "1s", "2s"] },
   { id: "style", name: "Location + stylisme", tag: "", desc: "Laury compose le look avec vous.", inc: ["Le look ou les pièces", "Séance de stylisme avec Laury", "Retouches d'ajustement"], off: ["Photo de la soirée"], style: true, photo: false, durs: ["3j", "1s", "2s"] },
   { id: "soiree", name: "Soirée complète", tag: "Le plus complet", desc: "La location, le stylisme et Laury photographie votre soirée.", inc: ["Le look ou les pièces", "Stylisme avec Laury", "Photo par Laury, 2 à 3 h", "8 photos retouchées"], off: [], style: true, photo: true, durs: ["3j", "1s", "2s"] },
-  { id: "pro", name: "Shoot pro", tag: "Stylistes, marques", desc: "Pour un éditorial, une campagne, un clip.", inc: ["Looks et pièces seules, à la journée", "Devis possible pour plusieurs jours"], off: [], style: false, photo: false, durs: ["pro"] }
+  { id: "pro", name: "Shoot pro", tag: "Stylistes, marques", desc: "Vestiaire clip, lookbook ou campagne, en forfait.", inc: ["Sélection, essayage et stylisme par Laury", "Un appel de 15 min avant le devis"], off: [], style: false, photo: false, durs: ["pro"] }
 ];
 var LOOKS = [
   { id: "L1", name: "Nylon et voile", photo: P.look1, pieces: ["SA-001", "SA-002", "SA-013", "SA-003", "SA-004"], busy: [] },
@@ -278,7 +284,7 @@ function packCard(p) {
   var from = 30 + (p.style ? STYLE : 0) + (p.photo ? PHOTO : 0);
   return '<button class="lc-pack" role="radio" aria-checked="' + (st.pack === p.id) + '" data-pack="' + p.id + '">' + (p.tag ? '<span class="lc-pack__badge">' + p.tag + '</span>' : '') + '<span class="lc-pack__radio" aria-hidden="true"></span>' +
     /* Pas de pourcentage ici (17 novembre) : un prix en euros, le calcul détaillé n'apparaît qu'au récapitulatif */
-    '<span class="sa-mono sa-muted">' + (p.id === "pro" ? "À LA JOURNÉE" : "DÈS 3 JOURS") + '</span><h3>' + p.name + '</h3><span style="font-size:13px;line-height:19px">' + p.desc + '</span>' +
+    '<span class="sa-mono sa-muted">' + (p.id === "pro" ? "FORFAIT" : "DÈS 3 JOURS") + '</span><h3>' + p.name + '</h3><span style="font-size:13px;line-height:19px">' + p.desc + '</span>' +
     '<ul>' + p.inc.map(function (t) { return '<li>' + t + '</li>'; }).join("") + '</ul>' +
     '<span class="lc-pack__price">' + (p.id === "pro" ? '<span class="sa-mono sa-muted">TARIF</span><b>Sur devis</b>' : '<span class="sa-mono sa-muted">À PARTIR DE</span><b>' + S.euro(from) + '</b>') + '</span></button>';
 }
@@ -308,20 +314,22 @@ function anyBusy() { return st.mode === "look" ? st.sel.some(function (id) { ret
 function toast(msg) { var t = document.querySelector(".sa-toast") || document.body.appendChild(Object.assign(document.createElement("div"), { className: "sa-toast", role: "status" })); t.textContent = msg; t.classList.add("is-on"); setTimeout(function () { t.classList.remove("is-on"); }, 2200); }
 var FAQ = S.accordion([
   { title: "Peut-on louer une seule pièce ?", html: "Oui, toute pièce d’au moins 100 € de valeur, au Shop comme aux Archives. En dessous, elle se loue dans son look, ou s’achète. Une pièce du Shop louée puis achetée : le prix de la location est déduit." },
-  { title: "Comment est calculé le prix ?", html: "Un forfait par location (nettoyage et préparation), plus un pourcentage de la valeur des pièces : 20 € + 10 % pour 3 jours, 25 € + 20 % pour une semaine, 30 € + 30 % pour deux semaines. Le forfait est compté une fois, quel que soit le nombre de pièces. Une location coûte au moins 30 €, et ne dépasse pas la moitié de la valeur des pièces. Shoot pro : sur devis." },
+  { title: "Comment est calculé le prix ?", html: "Un forfait par location (nettoyage et préparation), plus un pourcentage de la valeur des pièces : 20 € + 10 % pour 3 jours, 25 € + 20 % pour une semaine, 30 € + 30 % pour deux semaines. Le forfait est compté une fois, quel que soit le nombre de pièces. Une location coûte au moins 30 €, et ne dépasse pas la moitié de la valeur des pièces. Shoot pro : sur devis, après un appel de 15 minutes." },
   { title: "La caution", html: "Une empreinte bancaire du montant de la valeur, sans débit. Elle est libérée sous 48 h après le contrôle de la pièce." },
   { title: "Nettoyage et petits accrocs", html: "Le nettoyage est inclus. En cas de dommage, un devis de réparation est fait avant toute retenue." },
   { title: "Les photos de la soirée", html: "8 photos retouchées livrées. Simé garde les droits et peut les publier." }
 ]);
-var PRO = '<section class="sa-wrap lc-pro-wrap"><div class="lc-pro-sep"><span class="sa-label">Vous êtes pro ?</span><span class="sa-mono sa-muted">Hors réservation en ligne · demande sur devis</span></div><div class="lc-pro" id="s-pro"><div><span class="sa-mono sa-muted">PROS · STYLISTES, ARTISTES, MARQUES</span><h2>Un shoot, un clip, une campagne ?</h2><p style="margin:0;max-width:420px">Racontez-nous le projet, les dates et les silhouettes qui vous parlent. Réponse sous 48 h.</p></div>' +
-  '<form class="lc-form" data-sa="quote"><label>Nom<input required></label><label>E-mail<input type="email" required></label><label>Projet<select><option>Éditorial</option><option>Campagne</option><option>Clip, scène</option><option>Événement de marque</option><option>Autre</option></select></label><label>Dates<input placeholder="ex. 3 et 4 décembre"></label><label class="full">Looks ou pièces souhaités<textarea placeholder="ex. Nylon et voile, SA-007"></textarea></label><div class="full">' + S.button("Envoyer la demande", { variant: "secondary" }) + '</div></form></div></section>';
+var PRO = '<section class="sa-wrap lc-pro-wrap"><div class="lc-pro-sep"><span class="sa-label">Vous êtes pro ?</span><span class="sa-mono sa-muted">Hors réservation en ligne · un appel, puis un devis</span></div><div class="lc-pro" id="s-pro"><div><span class="sa-mono sa-muted">PROS · ARTISTES, PRODUCTIONS, MARQUES</span><h2>Un shoot, un clip, une campagne ?</h2><p style="margin:0;max-width:420px">Pour les artistes, productions et marques qui ont besoin d\'un vestiaire d\'archives, livré clé en main.</p>' +
+  '<ul class="lc-pro__offers">' + [["Vestiaire clip", "3 à 5 looks, essayage, stylisme sur le tournage"], ["Lookbook", "Sélection et stylisme d\'une série, sur une journée"], ["Campagne", "Vestiaire et stylisme sur deux jours"]].map(function (o) { return '<li><span><b>' + o[0] + '</b><small>' + o[1] + '</small></span></li>'; }).join("") + '</ul>' +
+  '<p style="margin:0;max-width:420px">Parlez-nous de votre projet : Simé vous rappelle pour un échange de 15 minutes, puis vous envoie un devis sous 48 h.</p></div>' +
+  '<form class="lc-form" data-sa="quote"><label>Nom<input required></label><label>E-mail<input type="email" required></label><label>Forfait<select><option>Vestiaire clip</option><option>Lookbook</option><option>Campagne</option><option>Autre projet</option></select></label><label>Dates du projet<input placeholder="ex. 3 et 4 décembre"></label><label class="full">Vos disponibilités pour l\'appel<input placeholder="ex. mardi après 14 h"></label><label class="full">Looks ou pièces souhaités<textarea placeholder="ex. Nylon et voile, SA-007"></textarea></label><div class="full">' + S.button("Demander un appel", { variant: "secondary" }) + '</div></form></div></section>';
 
 var st = { pack: "", mode: "look", sel: [], dur: "3j", date: "", opts: { style: false, photo: false, extra: false }, delivery: "atelier" };
 var reached = 0;
 var NEXTS = ["Continuer avec cette formule", "Continuer vers les dates", "Continuer vers les à-côtés", "Voir le récapitulatif"];   /* dernière étape dépliée : les suivantes restent fermées tant que la cliente n'a pas validé */
 var SECS = [
   ["Votre formule", "Lisez les formules, comparez, choisissez. Rien n'est réservé tant que vous n'avez pas validé."],
-  ["Ce que vous portez", "Un look complet, tel que Laury l'a stylé pour le shoot, ou des pièces seules (celles d'au moins 100 € de valeur)."],
+  ["Ce que vous portez", "Un look complet, tel que Laury l'a composé pour le shoot, ou des pièces seules (celles d'au moins 100 € de valeur)."],
   ["Vos dates", "La durée, puis le jour où vous passez la prendre. Simé vérifie la disponibilité tout de suite."],
   ["Les à-côtés", "Ce que votre formule inclut est déjà coché. Ajoutez ce que vous voulez."],
   ["Votre location", "Relisez : chaque partie au-dessus reste modifiable."]
@@ -419,7 +427,7 @@ function drawBar() {
   var hasAny = !!st.pack || st.sel.length > 0; if (!hasAny) barOpen = false;
   var sumTxt = '<b>' + (st.pack ? packOf(st.pack).name : "Formule à choisir") + '</b> · ' + selLabel() + (st.date ? ' · du ' + fmt(new Date(st.date + "T12:00")) + ' au ' + fmt(endDate()) : '');
   document.getElementById("bar").innerHTML = (hasAny ? barDetail() : '') + '<div class="lb-bar__in sa-wrap">' + (hasAny ? '<button class="lb-bar__sum lt-toggle" type="button" data-action="bar-toggle" aria-expanded="' + barOpen + '" aria-controls="bar-detail"><span class="lt-toggle__ico" aria-hidden="true"></span><span>' + sumTxt + '</span><span class="lt-toggle__lbl">' + (barOpen ? "Masquer le détail" : "Voir le détail") + '</span></button>' : '<span class="lb-bar__sum">' + sumTxt + '</span>') + '<span class="lb-bar__tot">' + (st.sel.length ? S.euro(t.total) : '<span class="sa-muted" style="font-size:13px">Total après le choix du look</span>') + '</span><span class="lb-bar__btns">' +
-    (last ? (st.pack === "pro" ? S.button("Demander un devis", { action: "quote" }) : S.button("Réserver", { action: "book", disabled: !st.sel.length || !st.date || anyBusy() })) : (done(reached) ? S.button(NEXTS[reached], { action: "next", id: String(reached) }) : S.button("Étape " + (reached + 1) + " sur 5", { variant: "secondary", action: "goto" }))) + '</span></div>';
+    (last ? (st.pack === "pro" ? S.button("Demander un appel", { action: "quote" }) : S.button("Réserver", { action: "book", disabled: !st.sel.length || !st.date || anyBusy() })) : (done(reached) ? S.button(NEXTS[reached], { action: "next", id: String(reached) }) : S.button("Étape " + (reached + 1) + " sur 5", { variant: "secondary", action: "goto" }))) + '</span></div>';
 }
 function reveal(i) { reached = Math.max(reached, i); render(); var s = document.getElementById("sec-" + i); if (s) s.scrollIntoView({ behavior: "smooth", block: "start" }); }
 
@@ -475,7 +483,7 @@ root.addEventListener("change", function (e) {
     st.pack = "look"; st.mode = "look"; st.sel = id ? [id] : []; }
   reveal(1); })();
 
-document.querySelector("[data-sa='quote']").addEventListener("submit", function (e) { e.preventDefault(); e.target.innerHTML = '<p class="sa-mono full" style="margin:0">Mèsi. Simé revient vers vous sous 48 h.</p>'; });
+document.querySelector("[data-sa='quote']").addEventListener("submit", function (e) { e.preventDefault(); e.target.innerHTML = '<p class="sa-mono full" style="margin:0">Mèsi. Simé vous propose un créneau d\'appel sous 48 h.</p>'; });
 </script>
 
 </body>
