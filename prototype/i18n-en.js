@@ -71,6 +71,7 @@
     "la récolte en cours": "The current harvest", "louer un look": "Rent a look", "à venir": "Coming up", "la prochaine récolte": "The next harvest",
     "les pièces sont présentées sur": "The pieces are shown on", "avant l'ouverture.": "before the opening.", "accès anticipé": "Early access",
     "entrez une heure avant tout le monde.": "Get in one hour before everyone else.", "recevoir mon accès": "Get my access",
+    "recevoir aussi la lettre des récoltes : 1 à 2 e-mails par mois, désinscription en un clic.": "Also receive the harvest letter: 1 to 2 emails a month, unsubscribe in one click.", "1 à 2 e-mails par mois. désinscription en un clic.": "1 to 2 emails a month. Unsubscribe in one click.",
     "mèsi. votre lien d'accès arrivera": "Mèsi (thank you). Your access link will arrive", "à 18 h.": "at 6 pm.", "ouverture à tous": "Open to all",
     "en ce moment": "Right now", "récolte ouverte": "harvest open", "toute la récolte →": "The whole harvest →", "nos services": "Our services", "acheter ou louer": "Buy or rent",
     "acheter": "Buy", "pièces uniques. envoi dans toute la france, outre-mer compris.": "One-of-a-kind pieces. Shipping across France, overseas territories included.", "entrer →": "Enter →",
