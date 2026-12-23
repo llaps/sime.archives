@@ -33,7 +33,7 @@
   var MORGANE = { name: "Morgane", height: "1,78 m", size: "S" };
 
   var products = [
-    { id: "SA-001", with: ["SA-002", "SA-013", "SA-003", "SA-004"], brand: "Sans marque", name: "Gilet zippé sans manches, nylon gris", era: "Y2K", eraLabel: "Y2K", type: "Haut", kind: "top", material: "Nylon", size: "S", price: 85, tone: "#8e9091", drop: "Récolte 02", city: "Paris", photos: [PH.giletC, PH.filetB, PH.giletB, PH.look1] },
+    { id: "SA-001", measures: [["Aisselles", "46 cm"], ["Largeur taille", "44 cm"], ["Longueur", "58 cm"]], with: ["SA-002", "SA-013", "SA-003", "SA-004"], brand: "Sans marque", name: "Gilet zippé sans manches, nylon gris", era: "Y2K", eraLabel: "Y2K", type: "Haut", kind: "top", material: "Nylon", size: "S", price: 85, tone: "#8e9091", drop: "Récolte 02", city: "Paris", photos: [PH.giletC, PH.filetB, PH.giletB, PH.look1] },
     { id: "SA-002", with: ["SA-013"], brand: "Paloma Wool", name: "Jupe voile blanche", era: "Contemporaine", eraLabel: "Contemporaine", type: "Jupe", kind: "jupe", material: "Voile", size: "36", price: 70, tone: "#e9e4dc", drop: "Récolte 02", city: "Paris", photos: [PH.voile, PH.voileB, PH.look5] },
     { id: "SA-003", brand: "Sans marque", name: "Sac filet tressé anis", era: "Années 90", eraLabel: "Années 90", type: "Accessoire", kind: "sac", material: "Fibre tressée", size: "TU", price: 55, tone: "#b7b23a", drop: "Récolte 02", city: "Marseille", photos: [PH.sac, PH.sacB, PH.look3] },
     { id: "SA-004", brand: "Vibram", name: "Chaussures à orteils séparés FiveFingers V-Aqua, lime", era: "Contemporaine", eraLabel: "Contemporaine", type: "Chaussures", kind: "chaussure", material: "Textile technique, semelle Vibram", size: "41", price: 60, tone: "#d7d36a", drop: "Récolte 02", city: "Lyon", photos: [PH.orteils, PH.orteilsB, PH.look5] },
@@ -114,6 +114,15 @@
     var m = p.model === false ? null : (p.model || MODEL); if (!m || !p.photos) return "";
     return "<p class='sa-pdp__model'>" + icon("user") + "<span>" + esc(m.name) + " mesure " + esc(m.height) + (m.size ? " et porte habituellement du " + esc(m.size) + "." : " et porte la taille " + esc(p.size) + ".") + "</span></p>";
   }
+
+  /* Version courte, sous la taille (fiche produit mobile, 23 décembre) : « Alima, 1,80 m, porte du 36 » */
+  function modelNote(p) {
+    var m = p.model === false ? null : (p.model || MODEL); if (!m || !p.photos) return "";
+    return "<p class='piece-note'>" + esc(m.name) + ", " + esc(m.height) + (m.size ? ", porte habituellement du " + esc(m.size) : p.size === "TU" ? "" : ", porte du " + esc(p.size)) + "</p>";
+  }
+  /* Mesures à plat par type de pièce. Les valeurs réelles se saisissent dans « measures » ; sinon « à mesurer ». */
+  var MEASURES = { "Jupe": ["Largeur taille", "Hanches", "Longueur"], "Haut": ["Aisselles", "Longueur"], "Veste": ["Aisselles", "Manches", "Longueur"], "Robe": ["Aisselles", "Largeur taille", "Longueur"], "Chaussures": ["Semelle"], "Accessoire": ["Largeur", "Hauteur"] };
+  function measures(p) { return p.measures || (MEASURES[p.type] || ["Longueur"]).map(function (n) { return [n, ""]; }); }
 
   function img(p, variant) {
     if (p.photos && p.photos.length) {
@@ -711,7 +720,7 @@
   window.SimeArchives = {
     products: products, shopProducts: shopProducts, looks: looks,
     lookFor: function (id) { return looks.filter(function (l) { return l.pieces.indexOf(id) > -1; })[0] || null; },
-    pieceViews: pieceViews, lookPrice: lookPrice, piecePrice: piecePrice, rentPrice: rentPrice, lookAvailable: lookAvailable, rentLooks: rentLooks, archivePieces: archivePieces, soloPieces: soloPieces, rentsAlone: rentsAlone, lookCard: lookCard, archiveCard: archiveCard, nextRecolte: nextThursday19, photos: PH, img: img, lookOf: lookOf, modelLine: modelLine, related: related, rail: rail, icon: icon, euro: euro, find: find,
+    pieceViews: pieceViews, lookPrice: lookPrice, piecePrice: piecePrice, rentPrice: rentPrice, lookAvailable: lookAvailable, rentLooks: rentLooks, archivePieces: archivePieces, soloPieces: soloPieces, rentsAlone: rentsAlone, lookCard: lookCard, archiveCard: archiveCard, nextRecolte: nextThursday19, photos: PH, img: img, lookOf: lookOf, modelLine: modelLine, modelNote: modelNote, measures: measures, related: related, rail: rail, icon: icon, euro: euro, find: find,
     button: button, announcementBar: announcementBar, header: header, logo: logo,
     productCard: productCard, listingToolbar: listingToolbar, filterDrawer: filterDrawer,
     cartDrawer: cartDrawer, dropCountdown: dropCountdown, editoQuote: editoQuote, noteLine: noteLine, inventoryLabel: inventoryLabel,

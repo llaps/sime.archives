@@ -60,6 +60,25 @@ Graphie : celle du créole guadeloupéen et martiniquais (accents graves ouverts
 - Règle des trois voix : une vignette produit montre toujours la marque en `label`, le nom en `product-name`, le numéro et le prix en mono.
 - Une seule famille Google Fonts gratuite (Archivo variable : largeur 62 à 125 %, graisse 100 à 900, italique) plus IBM Plex Mono, chargées par `components/bundle.css`.
 
+### Styles de la fiche produit (23 décembre)
+
+Chaque texte de la fiche produit porte un style nommé, défini dans `tokens.json`. Dans le code : la classe du même nom, ou la variable `--text-<nom>`.
+
+| Style | Police | Corps / interligne | Graisse | Rôle |
+| --- | --- | --- | --- | --- |
+| `piece-title` | Archivo élargi | 26 / 28,6px | 500 | Nom de la pièce, mobile |
+| `piece-title-lg` | Archivo élargi | 36 / 37,8px | 500 | Nom de la pièce, ordinateur |
+| `piece-price` | IBM Plex Mono | 16 / 24px | 500 | Prix, sur la ligne du nom |
+| `piece-size` | Archivo | 15 / 20px | 500 | « Taille 36 », seule sur sa ligne |
+| `piece-note` | Archivo | 12 / 16px | 400 | « Alima, 1,80 m, porte du 36 », sous la taille, en `ink-muted` |
+| `piece-link` | Archivo | 14 / 20px | 400 | Action secondaire soulignée (« Louer le look, dès X € ») |
+| `spec-label` | IBM Plex Mono | 11 / 24px | 400 | Intitulé d'une ligne de fiche technique, en capitales |
+| `spec-value` | Archivo | 14 / 24px | 400 | Valeur d'une ligne, texte des sections repliées |
+
+- La marque, le bouton principal et les titres de sections repliées gardent `label` (11 / 16px, 600, capitales espacées).
+- Trois niveaux avant le bouton : le nom et le prix, la taille, la précision. Pas de quatrième.
+- Aucune phrase sous 12px. Le 11px est réservé aux capitales et à l'inventaire.
+
 ## Espace, grille, formes
 
 - Marges latérales `space-6` (40px) sur desktop, `space-4` (16px) sur mobile.
@@ -100,6 +119,7 @@ Le logotype de l'en-tête est provisoire. Les pistes V2 (page LogoPistes) suiven
 - **Page récolte (DropPage)**, deux statuts. 1. Avant la récolte : compte à rebours, accès anticipé, puis « Encore disponibles », les pièces des récoltes précédentes toujours en vente, avec un encart qui précise clairement qu'elles ne font pas partie de la récolte à venir (ou un message si tout est parti). 2. Récolte ouverte : uniquement les pièces de la récolte en cours, avec le nombre de pièces encore disponibles et la note d'archiviste. Le statut bascule tout seul à l'ouverture (publication de la collection de la récolte dans Shopify).
 - **Shop** : fil d'Ariane, titre de la récolte, barre d'outils collante, grille avec un encart éditorial en `accent` inséré en 7e position, tiroir de filtres.
 - **Fiche produit (ProductPageB, retenue)** : grande photo à gauche avec miniatures cliquables, flèches, compteur et zoom ; panneau à droite (ligne d'inventaire, marque, titre, prix, taille et mesures, ligne mannequin, « Pièce unique », Ajouter au panier, Louer le look, accordéons) ; puis la fiche d'archive en chapitres (ArchiveSheetB, sans onglets) et deux rangées de recommandations (même type, même marque). C'est la seule page d'une pièce : il n'y a plus de page d'archive séparée (17 novembre). « Lire la fiche d'archive » descend aux chapitres.
+- **Fiche produit sur mobile (23 décembre, validée par Laury)** : photo, nom, prix, taille et « Ajouter au panier » sur le premier écran. La taille et la mannequin sur deux lignes. Un seul gros bouton, la location devient un lien. Trois sections repliées : Mesures et état, Fiche d'archive, Livraison, location et TVA. Les photos se glissent au doigt, sans vignettes ni flèches. L'icône Radio Simé passe dans l'en-tête et le « Plan du prototype » est masqué, pour que rien ne couvre le texte. La marque ne s'affiche que si elle est connue. Une mesure absente s'écrit « à mesurer » : les vraies se saisissent dans `measures`, pièce par pièce.
 - **Vignette (ProductCard)** : marque, numéro, nom, état (« État : très bon », 17 novembre), prix, taille.
 - **Archives à louer (ArchivesPage)** : la vitrine de la location (16 novembre). Onglets Looks (par défaut) et Pièces (fonds Archives, avec leur prix pour 3 jours), « Comment ça marche » en 3 étapes, bloc Pros. Un look dont une pièce est vendue disparaît automatiquement (« 1 look en cours de recomposition »).
 - **Tarifs et options (LocationPageB2, retenue le 17 novembre)** : le tunnel sur une page, les étapes s'ouvrent l'une sous l'autre. Aucun pourcentage sur les formules ni sur les durées : des prix en euros (« À partir de X € », « Sur devis » pour le Shoot pro). Le calcul n'apparaît qu'au récapitulatif, replié sous « Comment le total est calculé ». Boutons « Continuer » à gauche, sous l'étape.
