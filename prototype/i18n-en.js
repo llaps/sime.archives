@@ -297,7 +297,7 @@
   };
   /* Fiche produit mobile (23 décembre) */
   Object.assign(D, {
-    "mesures et état": "Measurements and condition", "livraison, location et tva": "Delivery, rental and VAT", "location": "Rental",
+    "composition, mesures et état": "Composition, measurements and condition", "composition": "Composition", "fibre à préciser": "fibre to be confirmed", "livraison, location et tva": "Delivery, rental and VAT", "location": "Rental",
     "à mesurer": "to be measured", "hanches": "Hips", "largeur taille": "Waist width", "aisselles": "Armpit to armpit", "manches": "Sleeves", "semelle": "Sole", "largeur": "Width", "hauteur": "Height", "longueur": "Length",
     "numéro": "Number", "inconnue": "Unknown", "en cours d'identification": "Being identified", "taille unique": "One size", "pièce d'archive": "Archive piece",
     "envoi dans toute la france, outre-mer compris. 14 jours pour changer d'avis.": "Delivery throughout France, overseas territories included. 14 days to change your mind.",
