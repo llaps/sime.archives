@@ -93,8 +93,8 @@ function mobilePage() {
       '<div class="sa-pm__top"><h1 class="piece-title">' + p.name + '</h1>' + (arch ? '' : '<span class="piece-price">' + S.euro(p.price) + '</span>') + '</div>' +
       '<div class="sa-pm__size"><p class="piece-size">' + (p.size === "TU" ? "Taille unique" : "Taille " + p.size) + '</p>' + S.modelNote(p) + '</div>' + main + (links ? '<div class="sa-pm__links">' + links + '</div>' : '') + '</div>' +
     '<div class="sa-pm__acc">' + S.accordion([
-      { title: "Mesures et état", html: '<dl class="sa-specs">' + S.measures(p).map(function (m) { return row(m[0], m[1]); }).join("") + row("État", GILET ? "Très bon. Légère trace sur le zip, photographiée." : p.condition || "Très bon") + '</dl>' },
-      { title: "Fiche d’archive", html: '<dl class="sa-specs">' + row("Numéro", p.id) + row("Époque", p.era) + row("Matière", p.material) + row("Marque", known ? p.brand : p.brand === "À identifier" ? "En cours d’identification" : "Inconnue") + row("Provenance", "Trouvée par Vanina, " + p.city) + '</dl>' + story +
+      { title: "Composition, mesures et état", html: '<dl class="sa-specs">' + row("Composition", S.composition(p)) + S.measures(p).map(function (m) { return row(m[0], m[1]); }).join("") + row("État", GILET ? "Très bon. Légère trace sur le zip, photographiée." : p.condition || "Très bon") + '</dl>' },
+      { title: "Fiche d’archive", html: '<dl class="sa-specs">' + row("Numéro", p.id) + row("Époque", p.era) + row("Marque", known ? p.brand : p.brand === "À identifier" ? "En cours d’identification" : "Inconnue") + row("Provenance", "Trouvée par Vanina, " + p.city) + '</dl>' + story +
         (lk ? '<p>Laury l’a stylée dans le look « ' + lk.name + ' ».</p><div class="sa-pm__look">' + others.map(function (q) { return '<a href="#" data-piece="' + q.id + '" aria-label="' + q.name + '"><img src="' + S.img(q, "a") + '" alt="" loading="lazy">' + q.id + '</a>'; }).join("") + '</div>' : '') },
       arch ? { title: "Location", html: '<p>Cette pièce d’archive ne se vend pas, elle se loue à Paris.</p><p>Retrait à l’atelier ou coursier.</p>' }
         : { title: "Livraison, location et TVA", html: '<p>Envoi dans toute la France, Outre-mer compris. 14 jours pour changer d’avis.</p>' + (links ? '<p>Location à Paris. Louée, puis adoptée ? Le prix de la location est déduit de son prix.</p>' : '') + '<p>TVA sur marge.</p>' }
@@ -135,6 +135,7 @@ if (MOBILE) {
     })() + '</div>' +
     '<div>' + S.accordion([
       {title:"La pièce",open:true,html:(GILET ? "Gilet sans manches, col montant. Nylon, zip court, cordon de serrage à la taille." : p.name + ". " + p.material + ", " + p.era.toLowerCase() + ".")},
+      {title:"Composition",html:S.composition(p)},
       {title:"Mesures à plat",html:'<span class="sa-mono">Aisselles 46 cm · Taille 44 cm · Longueur 58 cm</span>'},
       {title:"État",html:"Très bon état. Légère trace sur le zip, visible en photo 02. Une patine d’usage, rien qui ne se voie porté."},
       {title:"Livraison et retours",html:"Envoi soigné dans toute la France, Outre-mer compris, papier de soie et tampon au monogramme. 14 jours pour changer d’avis."}
