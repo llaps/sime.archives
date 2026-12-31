@@ -183,8 +183,14 @@
     return "<button class='sa-btn sa-btn--" + (opts.variant || "primary") + (opts.block ? " sa-btn--block" : "") + "'" + (opts.disabled ? " disabled" : "") + (opts.action ? " data-action='" + opts.action + "'" : "") + (opts.id ? " data-id='" + opts.id + "'" : "") + ">" + esc(label) + "</button>";
   }
 
+  /* Réglage unique des récoltes (30 décembre) : le numéro et le titre se changent ici, une fois par mois.
+     La barre d'annonce, les menus, l'accueil et la page récolte le lisent. La date se calcule seule : premier jeudi du mois, 19 h.
+     « prochaine.titre » reste vide tant que le titre n'est pas annoncé. */
+  var RECOLTE = { ouverte: { no: "Récolte 02", titre: "Technique et légère" }, prochaine: { no: "Récolte 03", titre: "" } };
+  function recolteDate() { return nextThursday19().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }); }
+
   function announcementBar(msgs) {
-    msgs = msgs || ["Récolte 02 · jeudi 19 h (Paris) · accès anticipé 18 h", "Pièces uniques, chinées partout dans le monde", "Envoi dans toute la France et les Outre-mer"];
+    msgs = msgs || [RECOLTE.prochaine.no + " · " + recolteDate() + ", 19 h · accès anticipé 18 h", "Pièces uniques, chinées partout dans le monde", "Envoi dans toute la France et les Outre-mer"];
     return "<div class='sa-announce' data-sa='announce' role='region' aria-label='Annonces'>" + msgs.map(function (m, i) { return "<p class='sa-announce__msg" + (i === 0 ? " is-on" : "") + "'>" + esc(m) + "</p>"; }).join("") + "</div>";
   }
 
@@ -200,10 +206,10 @@
     if (key === "shop") {
       var brands = megaList(counts("brand").filter(function (b) { return b[0] !== "Sans marque"; }));
       return "<div class='sa-mega sa-wrap' data-mega='shop'" + (brands ? "" : " data-nobrand") + ">" +
-        "<div><h4 class='sa-label'>Le Shop</h4><ul><li><a href='#'>Récolte 02 en cours<span class='sa-mega__count'>" + shopProducts.filter(function (p) { return p.drop === "Récolte 02" && !p.sold; }).length + "</span></a></li><li><a href='#'>Toutes les pièces<span class='sa-mega__count'>" + shopProducts.filter(function (p) { return !p.sold; }).length + "</span></a></li></ul></div>" +
+        "<div><h4 class='sa-label'>Le Shop</h4><ul><li><a href='#'>" + RECOLTE.ouverte.no + " en cours<span class='sa-mega__count'>" + shopProducts.filter(function (p) { return p.drop === RECOLTE.ouverte.no && !p.sold; }).length + "</span></a></li><li><a href='#'>Toutes les pièces<span class='sa-mega__count'>" + shopProducts.filter(function (p) { return !p.sold; }).length + "</span></a></li></ul></div>" +
         (brands ? "<div><h4 class='sa-label'>Par marque</h4><ul>" + brands + "</ul></div>" : "") + /* colonne masquée tant qu'aucune marque n'est renseignée */
         "<div><h4 class='sa-label'>Par époque</h4><ul>" + megaList(counts("eraLabel").sort(function (a, b) { var r = function (e) { return e === "Contemporaine" ? 9999 : e === "Y2K" ? 2000 : parseInt((e.match(/\d+/) || ["0"])[0], 10) + (/^Années \d\d$/.test(e) ? 1900 : 0); }; return r(a[0]) - r(b[0]); })) + "</ul></div>" +
-        "<a class='sa-mega__edito' href='#'><img src='" + PH.look3 + "' alt='Récolte 02 : gilet nylon, jupe voile, sac filet'><span><span class='sa-mono sa-muted'>RÉCOLTE 02 · JEUDI 19 H</span><br><span class='sa-serif' style='font-size:22px;line-height:1.15'>Technique et légère</span></span></a>" +
+        "<a class='sa-mega__edito' href='#'><img src='" + PH.look3 + "' alt='" + RECOLTE.ouverte.no + " : gilet nylon, jupe voile, sac filet'><span><span class='sa-mono sa-muted'>" + RECOLTE.ouverte.no.toUpperCase() + " · EN COURS</span><br><span class='sa-serif' style='font-size:22px;line-height:1.15'>" + esc(RECOLTE.ouverte.titre) + "</span></span></a>" +
         "</div>";
     }
     if (key === "location") {
@@ -232,7 +238,7 @@
 
   /* Menu mobile : les mêmes quatre entrées que l'en-tête et le pied de page. Son en-tête reprend celui du site : la croix à la place du bouton de menu, le logo ne bouge pas (23 décembre) */
   function mobileMenu() {
-    var groups = [["Shop", ["Récolte 02 en cours", "Toutes les pièces"]], ["Location & RP", ["Archives à louer", "Tarifs et options"]], ["Mangrove Librairie", null], ["À propos", ["Simé Archives", "Contact"]]];
+    var groups = [["Shop", [RECOLTE.ouverte.no + " en cours", "Toutes les pièces"]], ["Location & RP", ["Archives à louer", "Tarifs et options"]], ["Mangrove Librairie", null], ["À propos", ["Simé Archives", "Contact"]]];
     return "<aside class='sa-drawer sa-drawer--left sa-menu' data-sa='menu' aria-label='Menu'>" +
       "<div class='sa-drawer__head sa-menu__head'><button data-action='close' aria-label='Fermer le menu'>" + icon("close") + "</button>" + logo() + "<span class='sa-menu__lang'><b>FR</b> / EN</span></div>" +
       "<div class='sa-drawer__body'>" + groups.map(function (g, i) { if (!g[1]) return "<a class='sa-menu__grp sa-menu__link sa-label' href='#'>" + g[0] + "</a>"; return "<details class='sa-menu__grp'" + (i === 0 ? " open" : "") + "><summary class='sa-label'>" + g[0] + "<span class='sa-acc__plus' aria-hidden='true'></span></summary><ul>" + g[1].map(function (l) { return "<li><a href='#'>" + l + "</a></li>"; }).join("") + "</ul></details>"; }).join("") + "</div></aside>";
@@ -339,10 +345,10 @@
   function dropCountdown(opts) {
     opts = opts || {};
     return "<section class='sa-drop' data-sa='drop'>" +
-      "<div class='sa-drop__media'><img src='" + PH.look3 + "' alt='Récolte 02 : gilet nylon gris, jupe voile et sac filet anis'></div>" +
-      "<div class='sa-drop__panel'><div><span class='sa-mono sa-muted'>RÉCOLTE 02 · " + esc(opts.when || "JEUDI 19 H (PARIS)") + "</span>" +
-      "<h1 class='sa-drop__title'>Technique <em>et</em> légère</h1>" +
-      "<p style='max-width:380px;margin:16px 0 0'>Des pièces uniques, réactivées en looks par Laury. Elles se dévoilent sur Instagram, puis ici jeudi à 19 h.</p></div>" +
+      "<div class='sa-drop__media'><img src='" + PH.look3 + "' alt='Look Simé : gilet nylon gris, jupe voile et sac filet anis'></div>" +
+      "<div class='sa-drop__panel'><div><span class='sa-mono sa-muted'>" + RECOLTE.prochaine.no.toUpperCase() + " · " + esc(opts.when || recolteDate().toUpperCase() + ", 19 H (PARIS)") + "</span>" +
+      "<h1 class='sa-drop__title'>" + esc(RECOLTE.prochaine.titre || "La prochaine récolte") + "</h1>" +
+      "<p style='max-width:380px;margin:16px 0 0'>Des pièces uniques, réactivées en looks par Laury. Elles se dévoilent sur Instagram, puis ici " + recolteDate() + " à 19 h.</p></div>" +
       "<div class='sa-count' data-sa='count' role='timer' aria-label='Temps avant l&#39;ouverture de la récolte'>" + ["Jours", "Heures", "Min", "Sec"].map(function (u, i) { return "<div class='sa-count__cell'><span class='sa-count__num' data-u='" + i + "'>00</span><span class='sa-count__unit'>" + u + "</span></div>"; }).join("") + "</div>" +
       "<form class='sa-form' id='acces' data-sa='early'><span class='sa-label'>Accès anticipé · une heure avant</span><div class='sa-field'><label class='sa-sr' for='early-mail'>E-mail</label><input id='early-mail' type='email' placeholder='Votre e-mail' required>" + "<button class='sa-label' type='submit'>Recevoir mon accès</button></div>" +
         /* Case non pré-cochée (23 décembre) : la lettre des récoltes demande un accord séparé de l'accès anticipé (règles CNIL) */
@@ -491,9 +497,21 @@
   /* ── Comportements ─────────────────────────────────────────── */
   var cart = [];
   /* Codes de démonstration. En production, les codes se créent dans Shopify (Remises) et se valident au paiement. */
-  var PROMOS = { SEME10: { pct: 10, label: "SEME10 · −10 %" }, AMIS15: { pct: 15, label: "AMIS15 · −15 % liste Amis proches" } };
+  var PROMOS = { SEME10: { code: "SEME10", pct: 10, label: "SEME10 · −10 %" }, AMIS15: { code: "AMIS15", pct: 15, label: "AMIS15 · −15 % liste Amis proches" } };
   var promo = null;
-  var holdTimer = null;
+  var holdTimer = null, holdEnd = 0;
+  /* Le panier est gardé dans le navigateur (30 décembre) : il suit la cliente d'une page à l'autre, avec son code promo et l'heure de fin du délai.
+     Les prix se relisent toujours dans les fiches. En production, c'est le panier de Shopify. */
+  var CART_KEY = "sa-cart";
+  function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify({ ids: cart.map(function (p) { return p.id; }), promo: promo ? promo.code : "", hold: holdEnd })); } catch (e) {} }
+  function loadCart() {
+    var d = null; try { d = JSON.parse(localStorage.getItem(CART_KEY)); } catch (e) {}
+    d = d || {};
+    /* Une pièce vendue ou retirée du Shop entre-temps sort du panier */
+    cart = shopProducts.filter(function (p) { return !p.sold && Array.isArray(d.ids) && d.ids.indexOf(p.id) > -1; }).sort(function (a, b) { return d.ids.indexOf(a.id) - d.ids.indexOf(b.id); });
+    promo = Object.prototype.hasOwnProperty.call(PROMOS, d.promo) ? PROMOS[d.promo] : null;
+    holdEnd = +d.hold || 0;
+  }
 
   function toast(root, msg) {
     var t = root.querySelector(".sa-toast");
@@ -521,13 +539,15 @@
     root.querySelectorAll(".sa-bag__count").forEach(function (n) { n.textContent = cart.length; n.dataset.n = cart.length; });
   }
 
-  function startHold(root) {
-    var end = Date.now() + 15 * 60 * 1000;
-    clearInterval(holdTimer);
-    holdTimer = setInterval(function () {
-      var s = Math.max(0, Math.round((end - Date.now()) / 1000));
-      root.querySelectorAll("[data-sa='hold']").forEach(function (n) { n.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); });
-    }, 1000);
+  /* Délai de 15 minutes : il continue d'une page à l'autre. Le bandeau disparaît quand le panier est vide ou le délai écoulé. */
+  function showHold(root) {
+    var tick = function () {
+      var s = Math.max(0, Math.round((holdEnd - Date.now()) / 1000));
+      root.querySelectorAll(".sa-drawer:not(.sa-drawer--static) .sa-hold").forEach(function (n) { n.hidden = !cart.length || !s; });
+      root.querySelectorAll("[data-sa='hold']").forEach(function (n) { if (cart.length && s) n.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); });
+      if (!cart.length || !s) clearInterval(holdTimer);
+    };
+    clearInterval(holdTimer); holdTimer = setInterval(tick, 1000); tick();
   }
 
   function openDrawer(root, which) {
@@ -681,10 +701,10 @@
         e.preventDefault();
         var p = find(el.dataset.id);
         if (cart.some(function (c) { return c.id === p.id; })) { toast(host, p.id + " est déjà dans votre panier"); }
-        else { cart.push(p); renderCart(root); startHold(root); }
+        else { cart.push(p); holdEnd = Date.now() + 15 * 60 * 1000; saveCart(); renderCart(root); showHold(root); }
         if (root.querySelector("[data-sa='cart']:not(.sa-drawer--static)")) openDrawer(root, "cart"); else toast(host, p.id + " ajoutée au panier");
       }
-      else if (a === "remove") { cart = cart.filter(function (c) { return c.id !== el.dataset.id; }); renderCart(root); }
+      else if (a === "remove") { cart = cart.filter(function (c) { return c.id !== el.dataset.id; }); saveCart(); renderCart(root); showHold(root); }
       else if (a === "open-cart") openDrawer(root, "cart");
       else if (a === "open-menu") openDrawer(root, "menu");
       else if (a === "open-filters") openDrawer(root, "filters");
@@ -710,7 +730,7 @@
       if (!code) { msg.textContent = "Saisissez un code."; return; }
       if (PROMOS[code]) { promo = PROMOS[code]; msg.textContent = "Code " + code + " appliqué."; f.classList.remove("is-error"); inp.removeAttribute("aria-invalid"); }
       else { promo = null; msg.textContent = "Ce code ne fonctionne pas : il a peut-être expiré."; f.classList.add("is-error"); inp.setAttribute("aria-invalid", "true"); }
-      renderCart(root);
+      saveCart(); renderCart(root);
     });
     host.addEventListener("input", function (e) {
       if (!e.target.matches("[data-sa='brand-q']")) return;
@@ -718,13 +738,17 @@
       root.querySelectorAll("[data-sa='brand-list'] .sa-check").forEach(function (l) { l.style.display = l.textContent.toLowerCase().indexOf(q) > -1 ? "" : "none"; });
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrawers(root); });
-    renderCart(root);
+    var syncCart = function () { loadCart(); renderCart(root); showHold(root); };
+    syncCart();
+    /* Panier modifié dans un autre onglet, ou retour en arrière sur une page gardée en mémoire */
+    window.addEventListener("storage", function (e) { if (e.key === CART_KEY || e.key === null) syncCart(); });
+    window.addEventListener("pageshow", function (e) { if (e.persisted) syncCart(); });
   }
 
   window.SimeArchives = {
     products: products, shopProducts: shopProducts, looks: looks,
     lookFor: function (id) { return looks.filter(function (l) { return l.pieces.indexOf(id) > -1; })[0] || null; },
-    pieceViews: pieceViews, composition: composition, lookPrice: lookPrice, piecePrice: piecePrice, rentPrice: rentPrice, lookAvailable: lookAvailable, rentLooks: rentLooks, archivePieces: archivePieces, soloPieces: soloPieces, rentsAlone: rentsAlone, lookCard: lookCard, archiveCard: archiveCard, nextRecolte: nextThursday19, photos: PH, img: img, lookOf: lookOf, modelLine: modelLine, modelNote: modelNote, measures: measures, related: related, rail: rail, icon: icon, euro: euro, find: find,
+    pieceViews: pieceViews, composition: composition, lookPrice: lookPrice, piecePrice: piecePrice, rentPrice: rentPrice, lookAvailable: lookAvailable, rentLooks: rentLooks, archivePieces: archivePieces, soloPieces: soloPieces, rentsAlone: rentsAlone, lookCard: lookCard, archiveCard: archiveCard, nextRecolte: nextThursday19, recolte: RECOLTE, recolteDate: recolteDate, photos: PH, img: img, lookOf: lookOf, modelLine: modelLine, modelNote: modelNote, measures: measures, related: related, rail: rail, icon: icon, euro: euro, find: find,
     button: button, announcementBar: announcementBar, header: header, logo: logo,
     productCard: productCard, listingToolbar: listingToolbar, filterDrawer: filterDrawer,
     cartDrawer: cartDrawer, dropCountdown: dropCountdown, editoQuote: editoQuote, noteLine: noteLine, inventoryLabel: inventoryLabel,

@@ -125,7 +125,7 @@ Le logotype de l'en-tête est provisoire. Les pistes V2 (page LogoPistes) suiven
 - **Tarifs et options (LocationPageB2, retenue le 17 novembre)** : le tunnel sur une page, les étapes s'ouvrent l'une sous l'autre. Aucun pourcentage sur les formules ni sur les durées : des prix en euros (« À partir de X € », « Sur devis » pour le Shoot pro). Le calcul n'apparaît qu'au récapitulatif, replié sous « Comment le total est calculé ». Boutons « Continuer » à gauche, sous l'étape.
 - **Questions fréquentes (aide.html)** : 10 thèmes, une question par ligne, chacune avec son ancre. Le pied de page pose les quatre questions les plus fréquentes en liens directs (colonne FAQ).
 - Le panier s'ouvre en tiroir à chaque ajout. Une pièce n'y est pas réservée : elle est à la cliente quand le paiement est validé (17 novembre).
-- **Récoltes** : numérotées dans l'ordre (Récolte 01, 02, 03…). Aujourd'hui, la Récolte 02 est en cours, la Récolte 03 est la prochaine.
+- **Récoltes** : numérotées dans l'ordre (Récolte 01, 02, 03…). Aujourd'hui, la Récolte 02 est en cours, la Récolte 03 est la prochaine. Numéros et titres se changent à un seul endroit, `RECOLTE` dans `components/bundle.js` (et sa copie `prototype/bundle.js`).
 
 ## Accessibilité
 

@@ -32,7 +32,7 @@ html,body{margin:0;background:var(--paper)} .sa-page{height:100vh;overflow-y:aut
 <div class="sa-page" id="r"></div>
 <script>
 var S = window.SimeArchives, P = S.photos;
-var CURRENT = "Récolte 02";
+var CURRENT = S.recolte.ouverte.no, NEXT = S.recolte.prochaine.no; /* réglage unique dans bundle.js */
 var strip = [P.look6, P.look2, P.look7, P.look4, P.look5, P.look8];
 /* En production, le statut vient de Shopify : la collection de la récolte est publiée à l'heure d'ouverture.
    Avant : compte à rebours + pièces encore disponibles des récoltes précédentes. Ouvert : uniquement les pièces de la récolte en cours. */
@@ -46,12 +46,12 @@ function editos() {
 }
 
 function before() {
-  var left = S.shopProducts.filter(function (p) { return p.drop !== CURRENT && !p.sold; });
+  var left = S.shopProducts.filter(function (p) { return p.drop !== NEXT && !p.sold; });
   var drops = left.map(function (p) { return p.drop; }).filter(function (d, i, a) { return a.indexOf(d) === i; }).sort().reverse();
   return S.dropCountdown() +
-    '<section class="sa-section sa-wrap"><div class="sa-section__head"><div><span class="sa-mono sa-muted">EN ATTENDANT LA ' + CURRENT.toUpperCase() + '</span><h2>Encore disponibles</h2></div><a class="sa-btn sa-btn--link" href="#">Tout le Shop</a></div>' +
-    '<p class="dp-note">Les dernières pièces des récoltes précédentes (' + (drops.join(", ") || "aucun") + '). La ' + CURRENT + ' se dévoile jeudi à 19 h.</p>' +
-    '<div style="margin-top:24px">' + (left.length ? grid(left) : '<p class="dp-empty">Tout est parti. Rendez-vous jeudi à 19 h pour la ' + CURRENT + '.</p>') + '</div></section>' +
+    '<section class="sa-section sa-wrap"><div class="sa-section__head"><div><span class="sa-mono sa-muted">EN ATTENDANT LA ' + NEXT.toUpperCase() + '</span><h2>Encore disponibles</h2></div><a class="sa-btn sa-btn--link" href="#">Tout le Shop</a></div>' +
+    '<p class="dp-note">Les pièces des récoltes précédentes (' + (drops.join(", ") || "aucun") + '). La ' + NEXT + ' se dévoile ' + S.recolteDate() + ' à 19 h.</p>' +
+    '<div style="margin-top:24px">' + (left.length ? grid(left) : '<p class="dp-empty">Tout est parti. Rendez-vous ' + S.recolteDate() + ' à 19 h pour la ' + NEXT + '.</p>') + '</div></section>' +
     editos();
 }
 
@@ -73,16 +73,20 @@ document.getElementById("r").innerHTML =
   '<div data-state="avant"' + (state === "avant" ? '' : ' hidden') + '>' + S.announcementBar() + '</div>' +
   '<div data-state="ouvert"' + (state === "ouvert" ? '' : ' hidden') + '>' + S.announcementBar([CURRENT + " ouverte · une pièce, une seule fois", "Envoi dans toute la France et les Outre-mer", "Pièces uniques, chinées partout dans le monde"]) + '</div>' +
   S.header({ active: "shop" }) +
-  '<div class="sa-wrap"><nav class="sa-crumbs" aria-label="Fil d’Ariane"><a href="#">Accueil</a><span><a href="#">Shop</a></span><span>' + CURRENT + '</span></nav></div>' +
+  '<div class="sa-wrap"><nav class="sa-crumbs" aria-label="Fil d’Ariane"><a href="#">Accueil</a><span><a href="#">Shop</a></span><span data-crumb>' + (state === "ouvert" ? CURRENT : NEXT) + '</span></nav></div>' +
   '<div data-state="avant"' + (state === "avant" ? '' : ' hidden') + '>' + before() + '</div>' +
   '<div data-state="ouvert"' + (state === "ouvert" ? '' : ' hidden') + '>' + open() + '</div>' +
   S.footer() + S.cartDrawer();
 S.init(document);
+/* Le titre d'onglet et le fil d'Ariane suivent la récolte affichée */
+function setTitle() { var no = state === "ouvert" ? CURRENT : NEXT; document.title = no + " · Simé Archives"; document.querySelector("[data-crumb]").textContent = no; }
+setTitle();
 document.querySelector(".dp-proto").addEventListener("click", function (e) {
   var b = e.target.closest("[data-st]"); if (!b) return;
   state = b.dataset.st;
   document.querySelectorAll("[data-st]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.st === state); });
   document.querySelectorAll("[data-state]").forEach(function (x) { x.hidden = x.dataset.state !== state; });
+  setTitle();
   document.getElementById("r").scrollTo(0, 0);
 });
 </script>

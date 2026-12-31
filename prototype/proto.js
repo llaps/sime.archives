@@ -4,7 +4,7 @@
   var MAP = [
     ["drop.html#acces", ["Recevoir l’accès anticipé"]],
     ["drop.html", ["Voir la récolte à venir", "La prochaine récolte →"]],
-    ["drop.html?statut=ouvert", ["Récolte 02 en cours", "Récolte en cours", "La récolte en cours", "Voir la récolte", "Voir la Récolte", "Toute la récolte →"]],
+    ["drop.html?statut=ouvert", [window.SimeArchives.recolte.ouverte.no + " en cours", "Récolte en cours", "La récolte en cours", "Voir la récolte", "Voir la Récolte", "Toute la récolte →"]],
     ["shop.html", ["Shop", "Le Shop", "Toutes les pièces", "Tout le Shop", "Entrer →", "Récoltes passées", "Archives de créateurs", "Par marque"]],
     ["archives.html#looks", ["Les looks à louer", "Louer un look"]],
     ["archives.html", ["Archives à louer"]],
@@ -55,7 +55,7 @@
     if (e.target.closest(".sa-mega__edito")) { e.preventDefault(); var m = e.target.closest("[data-mega]"); return go(m && m.dataset.mega === "location" ? "archives.html" : "drop.html?statut=ouvert"); }
     if (e.target.closest(".sa-post")) { e.preventDefault(); return go("archives.html"); }
     /* Méga-menu Shop : type, marque, époque → Shop */
-    if (e.target.closest("[data-mega='shop'] a")) { e.preventDefault(); return go("shop.html"); }
+    if ((el = e.target.closest("[data-mega='shop'] a"))) { e.preventDefault(); return go(target(el) || "shop.html"); }
     /* Portes de l'accueil : la première vers le Shop, la seconde vers la location */
     var door = e.target.closest(".sa-door");
     if (door) { e.preventDefault(); var ds = Array.prototype.indexOf.call(door.parentNode.children, door); return go(ds === 0 ? "shop.html" : "archives.html"); }
