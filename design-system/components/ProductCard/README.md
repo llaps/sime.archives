@@ -8,5 +8,5 @@ Vignette produit du Shop. Première vue : une photo du shoot recadrée en gros p
 - Sur mobile (pas de survol) : les deux images défilent en carrousel horizontal, les tirets en bas indiquent la position.
 - Badge haut gauche : l'époque de la pièce (« Années 90 », « Y2K », « Contemporaine », « AH 1999 » pour une saison), précédée de « Archive · » pour les pièces de créateur. La récolte n'y figure plus (redondante dans une liste de récolte, décidé le 13 novembre). La taille est dans la ligne du bas, à côté du prix.
 - Méta : marque en `label`, numéro d'archive et époque en `archive` (mono), prix en `price`.
-- Pièce vendue (`sold: "jj.mm.aa"`) : image en niveaux de gris, tampon « Vendue » daté en `kraft-deep`, prix gardé en `ink-muted`. Elle reste dans les Récoltes passées pour montrer le niveau de curation.
+- Pièce vendue (`sold: "jj.mm.aa"`) : photo floue, en couleur, dont on ne garde que la silhouette ; « Vendue » à la place du prix ; plus de lien, de badge ni de favori (1er janvier, remplace le gris et le tampon daté ; référence : Post Archive Faction). Le flou vaut 4 % de la largeur de la photo. Elle reste dans les Récoltes passées pour montrer le niveau de curation.
 - Ajout rapide : « Pièce unique » + la seule taille + bouton primaire. Pas de choix de taille, une pièce = une taille.

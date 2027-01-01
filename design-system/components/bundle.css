@@ -119,12 +119,12 @@
 .sa-card__meta { display: grid; gap: 2px; padding-right: var(--space-2); }
 .sa-card__top { display: flex; justify-content: space-between; gap: var(--space-2); }
 .sa-card__name { font-size: 14px; line-height: 20px; }
-.sa-card.is-sold .sa-card__media img { filter: grayscale(1) contrast(.9); opacity: .75; }
-.sa-card.is-sold:hover .is-a { opacity: .75; }
+/* Pièce vendue : la photo devient floue, la silhouette reste (1er janvier). Le flou suit la largeur de la photo, pour le même effet sur téléphone et ordinateur. Le léger zoom garde des bords nets. */
+.sa-card.is-sold .sa-card__media, .sa-arch.is-sold .sa-arch__img, .sa-gone { container-type: inline-size; }
+.sa-card.is-sold .sa-card__media img, .sa-arch.is-sold .sa-arch__img img, .sa-gone img { filter: blur(8px); filter: blur(4cqw); transform: scale(1.1); }
+.sa-card.is-sold:hover .is-a { opacity: 1; }
 .sa-card.is-sold .is-b { display: none; }
 .sa-card.is-sold .sa-card__quick, .sa-card.is-sold .sa-card__dots { display: none; }
-.sa-stamp { position: absolute; z-index: 2; top: 42%; left: 50%; transform: translate(-50%, -50%) rotate(-9deg); border: 2px solid var(--kraft-deep); color: var(--kraft-deep); padding: 6px 14px; font-family: var(--font-mono); font-size: 13px; letter-spacing: .24em; text-transform: uppercase; background: rgba(242,237,228,.6); mix-blend-mode: multiply; }
-.sa-stamp::after { content: attr(data-date); display: block; font-size: 9px; letter-spacing: .1em; text-align: center; }
 @media (hover: none) {
   .sa-card__media { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
   .sa-card__media img { position: relative; flex: 0 0 100%; scroll-snap-align: start; }

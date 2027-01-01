@@ -63,6 +63,7 @@ Navigation : trois entrées, **Shop**, **Location & RP**, **À propos**. Locatio
 - **En place** : ProductCard. Première vue en gros plan sur la pièce, look complet au survol, ajout rapide, favoris, numéro d'archive et époque.
 - **Bonnes pratiques** : deux vues minimum, prix toujours visible, état « Vendue » clair, ajout rapide sans quitter la liste.
 - **Décidé (17 novembre)** : l'état de la pièce s'affiche dès la vignette (« État : très bon »). Champ `condition` des données, « Très bon » par défaut, à saisir au back office.
+- **Décidé (1er janvier)** : une pièce vendue reste dans la liste, photo floue et « Vendue » à la place du prix, au Shop, dans la récolte et dans les pièces des Archives. Essai : `shop.html?vendu=SA-012,SA-022`.
 - **Indicateur** : ajouts au panier depuis la liste.
 
 ### W-07 · Fiche produit
