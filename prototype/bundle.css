@@ -124,8 +124,8 @@
 .sa-card.is-sold .sa-card__media, .sa-arch.is-sold .sa-arch__img, .sa-gone { container-type: inline-size; }
 .sa-card.is-sold .sa-card__media img, .sa-arch.is-sold .sa-arch__img img, .sa-gone img { filter: blur(5px); filter: blur(2.2cqw); transform: scale(1.1); }
 .sa-card.is-sold:hover .is-a { opacity: 1; }
-/* « récoltée » sur la photo floue (2 janvier) : petit, en italique, sans cadre. Un voile léger sur la photo le garde lisible, même sur photo claire. */
-.sa-recoltee { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; color: var(--paper); background: radial-gradient(ellipse 90% 60% at center, rgba(28,26,24,.52), rgba(28,26,24,0)), rgba(28,26,24,.2); font-family: var(--font-sans); font-style: italic; font-size: 13px; line-height: 16px; letter-spacing: .01em; pointer-events: none; }
+/* « récoltée » sur la photo floue (2 janvier) : petites capitales mono, comme les tags, sans cadre. Un voile léger sur la photo le garde lisible, même sur photo claire. */
+.sa-recoltee { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; color: var(--paper); background: radial-gradient(ellipse 90% 60% at center, rgba(28,26,24,.58), rgba(28,26,24,0)), rgba(28,26,24,.2); font-family: var(--font-mono); font-weight: 500; font-size: 11px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; pointer-events: none; }
 .sa-recoltee[hidden] { display: none; }
 .sa-card.is-sold .is-b { display: none; }
 .sa-card.is-sold .sa-card__quick, .sa-card.is-sold .sa-card__dots { display: none; }
