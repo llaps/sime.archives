@@ -107,7 +107,7 @@ var rows = groups.reduce(function (a, g) { return a.concat(g.rows); }, []), n = 
 function mobilePage() {
   return S.announcementBar() + S.header({ active: "location" }) +
   '<section class="so-open"><nav class="sa-crumbs" aria-label="Fil d’Ariane"><a href="#">Accueil</a><span><a href="#">Location & RP</a></span><span>Archives à louer</span></nav><span class="so-plant" aria-hidden="true"></span><h1>Archives</h1><p>' + avail + ' pièces, ' + looks.length + ' looks</p></section>' +
-  '<div class="so-index"><div class="so-stage"><div class="so-view"><div class="so-ph"><div class="so-strip" tabindex="0" role="group" aria-label="Photos de la pièce, à faire défiler"></div><span class="so-count" aria-hidden="true"></span></div><div class="so-txt" aria-live="off"><span class="so-no"></span><span class="so-top"></span><span class="so-name"></span><span class="so-sub"></span><button class="so-cta" type="button"></button></div></div>' +
+  '<div class="so-index"><div class="so-stage"><div class="so-view"><div class="so-ph"><div class="so-strip" tabindex="0" role="group" aria-label="Photos de la pièce, à faire défiler"></div><span class="so-count" aria-hidden="true"></span><span class="sa-recoltee" hidden>Récoltée</span></div><div class="so-txt" aria-live="off"><span class="so-no"></span><span class="so-top"></span><span class="so-name"></span><span class="so-sub"></span><button class="so-cta" type="button"></button></div></div>' +
     '<nav class="so-toc" aria-label="Sommaire">' + groups.map(function (g) { return '<button type="button" data-sec="' + g.id + '">' + g.name + '<sup>' + g.rows.filter(function (r) { return !r.sold; }).length + '</sup></button>'; }).join("") + '</nav></div>' +
   '<div class="so-list">' + groups.map(function (g) { return '<section id="' + g.id + '"><h2>' + g.name + '</h2><ol>' + g.rows.map(function (r) { n++; return '<li><button type="button" data-row="' + n + '"><span>' + r.no.replace("Look ", "L-") + '</span><b>' + r.name + '</b><span>' + r.tag + '</span></button></li>'; }).join("") + '</ol></section>'; }).join("") + '</div></div>' +
   INFO + S.footer() + S.cartDrawer();
@@ -121,7 +121,7 @@ function mobileInit() {
   function show(i) {
     if (i === cur) return; cur = i; var r = rows[i];
     /* La photo suit la ligne lue ; les autres vues de la pièce se font défiler du doigt */
-    strip.classList.toggle("sa-gone", !!r.sold);
+    strip.classList.toggle("sa-gone", !!r.sold); $(".so-ph .sa-recoltee").hidden = !r.sold;
     strip.innerHTML = r.views.map(function (v, k) { return '<img ' + (k ? 'loading="lazy" ' : '') + 'src="' + v + '" alt="' + r.name + ', photo ' + (k + 1) + '">'; }).join(""); strip.scrollLeft = 0; count();
     $(".so-no").textContent = r.no; $(".so-top").textContent = r.top; $(".so-name").textContent = r.name; $(".so-sub").textContent = r.sub; var c = $(".so-cta"); c.textContent = r.cta; c.hidden = !!r.sold;
     ["action", "id", "look", "piece"].forEach(function (k) { delete c.dataset[k]; });

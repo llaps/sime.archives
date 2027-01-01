@@ -254,6 +254,7 @@
       "<div class='sa-card__media'>" + badge +
       "<img class='is-a' src='" + img(p, "a") + "' alt='" + esc(p.name) + ", gros plan sur la pièce' loading='lazy'>" +
       "<img class='is-b' src='" + lookOf(p) + "' alt='" + esc(p.name) + ", portée dans le look complet' loading='lazy'>" +
+      (sold ? "<span class='sa-recoltee'>Récoltée</span>" : "") +
       (sold ? "" : "<button class='sa-card__wish' aria-pressed='false' aria-label='Ajouter " + esc(p.name) + " aux favoris' data-action='wish'>" + icon("heart") + "</button>") +
       "<span class='sa-card__dots' aria-hidden='true'><span></span><span></span></span>" +
       (sold ? "" : "<div class='sa-card__quick'><div class='sa-card__quick-row'><span class='sa-mono sa-muted'>Pièce unique</span><span class='sa-card__size'>" + esc(p.size) + "</span></div>" + button("Ajouter au panier", { block: true, action: "add", id: p.id }) + "</div>") +
@@ -480,7 +481,7 @@
   /* Carte d'archive : la pièce seule, vers sa fiche produit, avec son prix de location. Pas de panier : elle ne se vend pas. */
   function archiveCard(p) {
     var lk = looks.filter(function (l) { return l.pieces.indexOf(p.id) > -1 && lookAvailable(l); })[0];
-    if (p.sold) return "<div class='sa-arch is-sold'><span class='sa-arch__img'><img src='" + img(p, "a") + "' alt='" + esc(p.name) + "' loading='lazy'></span>" +
+    if (p.sold) return "<div class='sa-arch is-sold'><span class='sa-arch__img'><img src='" + img(p, "a") + "' alt='" + esc(p.name) + "' loading='lazy'><span class='sa-recoltee'>Récoltée</span></span>" +
       "<span class='sa-mono sa-muted'>" + p.id + " · " + esc(p.eraLabel || p.era) + "</span><span class='sa-label'>" + esc(p.brand) + "</span><span>" + esc(p.name) + "</span><span class='sa-arch__price'>Vendue</span></div>";
     return "<a class='sa-arch' href='#' data-piece='" + p.id + "'><span class='sa-arch__img'><img src='" + img(p, "a") + "' alt='" + esc(p.name) + "' loading='lazy'></span>" +
       "<span class='sa-mono sa-muted'>" + p.id + " · " + esc(p.eraLabel || p.era) + "</span><span class='sa-label'>" + esc(p.brand) + "</span><span>" + esc(p.name) + "</span>" +

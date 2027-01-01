@@ -123,6 +123,9 @@
 .sa-card.is-sold .sa-card__media, .sa-arch.is-sold .sa-arch__img, .sa-gone { container-type: inline-size; }
 .sa-card.is-sold .sa-card__media img, .sa-arch.is-sold .sa-arch__img img, .sa-gone img { filter: blur(8px); filter: blur(4cqw); transform: scale(1.1); }
 .sa-card.is-sold:hover .is-a { opacity: 1; }
+/* « Récoltée » au centre de la photo floue (2 janvier), sur une étiquette papier : lisible sur photo claire comme foncée */
+.sa-recoltee { position: absolute; z-index: 2; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 6px 12px; border-radius: var(--radius-tag); background: var(--paper); color: var(--ink); font-family: var(--font-mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
+.sa-recoltee[hidden] { display: none; }
 .sa-card.is-sold .is-b { display: none; }
 .sa-card.is-sold .sa-card__quick, .sa-card.is-sold .sa-card__dots { display: none; }
 @media (hover: none) {
@@ -431,7 +434,7 @@
 .sa-looks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-6); }
 .sa-looks .sa-look:nth-child(2) { border-top: 0; padding-top: 0; }
 .sa-arch { display: flex; flex-direction: column; gap: 4px; color: var(--ink); text-decoration: none; font-size: 13px; line-height: 18px; }
-.sa-arch__img { display: block; aspect-ratio: 3/4; background: var(--packshot, #fff); overflow: hidden; margin-bottom: var(--space-2); }
+.sa-arch__img { position: relative; display: block; aspect-ratio: 3/4; background: var(--packshot, #fff); overflow: hidden; margin-bottom: var(--space-2); }
 .sa-arch__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .sa-arch:hover span:nth-child(4) { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 900px) {
