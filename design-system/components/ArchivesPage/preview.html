@@ -37,7 +37,6 @@
 .so-top, .so-sub { font: 400 12px/16px var(--font-mono); color: var(--ink-muted); }
 .so-name { font-size: 17px; line-height: 20px; font-weight: 600; margin: 4px 0; }
 .so-cta { align-self: flex-start; white-space: nowrap; min-height: 44px; text-align: left; font-size: 14px; line-height: 18px; text-decoration: underline; text-underline-offset: 4px; }
-.so-cta[hidden] { display: block; visibility: hidden; } /* garde sa place : le texte ne bouge pas d’une ligne à l’autre */
 .so-toc { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; padding: 0 16px; border-top: 1px dashed var(--photocopy); position: relative; }
 .so-toc::-webkit-scrollbar { display: none; }
 .so-toc button { flex: none; min-height: 44px; font-size: 14px; color: var(--ink-muted); }
@@ -60,7 +59,7 @@
 var S = window.SimeArchives;
 /* Retrait automatique : un look dont une pièce est vendue n'apparaît plus (essai : archives.html?vendu=SA-012) */
 var looks = S.rentLooks(), out = S.looks.length - looks.length, arch = S.soloPieces();
-/* Une pièce vendue reste à sa place, floue et sans lien (1er janvier). Les comptes ne prennent que les pièces disponibles. */
+/* Une pièce vendue reste à sa place, floue ; sa fiche montre les photos nettes (2 janvier). Les comptes ne prennent que les pièces disponibles. */
 var shown = S.products.filter(function (p) { return S.rentsAlone(p) || (p.sold && p.price >= 100); });
 /* Bas de page, commun au téléphone et à l'ordinateur */
 var INFO = '<section class="sa-section sa-wrap"><span class="sa-mono sa-muted">COMMENT ÇA MARCHE</span><div class="ar-how" style="margin-top:var(--space-3)">' +
@@ -94,7 +93,7 @@ var all = S.products, avail = all.filter(function (p) { return !p.sold; }).lengt
 var groups = ERAS.map(function (e) {
   return { name: e, rows: all.filter(function (p) { return p.eraLabel === e; }).map(function (p) {
     var arch = p.tier === "Archive", known = !/^(Sans marque|À identifier)$/.test(p.brand);
-    if (p.sold) return { id: p.id, sold: true, no: p.id, name: p.name.split(/, | FiveFingers/)[0], tag: "vendue", img: S.img(p, "a"), views: [S.img(p, "a")], top: known ? p.brand : "", sub: "Vendue", cta: "" };
+    if (p.sold) return { id: p.id, sold: true, no: p.id, name: p.name.split(/, | FiveFingers/)[0], tag: "vendue", img: S.img(p, "a"), views: [S.img(p, "a")], top: known ? p.brand : "", sub: "Vendue", cta: "Voir la pièce" };
     return { id: p.id, act: arch && S.rentsAlone(p) ? "rent-one" : "", no: p.id, name: p.name.split(/, | FiveFingers/)[0], tag: arch ? "à louer" : S.euro(p.price).replace(",00", ""), img: S.img(p, "a"), views: (p.photos && p.photos.length ? p.photos : [S.img(p, "a")]),
       top: known ? p.brand : "", sub: p.material.split(",")[0], cta: arch ? (S.rentsAlone(p) ? "Louer, dès " + S.euro(S.piecePrice(p)) : "Voir la pièce") : "Voir la pièce" };
   }) };
@@ -107,7 +106,7 @@ var rows = groups.reduce(function (a, g) { return a.concat(g.rows); }, []), n = 
 function mobilePage() {
   return S.announcementBar() + S.header({ active: "location" }) +
   '<section class="so-open"><nav class="sa-crumbs" aria-label="Fil d’Ariane"><a href="#">Accueil</a><span><a href="#">Location & RP</a></span><span>Archives à louer</span></nav><span class="so-plant" aria-hidden="true"></span><h1>Archives</h1><p>' + avail + ' pièces, ' + looks.length + ' looks</p></section>' +
-  '<div class="so-index"><div class="so-stage"><div class="so-view"><div class="so-ph"><div class="so-strip" tabindex="0" role="group" aria-label="Photos de la pièce, à faire défiler"></div><span class="so-count" aria-hidden="true"></span><span class="sa-recoltee" hidden>Récoltée</span></div><div class="so-txt" aria-live="off"><span class="so-no"></span><span class="so-top"></span><span class="so-name"></span><span class="so-sub"></span><button class="so-cta" type="button"></button></div></div>' +
+  '<div class="so-index"><div class="so-stage"><div class="so-view"><div class="so-ph"><div class="so-strip" tabindex="0" role="group" aria-label="Photos de la pièce, à faire défiler"></div><span class="so-count" aria-hidden="true"></span><span class="sa-recoltee" hidden>récoltée</span></div><div class="so-txt" aria-live="off"><span class="so-no"></span><span class="so-top"></span><span class="so-name"></span><span class="so-sub"></span><button class="so-cta" type="button"></button></div></div>' +
     '<nav class="so-toc" aria-label="Sommaire">' + groups.map(function (g) { return '<button type="button" data-sec="' + g.id + '">' + g.name + '<sup>' + g.rows.filter(function (r) { return !r.sold; }).length + '</sup></button>'; }).join("") + '</nav></div>' +
   '<div class="so-list">' + groups.map(function (g) { return '<section id="' + g.id + '"><h2>' + g.name + '</h2><ol>' + g.rows.map(function (r) { n++; return '<li><button type="button" data-row="' + n + '"><span>' + r.no.replace("Look ", "L-") + '</span><b>' + r.name + '</b><span>' + r.tag + '</span></button></li>'; }).join("") + '</ol></section>'; }).join("") + '</div></div>' +
   INFO + S.footer() + S.cartDrawer();
@@ -123,7 +122,7 @@ function mobileInit() {
     /* La photo suit la ligne lue ; les autres vues de la pièce se font défiler du doigt */
     strip.classList.toggle("sa-gone", !!r.sold); $(".so-ph .sa-recoltee").hidden = !r.sold;
     strip.innerHTML = r.views.map(function (v, k) { return '<img ' + (k ? 'loading="lazy" ' : '') + 'src="' + v + '" alt="' + r.name + ', photo ' + (k + 1) + '">'; }).join(""); strip.scrollLeft = 0; count();
-    $(".so-no").textContent = r.no; $(".so-top").textContent = r.top; $(".so-name").textContent = r.name; $(".so-sub").textContent = r.sub; var c = $(".so-cta"); c.textContent = r.cta; c.hidden = !!r.sold;
+    $(".so-no").textContent = r.no; $(".so-top").textContent = r.top; $(".so-name").textContent = r.name; $(".so-sub").textContent = r.sub; var c = $(".so-cta"); c.textContent = r.cta;
     ["action", "id", "look", "piece"].forEach(function (k) { delete c.dataset[k]; });
     if (r.act) { c.dataset.action = r.act; c.dataset[r.act === "rent" ? "look" : "id"] = r.id; } else c.dataset.piece = r.id;
     [i - 1, i + 1, i + 2].forEach(function (k) { if (rows[k]) new Image().src = rows[k].img; }); /* les photos voisines, pas les 30 d'un coup */

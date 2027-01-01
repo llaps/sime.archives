@@ -104,6 +104,7 @@
 .sa-card:hover .sa-card__dots span:first-child { background: rgba(28,26,24,.25); }
 .sa-card:hover .sa-card__dots span:last-child { background: var(--ink); }
 .sa-card__badge { position: absolute; top: var(--space-3); left: var(--space-3); z-index: 2; padding: 3px 8px; border-radius: var(--radius-tag); background: var(--paper); font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 600px) { .sa-card__badge { top: var(--space-2); left: var(--space-2); padding: 1px 4px; font-size: 9px; line-height: 12px; letter-spacing: 0; } } /* tag réduit sur téléphone (2 janvier) */
 .sa-card__badge--accent { background: var(--accent); }
 .sa-card__wish { position: absolute; top: var(--space-2); right: var(--space-2); z-index: 2; width: 36px; height: 36px; display: grid; place-items: center; }
 .sa-card__wish { color: #fff; }
@@ -119,12 +120,12 @@
 .sa-card__meta { display: grid; gap: 2px; padding-right: var(--space-2); }
 .sa-card__top { display: flex; justify-content: space-between; gap: var(--space-2); }
 .sa-card__name { font-size: 14px; line-height: 20px; }
-/* Pièce vendue : la photo devient floue, la silhouette reste (1er janvier). Le flou suit la largeur de la photo, pour le même effet sur téléphone et ordinateur. Le léger zoom garde des bords nets. */
+/* Pièce vendue : la photo devient floue, mais la pièce se devine (1er janvier, flou adouci le 2). Le flou suit la largeur de la photo, pour le même effet sur téléphone et ordinateur. Le léger zoom garde des bords nets. */
 .sa-card.is-sold .sa-card__media, .sa-arch.is-sold .sa-arch__img, .sa-gone { container-type: inline-size; }
-.sa-card.is-sold .sa-card__media img, .sa-arch.is-sold .sa-arch__img img, .sa-gone img { filter: blur(8px); filter: blur(4cqw); transform: scale(1.1); }
+.sa-card.is-sold .sa-card__media img, .sa-arch.is-sold .sa-arch__img img, .sa-gone img { filter: blur(5px); filter: blur(2.2cqw); transform: scale(1.1); }
 .sa-card.is-sold:hover .is-a { opacity: 1; }
-/* « Récoltée » au centre de la photo floue (2 janvier), sur une étiquette papier : lisible sur photo claire comme foncée */
-.sa-recoltee { position: absolute; z-index: 2; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 6px 12px; border-radius: var(--radius-tag); background: var(--paper); color: var(--ink); font-family: var(--font-mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
+/* « récoltée » sur la photo floue (2 janvier) : petit, en italique, sans cadre. Un voile léger sur la photo le garde lisible, même sur photo claire. */
+.sa-recoltee { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; color: var(--paper); background: radial-gradient(ellipse 90% 60% at center, rgba(28,26,24,.52), rgba(28,26,24,0)), rgba(28,26,24,.2); font-family: var(--font-sans); font-style: italic; font-size: 13px; line-height: 16px; letter-spacing: .01em; pointer-events: none; }
 .sa-recoltee[hidden] { display: none; }
 .sa-card.is-sold .is-b { display: none; }
 .sa-card.is-sold .sa-card__quick, .sa-card.is-sold .sa-card__dots { display: none; }
