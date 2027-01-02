@@ -82,6 +82,7 @@ Navigation : trois entrées, **Shop**, **Location & RP**, **À propos**. Locatio
 - **Bonnes pratiques** : coût de livraison estimé avant le paiement (c'est la première cause d'abandon), seuil de livraison offerte affiché, suggestion « Complète le look » limitée à 2 ou 3 pièces, réservation réelle côté stock et pas seulement affichée.
 - **Décidé (13 novembre)** : les pièces achetées s'expédient dans toute la France, Outre-mer compris. La location reste à Paris (retrait à l'atelier ou coursier) pour commencer.
 - **Décidé (17 novembre)** : pas de livraison offerte ni de réservation au paiement. La livraison est facturée au coût réel : coursier moyen dans Paris, La Poste ailleurs en France et en Outre-mer. Les taxes de l'Outre-mer (octroi de mer) sont dites dans la FAQ.
+- **Décidé (2 janvier)** : le panier réserve la pièce 15 minutes (remplace la décision du 17 novembre sur la réservation). La maquette affiche le compte à rebours mais ne bloque rien chez les autres : il faut une réservation côté stock, que Shopify ne fait pas à l'ajout au panier sans application.
 - **Indicateur** : taux d'abandon panier, panier moyen.
 
 ### W-09 · Paiement (Shopify Checkout)
