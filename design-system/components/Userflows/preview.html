@@ -110,7 +110,7 @@
       ["f", "screen", "Shop · Récolte en cours", "W-05", 3, 1],
       ["g", "screen", "Fiche produit", "W-07", 4, 1],
       ["h", "decision", "Pièce encore disponible ?", "W-04", 5, 1],
-      ["i", "screen", "Mini-panier · réservé 15 min", "W-08", 6, 1],
+      ["i", "screen", "Mini-panier", "W-08", 6, 1],
       ["j", "screen", "Pièces similaires · alerte prochaine récolte", "W-07", 5, 2.4],
       ["k", "screen", "Paiement Shopify (express ou invité)", "W-09", 7, 1],
       ["l", "end", "Confirmation · e-mail avec n° d'archive", "W-10", 8, 1]
@@ -145,7 +145,7 @@
 
     flow("panier", "Panier et paiement", "Du mini-panier au paiement, sans perdre la pièce réservée.", [
       ["a", "start", "Ajout au panier", "W-08", 0, 1],
-      ["b", "screen", "Mini-panier · réservation 15 min", "W-08", 1, 1],
+      ["b", "screen", "Mini-panier", "W-08", 1, 1],
       ["c", "decision", "Code promo ?", "W-08", 2, 1],
       ["d", "action", "Saisir et appliquer le code", "W-08", 2, 2.4],
       ["e", "decision", "Code valide ?", "W-08", 3, 2.4],
