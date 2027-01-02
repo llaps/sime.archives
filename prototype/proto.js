@@ -38,7 +38,8 @@
     if (MEGA_SHOP.test(t)) return "shop.html";
     return null;
   }
-  function go(url) { location.href = url; }
+  /* La simulation ?vendu=… suit d'une page à l'autre */
+  function go(url) { var v = location.search.match(/vendu=[^&]+/); if (v && !/^http|\?/.test(url)) url = url.replace(/^([^#]*)/, "$1?" + v[0]); location.href = url; }
   window.__ptTarget = target;
   /* La fiche lit le numéro dans l'ancre : on recharge quand on passe d'une pièce à l'autre */
   window.addEventListener("hashchange", function () { if (/piece\.html$/.test(location.pathname)) location.reload(); });
@@ -67,7 +68,7 @@
     var card = e.target.closest(".sa-card");
     if (card && !e.target.closest("button, .sa-btn, input")) {
       var id = (card.textContent.match(/SA-\d{3}/) || [])[0];
-      if (id && !card.classList.contains("is-sold")) { e.preventDefault(); return go("piece.html#" + id); }
+      if (id) { e.preventDefault(); return go("piece.html#" + id); }
     }
     el = e.target.closest("a[href='#'], button.sa-btn:not([data-action]), .hm-btn");
     if (el) { var u = target(el); if (u) { e.preventDefault(); go(u); } }

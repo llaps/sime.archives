@@ -96,7 +96,7 @@
     "filtrer": "Filter", "trier": "Sort", "nouveautés": "New in", "prix croissant": "Price, low to high", "prix décroissant": "Price, high to low", "type de pièce": "Type of piece",
     "marque": "Brand", "époque": "Era", "matière": "Material", "disponibilité": "Availability", "masquer les pièces vendues": "Hide sold pieces", "voir les pièces": "See the pieces",
     "tout effacer": "Clear all", "colonnes": "Columns", "2 colonnes": "2 columns", "3 colonnes": "3 columns", "4 colonnes": "4 columns", "filtres": "Filters", "disponibles": "Available",
-    "ajouter au panier": "Add to bag", "pièce unique": "One-of-a-kind", "vendue": "Sold", "fil d'ariane": "Breadcrumb", "précédent": "Previous", "suivant": "Next",
+    "ajouter au panier": "Add to bag", "pièce unique": "One-of-a-kind", "vendue": "Sold", "récoltée": "Harvested", "fil d'ariane": "Breadcrumb", "précédent": "Previous", "suivant": "Next",
     // Vocabulaire des pièces
     "sans marque": "Unbranded", "à identifier": "To be identified", "marque inconnue": "Unknown brand", "marque en cours d'identification": "Brand being identified",
     "contemporaine": "contemporary", "années 90": "1990s", "années 60": "1960s", "y2k": "Y2K", "automne-hiver 1999": "Autumn-Winter 1999",

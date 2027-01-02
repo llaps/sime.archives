@@ -49,7 +49,7 @@ Graphie : celle du créole guadeloupéen et martiniquais (accents graves ouverts
 - Un seul accent par vue, posé sur une seule surface (badge de récolte, encart de citation, compte à rebours). Texte `ink` sur tous les accents, `on-ink` sur `cobalt`.
 - `accent` pointe vers l'accent de la récolte en cours (aujourd'hui `lavande`). À chaque récolte ou saison, on change cet alias, comme un fil de madras qui tourne.
 - `cobalt` est réservé aux liens du Journaling et à l'anneau de focus (`focus`, 2px plein, décalé de 2px).
-- `kraft` pour les aplats et le packaging ; `kraft-deep` quand il devient texte (tampon « Vendue »). Les signatures des auteures passent en `lavande-deep` (#545A9C, version texte de la lavande, 5,4:1 sur `paper`), décidé le 13 novembre.
+- `kraft` pour les aplats et le packaging ; `kraft-deep` quand il devient texte. Les signatures des auteures passent en `lavande-deep` (#545A9C, version texte de la lavande, 5,4:1 sur `paper`), décidé le 13 novembre.
 - Le madras complet n'apparaît qu'en motif ponctuel (papier de soie, doublure), jamais en fond d'interface.
 
 ## Typographie

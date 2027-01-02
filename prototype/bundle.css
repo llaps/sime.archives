@@ -103,7 +103,8 @@
 .sa-card:hover .sa-card__dots { opacity: 1; }
 .sa-card:hover .sa-card__dots span:first-child { background: rgba(28,26,24,.25); }
 .sa-card:hover .sa-card__dots span:last-child { background: var(--ink); }
-.sa-card__badge { position: absolute; top: var(--space-3); left: var(--space-3); z-index: 2; padding: 3px 8px; border-radius: var(--radius-tag); background: var(--paper); font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.sa-card__badge { position: absolute; top: var(--space-3); left: var(--space-3); z-index: 2; padding: 3px 8px; border-radius: var(--radius-tag); background: var(--paper); font-family: var(--font-mono); font-size: 10px; letter-spacing: .02em; text-transform: lowercase; }
+@media (max-width: 600px) { .sa-card__badge { top: var(--space-2); left: var(--space-2); padding: 1px 4px; font-size: 9px; line-height: 12px; letter-spacing: 0; } } /* tag réduit sur téléphone (2 janvier) */
 .sa-card__badge--accent { background: var(--accent); }
 .sa-card__wish { position: absolute; top: var(--space-2); right: var(--space-2); z-index: 2; width: 36px; height: 36px; display: grid; place-items: center; }
 .sa-card__wish { color: #fff; }
@@ -119,12 +120,15 @@
 .sa-card__meta { display: grid; gap: 2px; padding-right: var(--space-2); }
 .sa-card__top { display: flex; justify-content: space-between; gap: var(--space-2); }
 .sa-card__name { font-size: 14px; line-height: 20px; }
-.sa-card.is-sold .sa-card__media img { filter: grayscale(1) contrast(.9); opacity: .75; }
-.sa-card.is-sold:hover .is-a { opacity: .75; }
+/* Pièce vendue : la photo devient floue, mais la pièce se devine (1er janvier, flou adouci le 2). Le flou suit la largeur de la photo, pour le même effet sur téléphone et ordinateur. Le léger zoom garde des bords nets. */
+.sa-card.is-sold .sa-card__media, .sa-arch.is-sold .sa-arch__img, .sa-gone { container-type: inline-size; }
+.sa-card.is-sold .sa-card__media img, .sa-arch.is-sold .sa-arch__img img, .sa-gone img { filter: blur(5px); filter: blur(2.2cqw); transform: scale(1.1); }
+.sa-card.is-sold:hover .is-a { opacity: 1; }
+/* « récoltée » sur la photo floue (2 janvier) : typo mono des tags, en minuscules, sans cadre. Un voile léger sur la photo le garde lisible, même sur photo claire. */
+.sa-recoltee { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; color: var(--paper); background: radial-gradient(ellipse 90% 60% at center, rgba(28,26,24,.58), rgba(28,26,24,0)), rgba(28,26,24,.2); font-family: var(--font-mono); font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: .02em; text-transform: lowercase; pointer-events: none; }
+.sa-recoltee[hidden] { display: none; }
 .sa-card.is-sold .is-b { display: none; }
 .sa-card.is-sold .sa-card__quick, .sa-card.is-sold .sa-card__dots { display: none; }
-.sa-stamp { position: absolute; z-index: 2; top: 42%; left: 50%; transform: translate(-50%, -50%) rotate(-9deg); border: 2px solid var(--kraft-deep); color: var(--kraft-deep); padding: 6px 14px; font-family: var(--font-mono); font-size: 13px; letter-spacing: .24em; text-transform: uppercase; background: rgba(242,237,228,.6); mix-blend-mode: multiply; }
-.sa-stamp::after { content: attr(data-date); display: block; font-size: 9px; letter-spacing: .1em; text-align: center; }
 @media (hover: none) {
   .sa-card__media { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
   .sa-card__media img { position: relative; flex: 0 0 100%; scroll-snap-align: start; }
@@ -348,7 +352,7 @@
 .sa-pdp__gallery figure { margin: 0; position: relative; background: var(--packshot, #fff); aspect-ratio: 3/4; overflow: hidden; cursor: zoom-in; }
 .sa-pdp__gallery figure img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
 .sa-pdp__gallery figure.is-zoom img { transform: scale(1.8); cursor: zoom-out; }
-.sa-pdp__gallery figcaption { position: absolute; left: var(--space-3); bottom: var(--space-3); font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; background: var(--paper); padding: 2px 6px; }
+.sa-pdp__gallery figcaption { position: absolute; left: var(--space-3); bottom: var(--space-3); font-family: var(--font-mono); font-size: 10px; letter-spacing: .02em; text-transform: lowercase; background: var(--paper); padding: 2px 6px; }
 .sa-pdp__panel { position: sticky; top: 72px; align-self: start; padding: var(--space-6); display: grid; gap: var(--space-4); }
 .sa-pdp__title { margin: 0; font-family: var(--font-display, var(--font-sans)); font-stretch: 112%; font-weight: 500; font-size: 36px; line-height: 1.05; }
 .sa-pdp__price { display: flex; justify-content: space-between; align-items: baseline; }
@@ -431,7 +435,7 @@
 .sa-looks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-6); }
 .sa-looks .sa-look:nth-child(2) { border-top: 0; padding-top: 0; }
 .sa-arch { display: flex; flex-direction: column; gap: 4px; color: var(--ink); text-decoration: none; font-size: 13px; line-height: 18px; }
-.sa-arch__img { display: block; aspect-ratio: 3/4; background: var(--packshot, #fff); overflow: hidden; margin-bottom: var(--space-2); }
+.sa-arch__img { position: relative; display: block; aspect-ratio: 3/4; background: var(--packshot, #fff); overflow: hidden; margin-bottom: var(--space-2); }
 .sa-arch__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .sa-arch:hover span:nth-child(4) { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 900px) {
