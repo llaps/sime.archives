@@ -48,7 +48,7 @@
     "gilet zippé en nylon gris, porté": "Grey zip-up nylon vest, worn", "journal · sa-001": "Journal · SA-001", "le nylon qui voulait être une fourrure": "The nylon that wanted to be a fur",
     "technique et légère": "Technical and light", "technique": "Technical", "et": "and", "légère": "light",
     // Panier
-    "votre panier est vide.": "Your bag is empty.", "pièce unique : simé vous la garde": "One-of-a-kind piece: Simé keeps it for you", "code promo": "Promo code", "votre code": "Your code",
+    "votre panier est vide.": "Your bag is empty.", "code promo": "Promo code", "votre code": "Your code",
     "appliquer": "Apply", "sous-total": "Subtotal", "expédition calculée à l'étape suivante.": "Shipping calculated at the next step.", "passer commande": "Check out", "total": "Total",
     // Plan du prototype
     "plan du prototype": "Prototype map", "prototype simé archives": "Simé Archives prototype", "maquette navigable. les paiements, réservations et e-mails ne partent pas.": "Clickable mock-up. No payment, booking or email is sent.",

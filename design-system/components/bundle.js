@@ -321,7 +321,7 @@
     return "<aside class='sa-drawer sa-drawer--right" + (opts.static ? " sa-drawer--static is-open" : "") + "' data-sa='cart' aria-label='Panier'>" +
       "<div class='sa-drawer__head'><span class='sa-label'>Panier <span class='sa-mono sa-muted' data-sa='cart-n'>(0)</span></span><button data-action='close' aria-label='Fermer'>" + icon("close") + "</button></div>" +
       "<div class='sa-drawer__body' data-sa='cart-lines'></div>" +
-      "<div class='sa-drawer__foot'><div class='sa-hold'>" + icon("clock") + "<span>Pièce unique : Simé vous la garde <b class='sa-mono' data-sa='hold'>15:00</b></span></div>" +
+      "<div class='sa-drawer__foot'>" +
       "<details class='sa-promo' data-sa='promo'><summary class='sa-label'>Code promo<span class='sa-acc__plus' aria-hidden='true'></span></summary>" +
       "<form class='sa-promo__form' data-sa='promo-form' novalidate><div class='sa-field'><label class='sa-sr' for='promo-code'>Code promo</label><input id='promo-code' data-sa='promo-input' type='text' autocomplete='off' autocapitalize='characters' spellcheck='false' placeholder='Votre code'><button class='sa-label' type='submit'>Appliquer</button></div>" +
       "<p class='sa-promo__msg sa-mono' data-sa='promo-msg' role='status' aria-live='polite'></p></form></details>" +
@@ -500,18 +500,16 @@
   /* Codes de démonstration. En production, les codes se créent dans Shopify (Remises) et se valident au paiement. */
   var PROMOS = { SEME10: { code: "SEME10", pct: 10, label: "SEME10 · −10 %" }, AMIS15: { code: "AMIS15", pct: 15, label: "AMIS15 · −15 % liste Amis proches" } };
   var promo = null;
-  var holdTimer = null, holdEnd = 0;
   /* Le panier est gardé dans le navigateur (30 décembre) : il suit la cliente d'une page à l'autre, avec son code promo et l'heure de fin du délai.
      Les prix se relisent toujours dans les fiches. En production, c'est le panier de Shopify. */
   var CART_KEY = "sa-cart";
-  function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify({ ids: cart.map(function (p) { return p.id; }), promo: promo ? promo.code : "", hold: holdEnd })); } catch (e) {} }
+  function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify({ ids: cart.map(function (p) { return p.id; }), promo: promo ? promo.code : "" })); } catch (e) {} }
   function loadCart() {
     var d = null; try { d = JSON.parse(localStorage.getItem(CART_KEY)); } catch (e) {}
     d = d || {};
     /* Une pièce vendue ou retirée du Shop entre-temps sort du panier */
     cart = shopProducts.filter(function (p) { return !p.sold && Array.isArray(d.ids) && d.ids.indexOf(p.id) > -1; }).sort(function (a, b) { return d.ids.indexOf(a.id) - d.ids.indexOf(b.id); });
     promo = Object.prototype.hasOwnProperty.call(PROMOS, d.promo) ? PROMOS[d.promo] : null;
-    holdEnd = +d.hold || 0;
   }
 
   function toast(root, msg) {
@@ -538,17 +536,6 @@
     set("[data-sa='subtotal']", euro(total - off));
     set("[data-sa='cart-n']", "(" + cart.length + ")");
     root.querySelectorAll(".sa-bag__count").forEach(function (n) { n.textContent = cart.length; n.dataset.n = cart.length; });
-  }
-
-  /* Délai de 15 minutes : il continue d'une page à l'autre. Le bandeau disparaît quand le panier est vide ou le délai écoulé. */
-  function showHold(root) {
-    var tick = function () {
-      var s = Math.max(0, Math.round((holdEnd - Date.now()) / 1000));
-      root.querySelectorAll(".sa-drawer:not(.sa-drawer--static) .sa-hold").forEach(function (n) { n.hidden = !cart.length || !s; });
-      root.querySelectorAll("[data-sa='hold']").forEach(function (n) { if (cart.length && s) n.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); });
-      if (!cart.length || !s) clearInterval(holdTimer);
-    };
-    clearInterval(holdTimer); holdTimer = setInterval(tick, 1000); tick();
   }
 
   function openDrawer(root, which) {
@@ -702,10 +689,10 @@
         e.preventDefault();
         var p = find(el.dataset.id);
         if (cart.some(function (c) { return c.id === p.id; })) { toast(host, p.id + " est déjà dans votre panier"); }
-        else { cart.push(p); holdEnd = Date.now() + 15 * 60 * 1000; saveCart(); renderCart(root); showHold(root); }
+        else { cart.push(p); saveCart(); renderCart(root); }
         if (root.querySelector("[data-sa='cart']:not(.sa-drawer--static)")) openDrawer(root, "cart"); else toast(host, p.id + " ajoutée au panier");
       }
-      else if (a === "remove") { cart = cart.filter(function (c) { return c.id !== el.dataset.id; }); saveCart(); renderCart(root); showHold(root); }
+      else if (a === "remove") { cart = cart.filter(function (c) { return c.id !== el.dataset.id; }); saveCart(); renderCart(root); }
       else if (a === "open-cart") openDrawer(root, "cart");
       else if (a === "open-menu") openDrawer(root, "menu");
       else if (a === "open-filters") openDrawer(root, "filters");
@@ -739,7 +726,7 @@
       root.querySelectorAll("[data-sa='brand-list'] .sa-check").forEach(function (l) { l.style.display = l.textContent.toLowerCase().indexOf(q) > -1 ? "" : "none"; });
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrawers(root); });
-    var syncCart = function () { loadCart(); renderCart(root); showHold(root); };
+    var syncCart = function () { loadCart(); renderCart(root); };
     syncCart();
     /* Panier modifié dans un autre onglet, ou retour en arrière sur une page gardée en mémoire */
     window.addEventListener("storage", function (e) { if (e.key === CART_KEY || e.key === null) syncCart(); });
