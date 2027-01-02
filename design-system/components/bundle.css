@@ -459,3 +459,15 @@
 
 /* Bandeau d'annonce sur mobile : le message tient en entier, sur deux lignes si besoin */
 @media (max-width: 900px) { .sa-announce__msg { margin: 0; padding: 0 var(--space-4); text-align: center; text-wrap: balance; font-size: 10px; line-height: 14px; letter-spacing: .12em; } }
+
+/* Recherche, favoris et formulaires (2 janvier 2027) */
+.sa-menu__btn { width: 100%; border: 0; background: none; cursor: pointer; text-align: left; }
+.sa-search__field { margin-top: var(--space-4); border-bottom: 1px dashed var(--rule-strong); }
+.sa-search__field input { font-size: 16px; }
+.sa-search__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.sa-search__chips button { cursor: pointer; }
+.sa-search__n { margin: var(--space-5) 0 0; }
+.sa-line a { color: inherit; text-decoration: none; }
+.sa-line__img { display: block; overflow: hidden; }
+.sa-line.is-sold img { filter: blur(3px); transform: scale(1.1); }
+.sa-form-ok a { color: inherit; }

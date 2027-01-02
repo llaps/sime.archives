@@ -26,3 +26,5 @@ Les filtres de la boutique se règlent une fois dans l'appli gratuite Shopify Se
 - **Identification à la saisie** : Vanina photographie l'étiquette d'origine. Dans le processus semi-automatisé du cahier des charges, l'assistant IA lit l'étiquette et propose une marque de la liste. L'auteure valide, ou laisse « À identifier ».
 - **Contrôle avant publication** : une fiche sans marque, ou avec « À identifier », ne part pas dans une récolte. « À identifier » n'apparaît jamais dans le filtre côté client.
 - Une marque ajoutée à la liste apparaît dans le filtre dès sa première pièce publiée, et disparaît quand sa dernière pièce est vendue, si les pièces vendues sont masquées.
+
+Depuis le 2 janvier 2027 : filtre « Taille », calculé sur les pièces du Shop.

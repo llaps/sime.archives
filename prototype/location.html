@@ -61,7 +61,7 @@
   .lc-item[aria-disabled="true"] { cursor: not-allowed; }
   .lc-item[aria-disabled="true"] img { filter: grayscale(1); opacity: .6; }
   .lc-item h3 { margin: 0; font-size: 14px; line-height: 20px; font-weight: 400; }
-  .lc-item__meta { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); }
+  .lc-item__meta { display: flex; flex-wrap: wrap; gap: 0 8px; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); }
   /* Dates */
   .lc-dates { display: grid; grid-template-columns: 220px 1fr; gap: var(--space-5); align-items: end; }
   .lc-dates label { display: grid; gap: 6px; }
@@ -288,12 +288,14 @@ function packCard(p) {
     '<span class="lc-pack__price">' + (p.id === "pro" ? '<span class="sa-mono sa-muted">TARIF</span><b>Sur devis</b>' : '<span class="sa-mono sa-muted">À PARTIR DE</span><b>' + S.euro(from) + '</b>') + '</span></button>';
 }
 
+/* Tailles des pièces d'un look, sans doublon */
+function sizesOf(l) { var out = []; l.pieces.forEach(function (id) { var v = find(id).size; if (out.indexOf(v) < 0) out.push(v); }); return "Tailles " + out.join(" · "); }
 function itemCard(it, isLook) {
   var on = st.sel.indexOf(it.id) > -1, b = isLook ? busy(it) : pieceBusy(it), price = isLook ? lookRent(it) : pieceRent(it);
   var img = isLook ? it.photo : S.img(it, "a"), name = isLook ? it.name : it.name, sub = isLook ? it.pieces.length + " pièces · " + it.pieces.join(", ") : it.id + " · " + it.size;
   return '<button class="lc-item" data-item="' + it.id + '" aria-pressed="' + on + '"' + (b ? ' aria-disabled="true"' : '') + '><span class="lc-item__img"><img src="' + img + '" alt="' + name + '"><span class="lc-item__check" aria-hidden="true">' + (on ? "✓" : "+") + '</span>' +
     '<span class="lc-item__avail' + (b ? ' is-busy' : '') + '">' + (b ? "Pris à ces dates" : (isLook ? find(it.pieces[0]).drop : (it.tier === "Archive" ? "Fonds Archives" : "Shop"))) + '</span></span>' +
-    '<h3>' + name + '</h3><span class="lc-item__meta"><span>' + sub + '</span></span><span class="lc-item__meta"><span>Valeur ' + S.euro(isLook ? it.value : it.price) + '</span><span style="color:var(--ink)">' + S.euro(price) + '</span></span></button>';
+    '<h3>' + name + '</h3><span class="lc-item__meta"><span>' + sub + '</span></span>' + (isLook ? '<span class="lc-item__meta"><span>' + sizesOf(it) + '</span></span>' : '') + '<span class="lc-item__meta"><span style="white-space:nowrap">Valeur ' + S.euro(isLook ? it.value : it.price) + '</span><span style="color:var(--ink);white-space:nowrap">' + S.euro(price) + '</span></span></button>';
 }
 
 function optRow(id, title, desc, price, opts) {
@@ -482,7 +484,7 @@ root.addEventListener("change", function (e) {
     st.pack = "look"; st.mode = "look"; st.sel = id ? [id] : []; }
   reveal(1); })();
 
-document.querySelector("[data-sa='quote']").addEventListener("submit", function (e) { e.preventDefault(); e.target.innerHTML = '<p class="sa-mono full" style="margin:0">Mèsi. Simé vous propose un créneau d\'appel sous 48 h.</p>'; });
+document.querySelector("[data-sa='quote']").addEventListener("submit", function (e) { e.preventDefault(); var f = e.target, msg = f.querySelector("[role='status']"); if (!msg) { msg = document.createElement("p"); msg.className = "sa-mono full"; msg.style.margin = "0"; msg.setAttribute("role", "status"); f.appendChild(msg); } msg.innerHTML = 'Ce formulaire n\'envoie pas encore de demande. Écrivez à Simé sur Instagram avec votre projet et vos dates : <a href="https://www.instagram.com/sime.archives/" target="_blank" rel="noopener" style="color:inherit">@sime.archives</a>'; });
 </script>
 <script src="proto.js"></script><script src="i18n-en.js"></script><script src="radio.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "865cb790f24c496b9b0f430b4f2b1974"}'></script><!-- End Cloudflare Web Analytics --></body>
