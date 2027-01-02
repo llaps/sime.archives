@@ -111,13 +111,13 @@ var side =
   '<nav class="gt-ess" aria-label="Essences"><button type="button" data-ess="" aria-pressed="true">( Toutes les essences · ' + BOOKS.length + ' )</button>' +
   ESS.map(function (e) { return '<button type="button" data-ess="' + e[0] + '" aria-pressed="false">( ' + e[1] + ' · ' + count(e[0]) + ' )</button>'; }).join("") + '</nav>' +
   '<div class="gt-view" role="group" aria-label="Affichage"><button type="button" data-view="covers" aria-pressed="true">Couvertures</button><span class="sa-muted">/</span><button type="button" data-view="index" aria-pressed="false">Index</button></div>' +
-  '<div class="gt-pret"><span class="sa-mono">PRÊT · PARIS</span><span>Trois semaines, retrait et retour à l’atelier.</span></div>' +
+  '<div class="gt-pret"><span class="sa-mono">PRÊT · PARIS</span><span>Trois semaines, retrait et retour à l’atelier. Pour emprunter, écrivez à Simé sur Instagram.</span></div>' +
   '<span class="sa-mono sa-muted">Vous l’empruntez et il vous plaît ? Achetez-le : le prêt est déduit du prix.</span></aside>';
 
 var list = BOOKS.map(function (b, n) {
   return '<article class="gt-book" data-ess="' + b[1] + '"><div class="gt-cover gt-cover--img"><img src="livres/' + b[0] + '.jpg" alt="' + b[2] + '" loading="lazy" data-sa-lang><span><span>.' + b[0] + '</span><span>' + essName[b[1]].toUpperCase() + '</span></span></div>' +
     '<div class="gt-meta"><span><span data-sa-lang>' + b[2] + '</span>' + (b[4] ? ' <span class="sa-mono">( ' + b[4] + ' )</span>' : '') + '</span><span class="sa-mono" data-sa-lang>' + b[5] + '</span></div>' +
-    '<span class="gt-act"><a href="#">( Emprunter )</a><span>( Acheter · [PRIX] )</span></span></article>';
+    '<span class="gt-act"><a href="https://www.instagram.com/sime.archives/" target="_blank" rel="noopener">( Emprunter )</a><span>( Acheter · prix à venir )</span></span></article>';
 }).join("");
 
 var index = '<div class="gt-index"><table><thead><tr><th>N°</th><th>Titre</th><th>Auteur</th><th>Éditeur</th><th>Essence</th></tr></thead><tbody>' +

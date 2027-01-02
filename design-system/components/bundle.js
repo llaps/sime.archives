@@ -229,9 +229,8 @@
       "<button class='sa-burger' data-action='open-menu' aria-label='Menu'>" + icon("menu") + "</button>" +
       logo() +
       "<div class='sa-tools'><span class='sa-tools__lang'><b>FR</b> / EN</span>" +
-      "<button data-tool='search' aria-label='Rechercher'>" + icon("search") + "</button>" +
-      "<button data-tool='account' aria-label='Compte'>" + icon("user") + "</button>" +
-      "<button data-tool='wish' aria-label='Favoris'>" + icon("heart") + "</button>" +
+      "<button data-tool='search' data-action='open-search' aria-label='Rechercher'>" + icon("search") + "</button>" +
+      "<button data-tool='wish' data-action='open-wish' aria-label='Favoris'>" + icon("heart") + "</button>" +
       "<button class='sa-bag' data-action='open-cart' aria-label='Panier'>" + icon("bag") + "<span class='sa-bag__count' data-n='0'>0</span></button></div>" +
       "</div>" + megaPanel("shop") + megaPanel("location") + "</header>" + mobileMenu() + "<div class='sa-scrim' data-sa='scrim'></div>";
   }
@@ -241,7 +240,7 @@
     var groups = [["Shop", [RECOLTE.ouverte.no + " en cours", "Toutes les pièces"]], ["Location & RP", ["Archives à louer", "Tarifs et options"]], ["Mangrove Librairie", null], ["À propos", ["Simé Archives", "Contact"]]];
     return "<aside class='sa-drawer sa-drawer--left sa-menu' data-sa='menu' aria-label='Menu'>" +
       "<div class='sa-drawer__head sa-menu__head'><button data-action='close' aria-label='Fermer le menu'>" + icon("close") + "</button>" + logo() + "<span class='sa-menu__lang'><b>FR</b> / EN</span></div>" +
-      "<div class='sa-drawer__body'>" + groups.map(function (g, i) { if (!g[1]) return "<a class='sa-menu__grp sa-menu__link sa-label' href='#'>" + g[0] + "</a>"; return "<details class='sa-menu__grp'" + (i === 0 ? " open" : "") + "><summary class='sa-label'>" + g[0] + "<span class='sa-acc__plus' aria-hidden='true'></span></summary><ul>" + g[1].map(function (l) { return "<li><a href='#'>" + l + "</a></li>"; }).join("") + "</ul></details>"; }).join("") + "</div></aside>";
+      "<div class='sa-drawer__body'>" + groups.map(function (g, i) { if (!g[1]) return "<a class='sa-menu__grp sa-menu__link sa-label' href='#'>" + g[0] + "</a>"; return "<details class='sa-menu__grp'" + (i === 0 ? " open" : "") + "><summary class='sa-label'>" + g[0] + "<span class='sa-acc__plus' aria-hidden='true'></span></summary><ul>" + g[1].map(function (l) { return "<li><a href='#'>" + l + "</a></li>"; }).join("") + "</ul></details>"; }).join("") + "<button class='sa-menu__grp sa-menu__link sa-menu__btn sa-label' data-action='open-wish'>Favoris</button></div></aside>";
   }
 
   function productCard(p) {
@@ -250,12 +249,12 @@
     var era = String(p.era || "").replace(/^Automne-hiver /, "AH ").replace(/^Printemps-été /, "PE ");
     var sz = p.size === "TU" ? "Taille unique" : "Taille " + p.size;
     var badge = sold ? "" : "<span class='sa-card__badge'>" + (p.tier ? esc(p.tier) + " · " : "") + esc(era) + "</span>";
-    return "<article class='sa-card" + (sold ? " is-sold" : "") + "' data-type='" + esc(p.type) + "' data-era='" + esc(p.eraLabel) + "' data-brand='" + esc(p.brand) + "' data-mat='" + esc(p.material) + "' data-sold='" + (sold ? 1 : 0) + "' data-price='" + p.price + "'>" +
+    return "<article class='sa-card" + (sold ? " is-sold" : "") + "' data-type='" + esc(p.type) + "' data-era='" + esc(p.eraLabel) + "' data-brand='" + esc(p.brand) + "' data-mat='" + esc(p.material) + "' data-size='" + esc(p.size) + "' data-sold='" + (sold ? 1 : 0) + "' data-price='" + p.price + "'>" +
       "<div class='sa-card__media'>" + badge +
       "<img class='is-a' src='" + img(p, "a") + "' alt='" + esc(p.name) + ", gros plan sur la pièce' loading='lazy'>" +
       "<img class='is-b' src='" + lookOf(p) + "' alt='" + esc(p.name) + ", portée dans le look complet' loading='lazy'>" +
       (sold ? "<span class='sa-recoltee'>récoltée</span>" : "") +
-      (sold ? "" : "<button class='sa-card__wish' aria-pressed='false' aria-label='Ajouter " + esc(p.name) + " aux favoris' data-action='wish'>" + icon("heart") + "</button>") +
+      (sold ? "" : "<button class='sa-card__wish' aria-pressed='false' aria-label='Ajouter " + esc(p.name) + " aux favoris' data-action='wish' data-id='" + p.id + "'>" + icon("heart") + "</button>") +
       "<span class='sa-card__dots' aria-hidden='true'><span></span><span></span></span>" +
       (sold ? "" : "<div class='sa-card__quick'><div class='sa-card__quick-row'><span class='sa-mono sa-muted'>Pièce unique</span><span class='sa-card__size'>" + esc(p.size) + "</span></div>" + button("Ajouter au panier", { block: true, action: "add", id: p.id }) + "</div>") +
       "</div>" +
@@ -300,11 +299,19 @@
     return Object.keys(m).sort(function (a, b) { return m[b] - m[a] || a.localeCompare(b, "fr"); }).map(function (k) { return [k, m[k]]; });
   }
 
+  /* Tailles dans l'ordre : chiffres, puis lettres, puis taille unique */
+  function sizes() {
+    var rank = function (v) { var i = ["XS", "S", "M", "L", "XL", "TU"].indexOf(v); return i < 0 ? +v : 100 + i; };
+    return counts("size").sort(function (a, b) { return rank(a[0]) - rank(b[0]); });
+  }
+  function sizeLabel(v) { return v === "TU" ? "Taille unique" : "Taille " + v; }
+
   function filterDrawer(opts) {
     opts = opts || {};
     var brands = counts("brand");
     var body = accordion([
       { title: "Type de pièce", open: true, html: checks("type", counts("type")) },
+      { title: "Taille", open: true, html: checks("size", sizes()) },
       { title: "Marque", open: true, html: (brands.length > 6 ? "<div class='sa-field' style='margin-bottom:8px'><label class='sa-sr' for='brand-q'>Chercher une marque</label><input id='brand-q' data-sa='brand-q' type='search' placeholder='Chercher une marque'></div>" : "") + "<div data-sa='brand-list'>" + checks("brand", brands) + "</div>" },
       { title: "Époque", html: checks("era", counts("eraLabel")) },
       { title: "Matière", html: checks("mat", counts("material")) },
@@ -314,6 +321,53 @@
       "<div class='sa-drawer__head'><span class='sa-label'>Filtrer</span><button data-action='close' aria-label='Fermer'>" + icon("close") + "</button></div>" +
       "<div class='sa-drawer__body'>" + body + "</div>" +
       "<div class='sa-drawer__foot'>" + button("Voir les pièces", { block: true, action: "close", id: "apply" }) + "<button class='sa-btn sa-btn--link' style='justify-self:center' data-action='reset'>Tout effacer</button></div></aside>";
+  }
+
+  /* Recherche par nom, matière ou année, et favoris gardés sur l'appareil (2 janvier 2027) */
+  function plain(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+  function search(q) {
+    var words = plain(q).split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    return products.filter(function (p) {
+      var hay = plain([p.name, p.brand === "À identifier" ? "" : p.brand, p.material, p.era, p.eraLabel, p.type].join(" "));
+      /* En anglais, on cherche aussi dans les libellés traduits */
+      if (window.__saT && document.documentElement.lang === "en") hay += " " + plain([p.name, p.material, p.eraLabel, p.type].map(function (v) { return window.__saT(v || ""); }).join(" "));
+      return words.every(function (w) { return hay.indexOf(w) > -1; });
+    });
+  }
+  function miniLine(p, extra) {
+    var price = p.sold ? "Vendue" : p.tier === "Archive" ? "À louer" : euro(p.price);
+    return "<div class='sa-line" + (p.sold ? " is-sold" : "") + "'><a href='#' data-piece='" + p.id + "' aria-label='" + esc(p.name) + "'><span class='sa-line__img'><img src='" + img(p, "a") + "' alt=''></span></a><div class='sa-line__info'><a href='#' data-piece='" + p.id + "'>" + esc(p.name) + "</a><span class='sa-mono sa-muted'>" + p.id + " · " + esc(sizeLabel(p.size)) + "</span><span class='sa-price'>" + price + "</span>" + (extra || "") + "</div></div>";
+  }
+  function sideDrawer(name, title, body) {
+    return "<aside class='sa-drawer sa-drawer--right' data-sa='" + name + "' aria-label='" + title + "'><div class='sa-drawer__head'><span class='sa-label'>" + title + "</span><button data-action='close' aria-label='Fermer'>" + icon("close") + "</button></div><div class='sa-drawer__body'>" + body + "</div></aside>";
+  }
+  function searchDrawer() {
+    var chips = ["Cuir", "Daim", "Années 90", "Jupe", "Y2K"].filter(function (c) { return search(c).length; });
+    return sideDrawer("search", "Rechercher",
+      "<div class='sa-field sa-search__field'><label class='sa-sr' for='sa-q'>Rechercher une pièce</label><input id='sa-q' data-sa='q' type='search' autocomplete='off' placeholder='Nom, matière, année'></div>" +
+      "<div class='sa-search__chips'>" + chips.map(function (c) { return "<button class='sa-chip' data-action='q' data-q='" + c + "'>" + c + "</button>"; }).join("") + "</div>" +
+      "<div data-sa='results' aria-live='polite'></div>");
+  }
+  function renderSearch(root) {
+    var input = root.querySelector("[data-sa='q']"), out = root.querySelector("[data-sa='results']");
+    if (!input || !out) return;
+    var q = input.value.trim(), found = search(q);
+    out.innerHTML = !q ? "" : found.length ? "<p class='sa-mono sa-muted sa-search__n'>" + found.length + (found.length > 1 ? " pièces" : " pièce") + "</p>" + found.map(function (p) { return miniLine(p); }).join("") : "<p class='sa-empty'>Essayez un nom, une matière ou une année.</p>";
+  }
+
+  var WISH_KEY = "sa-wish";
+  function wishIds() { try { var a = JSON.parse(localStorage.getItem(WISH_KEY)); return Array.isArray(a) ? a.filter(find) : []; } catch (e) { return []; } }
+  function setWish(id, on) {
+    var a = wishIds().filter(function (x) { return x !== id; });
+    if (on) a.push(id);
+    try { localStorage.setItem(WISH_KEY, JSON.stringify(a)); } catch (e) {}
+  }
+  function renderWish(root) {
+    var ids = wishIds();
+    root.querySelectorAll(".sa-card__wish[data-id]").forEach(function (b) { b.setAttribute("aria-pressed", ids.indexOf(b.dataset.id) > -1); });
+    var out = root.querySelector("[data-sa='wish-lines']");
+    if (out) out.innerHTML = ids.length ? ids.map(function (id) { return miniLine(find(id), "<button class='sa-line__remove' data-action='unwish' data-id='" + id + "'>Retirer</button>"); }).join("") + "<p class='sa-mono sa-muted sa-search__n'>Vos favoris restent sur cet appareil.</p>" : "<p class='sa-empty'>Aucun favori. Touchez le cœur d'une pièce pour la garder ici.</p>";
   }
 
   function cartDrawer(opts) {
@@ -328,7 +382,8 @@
       "<div class='sa-total sa-muted' data-sa='discount-row' hidden><span class='sa-mono' data-sa='discount-label'>Code</span><span class='sa-price' data-sa='discount'>0,00 €</span></div>" +
       "<div class='sa-total'><span class='sa-label'>Sous-total</span><span class='sa-price' data-sa='subtotal'>0,00 €</span></div>" +
       "<span class='sa-muted' style='font-size:13px'>Expédition calculée à l'étape suivante.</span>" +
-      button("Passer commande", { block: true, action: "checkout" }) + "</div></aside>";
+      button("Passer commande", { block: true, action: "checkout" }) + "</div></aside>" +
+      (opts.static ? "" : searchDrawer() + sideDrawer("wish", "Favoris", "<div data-sa='wish-lines'></div>"));
   }
 
   /* Bloc coloré d'une ligne : fond accent de la récolte, une info ou une note à mettre en avant (note d'archiviste, contrainte importante). Un seul par vue. */
@@ -353,7 +408,7 @@
       "<div class='sa-count' data-sa='count' role='timer' aria-label='Temps avant l&#39;ouverture de la récolte'>" + ["Jours", "Heures", "Min", "Sec"].map(function (u, i) { return "<div class='sa-count__cell'><span class='sa-count__num' data-u='" + i + "'>00</span><span class='sa-count__unit'>" + u + "</span></div>"; }).join("") + "</div>" +
       "<form class='sa-form' id='acces' data-sa='early'><span class='sa-label'>Accès anticipé · une heure avant</span><div class='sa-field'><label class='sa-sr' for='early-mail'>E-mail</label><input id='early-mail' type='email' placeholder='Votre e-mail' required>" + "<button class='sa-label' type='submit'>Recevoir mon accès</button></div>" +
         /* Case non pré-cochée (23 décembre) : la lettre des récoltes demande un accord séparé de l'accès anticipé (règles CNIL) */
-        "<label class='sa-check'><input type='checkbox' name='lettre'><span>Recevoir aussi la lettre des récoltes : 1 à 2 e-mails par mois, désinscription en un clic.</span></label><p class='sa-form-ok'>Mèsi. Votre lien d'accès arrivera <span data-sa='recolte-jour'>jeudi</span> à 18 h.</p></form>" +
+        "<label class='sa-check'><input type='checkbox' name='lettre'><span>Recevoir aussi la lettre des récoltes : 1 à 2 e-mails par mois, désinscription en un clic.</span></label><p class='sa-form-ok' role='status'>L'accès anticipé par e-mail n'est pas encore ouvert. Écrivez à Simé sur Instagram : <a href='https://www.instagram.com/sime.archives/' target='_blank' rel='noopener'>@sime.archives</a></p></form>" +
       "</div></section>";
   }
 
@@ -475,7 +530,7 @@
     var n = l.pieces.length;
     return "<article class='sa-look'><a class='sa-look__img' href='#' data-action='rent' data-look='" + l.id + "' aria-label='Réserver le look " + esc(l.name) + "'><img src='" + l.photo + "' alt='" + esc(l.name) + ", le look porté' loading='lazy'></a>" +
       "<div class='sa-look__info'><span class='sa-mono sa-muted'>" + lookNo(l) + " · " + n + " PIÈCE" + (n > 1 ? "S" : "") + "</span><h3>" + esc(l.name) + "</h3>" +
-      "<ul class='sa-look__pieces'>" + l.pieces.map(function (id) { var q = find(id); return "<li><a href='#' " + "data-piece" + "='" + id + "'><span class='sa-mono sa-muted'>" + id + "</span><span>" + esc(q.name) + "</span></a></li>"; }).join("") + "</ul>" +
+      "<ul class='sa-look__pieces'>" + l.pieces.map(function (id) { var q = find(id); return "<li><a href='#' " + "data-piece" + "='" + id + "'><span class='sa-mono sa-muted'>" + id + "</span><span>" + esc(q.name) + " <span class='sa-mono sa-muted'>" + esc(sizeLabel(q.size)) + "</span></span></a></li>"; }).join("") + "</ul>" +
       "<div class='sa-look__foot'><span>" + euro(lookPrice(l)) + " <span class='sa-muted'>les 3 jours</span></span><button class='sa-btn sa-btn--link' data-action='rent' data-look='" + l.id + "'>Réserver ce look</button></div></div></article>";
   }
   /* Carte d'archive : la pièce seule, vers sa fiche produit, avec son prix de location. Pas de panier : elle ne se vend pas. */
@@ -487,7 +542,7 @@
   }
   function footer() {
     return "<footer class='sa-footer sa-wrap'><div class='sa-footer__grid'>" +
-      "<div><p class='sa-footer__sign'>Ce qui a été semé revient autrement.</p><p class='sa-footer__gloss sa-mono sa-muted'>Simé : « semé », en créole.</p><form class='sa-form' data-sa='news'><span class='sa-label'>La lettre des récoltes</span><div class='sa-field'><label class='sa-sr' for='news-mail'>E-mail</label><input id='news-mail' type='email' placeholder='Votre e-mail' required><button class='sa-label' type='submit'>OK</button></div><p class='sa-form-note sa-mono sa-muted'>1 à 2 e-mails par mois. Désinscription en un clic.</p><p class='sa-form-ok'>Mèsi. À <span data-sa='recolte-jour'>jeudi</span>, 18 h.</p></form></div>" +
+      "<div><p class='sa-footer__sign'>Ce qui a été semé revient autrement.</p><p class='sa-footer__gloss sa-mono sa-muted'>Simé : « semé », en créole.</p><form class='sa-form' data-sa='news'><span class='sa-label'>La lettre des récoltes</span><div class='sa-field'><label class='sa-sr' for='news-mail'>E-mail</label><input id='news-mail' type='email' placeholder='Votre e-mail' required><button class='sa-label' type='submit'>OK</button></div><p class='sa-form-note sa-mono sa-muted'>1 à 2 e-mails par mois. Désinscription en un clic.</p><p class='sa-form-ok' role='status'>La lettre n'est pas encore ouverte. Suivez les récoltes sur Instagram : <a href='https://www.instagram.com/sime.archives/' target='_blank' rel='noopener'>@sime.archives</a></p></form></div>" +
       "<div><h4 class='sa-label'>Shop</h4><ul><li><a href='#'>Récolte en cours</a></li><li><a href='#'>Toutes les pièces</a></li></ul></div>" +
       "<div><h4 class='sa-label'>Location & RP</h4><ul><li><a href='#'>Archives à louer</a></li><li><a href='#'>Tarifs et options</a></li></ul></div>" +
       "<div><h4 class='sa-label'>À propos</h4><ul><li><a href='#'>Simé Archives</a></li><li><a href='#'>Mangrove Librairie</a></li><li><a href='#' aria-label='Instagram de Simé, @sime.archives'>@sime.archives</a></li><li><a href='#'>Contact</a></li></ul></div>" +
@@ -541,6 +596,7 @@
   function openDrawer(root, which) {
     var d = root.querySelector("[data-sa='" + which + "']");
     if (!d || d.classList.contains("sa-drawer--static")) return;
+    closeDrawers(root);
     d.classList.add("is-open");
     var s = root.querySelector("[data-sa='scrim']"); if (s) s.classList.add("is-on");
     var f = d.querySelector("button"); if (f) f.focus({ preventScroll: true });
@@ -553,14 +609,15 @@
   function applyFilters(root) {
     var grid = root.querySelector(".sa-grid"); if (!grid) return;
     var pick = function (n) { return Array.prototype.map.call(root.querySelectorAll("input[name='" + n + "']:checked"), function (i) { return i.value; }); };
-    var types = pick("type"), eras = pick("era"), brands = pick("brand"), mats = pick("mat"), hide = pick("hidesold").length > 0;
+    var types = pick("type"), eras = pick("era"), brands = pick("brand"), mats = pick("mat"), szs = pick("size"), hide = pick("hidesold").length > 0;
     var n = 0;
     grid.querySelectorAll(".sa-card").forEach(function (c) {
       var ok = (!types.length || types.indexOf(c.dataset.type) > -1) && (!eras.length || eras.indexOf(c.dataset.era) > -1) &&
-        (!brands.length || brands.indexOf(c.dataset.brand) > -1) && (!mats.length || mats.indexOf(c.dataset.mat) > -1) && !(hide && c.dataset.sold === "1");
+        (!brands.length || brands.indexOf(c.dataset.brand) > -1) && (!mats.length || mats.indexOf(c.dataset.mat) > -1) &&
+        (!szs.length || szs.indexOf(c.dataset.size) > -1) && !(hide && c.dataset.sold === "1");
       c.classList.toggle("is-hidden", !ok); if (ok) n++;
     });
-    var all = types.concat(brands, eras, mats);
+    var all = types.concat(szs.map(sizeLabel), brands, eras, mats);
     var ins = grid.querySelector(".sa-insert"); if (ins) ins.classList.toggle("is-hidden", all.length > 0);
     var cnt = root.querySelector("[data-sa='count']"); if (cnt && cnt.classList.contains("sa-toolbar__count")) cnt.textContent = n + " pièces";
     var chips = root.querySelector("[data-sa='chips']");
@@ -684,7 +741,7 @@
       }
       var a = el.dataset.action;
       if (a === "acc") { var acc = el.closest(".sa-acc"); acc.classList.toggle("is-open"); el.setAttribute("aria-expanded", acc.classList.contains("is-open")); }
-      else if (a === "wish") { var on = el.getAttribute("aria-pressed") !== "true"; el.setAttribute("aria-pressed", on); toast(host, on ? "Ajoutée aux favoris" : "Retirée des favoris"); }
+      else if (a === "wish") { var on = el.getAttribute("aria-pressed") !== "true"; el.setAttribute("aria-pressed", on); if (el.dataset.id) { setWish(el.dataset.id, on); renderWish(root); } toast(host, on ? "Ajoutée aux favoris" : "Retirée des favoris"); }
       else if (a === "add") {
         e.preventDefault();
         var p = find(el.dataset.id);
@@ -694,6 +751,10 @@
       }
       else if (a === "remove") { cart = cart.filter(function (c) { return c.id !== el.dataset.id; }); saveCart(); renderCart(root); }
       else if (a === "open-cart") openDrawer(root, "cart");
+      else if (a === "open-search") { openDrawer(root, "search"); var field = root.querySelector("[data-sa='q']"); if (field) field.focus({ preventScroll: true }); }
+      else if (a === "open-wish") { renderWish(root); openDrawer(root, "wish"); }
+      else if (a === "q") { var inp = root.querySelector("[data-sa='q']"); inp.value = el.textContent; renderSearch(root); }
+      else if (a === "unwish") { setWish(el.dataset.id, false); renderWish(root); }
       else if (a === "open-menu") openDrawer(root, "menu");
       else if (a === "open-filters") openDrawer(root, "filters");
       else if (a === "close") { if (el.dataset.id === "apply") applyFilters(root); closeDrawers(root); }
@@ -726,6 +787,9 @@
       root.querySelectorAll("[data-sa='brand-list'] .sa-check").forEach(function (l) { l.style.display = l.textContent.toLowerCase().indexOf(q) > -1 ? "" : "none"; });
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrawers(root); });
+    host.addEventListener("input", function (e) { if (e.target.matches("[data-sa='q']")) renderSearch(root); });
+    renderWish(root);
+    window.addEventListener("pageshow", function () { renderWish(root); });
     var syncCart = function () { loadCart(); renderCart(root); };
     syncCart();
     /* Panier modifié dans un autre onglet, ou retour en arrière sur une page gardée en mémoire */

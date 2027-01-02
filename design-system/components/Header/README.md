@@ -13,3 +13,5 @@ En-tête collant : trois entrées seulement (Shop, Location & RP, À propos) à 
 - Le compteur du panier est le seul élément rond du système (`radius-round`).
 - Sous le logotype : deux horloges en direct, « PARIS 14:47:12 · GUADELOUPE / MARTINIQUE 09:47:12 » (fuseaux Europe/Paris et America/Guadeloupe, même heure qu'en Martinique, secondes qui défilent, chiffres à chasse fixe pour que la ligne ne bouge pas), à la place de « PARIS · EST. 2026 ». Masquées en version compacte. Sous 900px, elles restent affichées en plus petit, avec « GPE / MQ » à la place de « GUADELOUPE / MARTINIQUE » pour tenir sur la largeur d'un téléphone (l'intitulé complet reste lu par les lecteurs d'écran).
 - Menu mobile ouvert : même en-tête que la page (croix à la place du bouton de menu, logo, FR / EN). Espacement entre les liens (12px, compris dans leur zone tactile) plus réduit qu'entre le titre et eux (16px).
+
+Depuis le 2 janvier 2027 : la loupe ouvre la recherche (nom, matière, année), le cœur ouvre les favoris gardés sur l'appareil. Plus d'icône compte, faute de compte client. Sur mobile, les favoris sont en bas du menu.

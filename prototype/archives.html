@@ -62,7 +62,7 @@ var looks = S.rentLooks(), out = S.looks.length - looks.length, arch = S.soloPie
 var shown = S.products.filter(function (p) { return S.rentsAlone(p) || (p.sold && p.price >= 100); });
 /* Bas de page, commun au téléphone et à l'ordinateur */
 var INFO = '<section class="sa-section sa-wrap"><span class="sa-mono sa-muted">COMMENT ÇA MARCHE</span><div class="ar-how" style="margin-top:var(--space-3)">' +
-    [["01", "Réserver", "Choisissez un look ou une pièce, et vos dates. Trois jours minimum, nettoyage inclus."], ["02", "Retirer", "À l’atelier, ou par coursier dans Paris."], ["03", "Rendre", "Le jour prévu, au même endroit. Simé s’occupe du reste."]].map(function (s) { return '<div><span class="sa-mono sa-muted">' + s[0] + '</span><h3>' + s[1] + '</h3><p>' + s[2] + '</p></div>'; }).join("") +
+    [["01", "Réserver", "Choisissez un look ou une pièce, et vos dates. Trois jours minimum, nettoyage inclus."], ["02", "Récupérer", "À l’atelier, ou par coursier dans Paris."], ["03", "Rendre", "Le jour prévu, au même endroit. Simé s’occupe du reste."]].map(function (s) { return '<div><span class="sa-mono sa-muted">' + s[0] + '</span><h3>' + s[1] + '</h3><p>' + s[2] + '</p></div>'; }).join("") +
   '</div></section>' +
   '<section class="sa-section sa-wrap" style="padding-bottom:64px"><div class="ar-pro"><div><span class="sa-mono sa-muted">PROS · STYLISTES, MARQUES, ARTISTES</span><h2>Un shoot, un clip, une campagne ?</h2>' +
     '<p>Formule Shoot pro : trois forfaits, vestiaire clip, lookbook ou campagne. Parlez-nous de votre projet : un appel de 15 minutes, puis un devis sous 48 h.</p></div>' +
@@ -97,7 +97,7 @@ var groups = ERAS.map(function (e) {
       top: known ? p.brand : "", sub: p.material.split(",")[0], cta: arch ? (S.rentsAlone(p) ? "Louer, dès " + S.euro(S.piecePrice(p)) : "Voir la pièce") : "Voir la pièce" };
   }) };
 }).concat([{ name: "Looks", rows: looks.map(function (l) {
-  return { id: l.id, act: "rent", no: "Look " + String(l.id).replace(/\D/g, "").padStart(2, "0"), name: l.name, tag: l.pieces.length + " pièce" + (l.pieces.length > 1 ? "s" : ""), img: l.photo, views: [l.photo].concat(l.pieces.map(function (id) { var p = S.find(id); return p && !p.sold && S.img(p, "a"); })).filter(function (x, i, a) { return x && a.indexOf(x) === i; }), top: "Composé par Laury", sub: "", cta: "Louer, dès " + S.euro(S.lookPrice(l)) };
+  return { id: l.id, act: "rent", no: "Look " + String(l.id).replace(/\D/g, "").padStart(2, "0"), name: l.name, tag: l.pieces.length + " pièce" + (l.pieces.length > 1 ? "s" : ""), img: l.photo, views: [l.photo].concat(l.pieces.map(function (id) { var p = S.find(id); return p && !p.sold && S.img(p, "a"); })).filter(function (x, i, a) { return x && a.indexOf(x) === i; }), top: "Composé par Laury", sub: "Tailles " + l.pieces.map(function (id) { return S.find(id).size; }).filter(function (v, k, a) { return a.indexOf(v) === k; }).join(" · "), cta: "Louer, dès " + S.euro(S.lookPrice(l)) };
 }) }]);
 groups = groups.filter(function (g) { return g.rows.length; });
 groups.forEach(function (g) { g.id = "s-" + g.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"); });
